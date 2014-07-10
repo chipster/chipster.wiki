@@ -251,7 +251,7 @@ If you don't know the hostname or IP address of the virtual machine you have sta
 
 If you fail to start the client, there is typically something wrong in the network settings. See next section on how to automatically reconfigure the network as a quick fix. 
 
-Before starting to actually use Chipster, it is highly recommended to update the installation to get latest bug fixes. See [Upgrading server installation](#Upgrading server installation). 
+Before starting to actually use Chipster, it is highly recommended to update the installation to get latest bug fixes. See [Upgrading server installation](#upgrading-server-installation). 
 
 ### Configuring Chipster
 
@@ -262,7 +262,7 @@ Before starting to actually use Chipster, it is highly recommended to update the
             
             hostname -I
 
-or 
+    * or 
             
             ifconfig
 
@@ -277,6 +277,7 @@ or
         cd /opt/chipster;./configure.sh auto
 
 which auto detects the IP address and uses default values for other settings. 
+
   * Restart Chipster:
         
         service chipster restart
@@ -297,10 +298,8 @@ Chipster is easy to install also without using the virtual machine version. Howe
 
 Following software needs to be installed: 
 
-  * Java 
-  * R statistical environment (optional) 
-
-For information on versions, see [list of corresponding versions](ChipsterVsRVersions). 
+  * Java 1.6
+  * R statistical environment 3.0 (optional) 
 
 The following TCP ports need to be open in the firewall: 
 
@@ -309,7 +308,7 @@ The following TCP ports need to be open in the firewall:
   * 8081 for webstart service (optional) 
   * 8082 for admin web console (optional) 
 
-See [#Firewalls_and_proxies] for more information. 
+See [Firewalls and proxies](#firewalls-and-proxies) for more information. 
 
 **1) Downloading and extracting**
 
@@ -326,7 +325,7 @@ Downloading and extraction can be done easily on command line (adjust version nu
   
 **2) Installing external tools**
 
-No external tools are needed to start the server environment, but for analysis tools to work, they are needed. You can skip this step if you just want to get the system running first. For instruction on installing the tools, see [#Tool_installation_in_Linux]. 
+No external tools are needed to start the server environment, but for analysis tools to work, they are needed. You can skip this step if you just want to get the system running first. For instruction on installing the tools, see [Tool_installation_in_Linux](#tool-installation-in-Linux).
 
 **3) Configuring Chipster services**
 
@@ -741,7 +740,7 @@ By default Chipster server installation uses plain TCP for communication. Settin
 
 **Step 1. Locate keystore**
 
-You can either use the keystore.ks dummy keystore that is bundled with Chipster clients and generate your own (see [#Generating_SSL_keys]). Save it to file keystore.ks. 
+You can either use the keystore.ks dummy keystore that is bundled with Chipster clients and generate your own (see [Generating SSL keys](#generating-ssl-keys)). Save it to file keystore.ks. 
 
 **Step 2. Configure message broker**
 
@@ -760,7 +759,7 @@ For each of the server components, you need to:
   * copy keystore.ks to chipster/<component>/security 
   * open chipster/<component>/conf/chipster-config.xml and in module "messaging" change protocol to "ssl" (you can change port also) 
 
-That's it. You also need to change setting in the module "security" if you have used other than default values; see [#Generating_SSL_keys] for more details. 
+That's it. You also need to change setting in the module "security" if you have used other than default values; see [Generating SSL keys](#generating-ssl-keys) for more details. 
 
 If the client application fails to start with UnknownHostException, the problem is that hostname cannot be resolved on the workstation. Java SSL requires that hostnames can be resolved for both endpoints. This can happen in Linux, so try "host foobar" on shell. If it says "host not found" your network is a bit problematic. You can add "foobar" to your /etc/hosts after localhost, like "127.0.0.1 localhost foobar", and it should work. You can also contact system administrator to find out why your hostname cannot be resolved. 
 
@@ -962,7 +961,7 @@ To get started, go and have a look at the **modules** directory. Changes to tool
 
 ### Writing SADL header
 
-SADL (Simple Analysis Description Language) is a simple notation for describing analysis tools so that they can be used in Chipster environment. SADL describes what input files the tool takes, what output files it produces, and what parameters are needed for running it. For the syntax of SADL please see [#Describing_tools_with_SADL] 
+SADL (Simple Analysis Description Language) is a simple notation for describing analysis tools so that they can be used in Chipster environment. SADL describes what input files the tool takes, what output files it produces, and what parameters are needed for running it. For the syntax of SADL please see [Describing tools with SADL](#describing-tools-with-sadl).
 
 The way how SADL is embedded into script is script type specific. For example, in R scripts you start each line with hash (#), the comment notation of R. The SADL snippet must be the first thing in the script and there must not be any empty lines in it. 
 
