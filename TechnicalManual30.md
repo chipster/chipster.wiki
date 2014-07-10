@@ -49,7 +49,7 @@ Note that the image files are large.
 #### Add Chipster virtual machine to VirtualBox
 
   * Open VirtualBox 
-  * Select "Machine"-&gt;"Add" 
+  * Select "Machine"->"Add" 
   * Go to the folder where you downloaded Chipster virtual machine files and select chipster.vbox and "Open" 
 
 #### Configure Chipster virtual machine
@@ -106,10 +106,10 @@ We are going to use bridged network. If you are using RedHat or Fedora Linux, yo
     sudo service network restart
     
 
-Now we can add Chipster virtual machine, or domain, as it is called in virsh lingo. 
+Now we can add Chipster virtual machine, or domain, as it is called in _virsh_ lingo. 
     
     
-    sudo virsh iface-bridge <YOUR NETWORK DEVICE&> brv
+    sudo virsh iface-bridge <YOUR NETWORK DEVICE> brv
     
 
 Next edit _chipster.xml_ and update paths to disk images to the directory where you have put them. Paths need to be full. 
@@ -230,7 +230,7 @@ To get you started with OpenNebula integration, here is _.vmdef_ template file t
     
     GRAPHICS = [ 
       TYPE    = "vnc",
-    #  KEYMAP  = &lt;your keymap&gt;,
+    #  KEYMAP  = <your keymap>,
       LISTEN  = "0.0.0.0"
     ]
     
@@ -243,7 +243,7 @@ You can also specify full URL's as SOURCE of the disk images. That way machines 
 
 Chipster servers are configured to start when the virtual machine is started. After you have the Chipster virtual machine running, start the Chipster client by pointing your web browser to 
     
-    http://&lt;hostname or IP address of the virtual machine&gt;:8081
+    http://<hostname or IP address of the virtual machine>:8081
 
 and clicking on the Launch Chipster link. Login with chipster/chipster. To get started, you can open an example session (link in Datasets panel). 
 
@@ -283,7 +283,7 @@ which auto detects the IP address and uses default values for other settings.
 
   * Using a web browser go to the Chipster start page: 
         
-        http://&lt;vm ip address&gt;:8081
+        http://<vm ip address>:8081
 
   * For administering the OS installation of the virtual machine, "chipster" account has sudo rights 
     * su or sudo rights are not required for running Chipster 
@@ -350,7 +350,7 @@ In addition to **start**, you can also use **stop**, **restart**, and **status**
 
 To start the client using Java Web Start, go to the Web Start address specified when running the **configure.sh**. Default address is: 
     
-    http://&lt;hostname&gt;:8081
+    http://<hostname>:8081
 
   
 To start the client locally (on the same machine as the services), run: 
@@ -364,14 +364,14 @@ The default username/password is chipster/chipster. Users can be added by editin
 
 The steps needed to make services start at boot time are somewhat system dependent. In most Linux systems two steps are needed: 
 
-  * Make link from /etc/init.d/ to the executable of the service, for example `/etc/init.d/chipster-auth -&gt; /opt/chipster/auth/bin/chipster-auth`. 
+  * Make link from /etc/init.d/ to the executable of the service, for example `/etc/init.d/chipster-auth -> /opt/chipster/auth/bin/chipster-auth`. 
   * Make links from /etc/rcX.d to the link at /etc/init.d to define the runlevels at which the service is started (typically 3). 
 
 You can also control Chipster as a single service 
 
   * Make link from /etc/init.d/ to the Chipster service script chipster/chipster 
 
-In Red Hat Linux `chkconfig` can take care of creating the runlevel links, and you can use `service &lt;service_name&gt; start | stop | status | console` to control services. 
+In Red Hat Linux `chkconfig` can take care of creating the runlevel links, and you can use `service <service name> start | stop | status | console` to control services. 
 
 Please note that brokers must be started before other components can be started. This is taken care for you if you use the single service option. 
 
@@ -391,13 +391,13 @@ External dependencies can be divided to 3 layers.
   2. external applications and databases (R and others) 
   3. R packages 
 
-Level 1 contains a collection of operating system packages that are required for applications at levels 2 and 3 to work. Naturally level 1 is OS specific and so the packages are installed into OS specific locations using OS specific tools (typically apt-get or yum). Levels 2 and 3 are contained in the Chipster tools directory. The most important application at level 2 is R, as it hosts most of the analysis functionality and is also the basis for layer 3. There are also some simple databases, i.e. plain files, that reside on layer 2. The R specific layer 3 consist mostly of CRAN and Bioconductor packages, with some additional third party packages. They are installed using the standard R installation methods and will be located in **chipster/tools/R-&lt;version&gt;/library**. There is a setup tool for installing layer 3 automatically. 
+Level 1 contains a collection of operating system packages that are required for applications at levels 2 and 3 to work. Naturally level 1 is OS specific and so the packages are installed into OS specific locations using OS specific tools (typically apt-get or yum). Levels 2 and 3 are contained in the Chipster tools directory. The most important application at level 2 is R, as it hosts most of the analysis functionality and is also the basis for layer 3. There are also some simple databases, i.e. plain files, that reside on layer 2. The R specific layer 3 consist mostly of CRAN and Bioconductor packages, with some additional third party packages. They are installed using the standard R installation methods and will be located in **chipster/tools/R-<version>/library**. There is a setup tool for installing layer 3 automatically. 
 
 Chipster tool directory or tool home is the place to store all external dependencies (except for OS packages). By default it is **/opt/chipster/tools**. Analysis scripts have access to tool directory path via a variable so that they can access external applications and databases. You need to configure tool home to **chipster/comp/conf/runtimes.xml** if you change it. 
 
 **Up-to-date steps for installing all external applications and datasets can be found from the VM distribution installation script:**
 
-&lt;https://github.com/chipster/chipster/blob/master/src/main/admin/vm/install-chipster.sh&gt;
+https://github.com/chipster/chipster/blob/master/src/main/admin/vm/install-chipster.sh
 
 Follow steps onwards from _Install external applications and datasets_. 
 
@@ -482,9 +482,9 @@ Or to restart the compute service, use:
     
     service chipster-comp restart
 
-So the service name is **chipster-&lt;component directory name&gt;**. 
+So the service name is **chipster-<component directory name>**. 
 
-If any of these give you error "Could not detect hardware architecture, please set platform manually.", it means that hardware architecture (which binary to run) was not detected automatically. It can be set manually by editing all instances of **chipster-generic.sh**. Architecture is configured by changing the PLATFORM line to match your hardware architecture (see comment above the line for options). To just get things running, you can use the architecture specific scripts under **&lt;component&gt;/bin/&lt;architecture&gt;/chipster-&lt;component&gt;**. 
+If any of these give you error "Could not detect hardware architecture, please set platform manually.", it means that hardware architecture (which binary to run) was not detected automatically. It can be set manually by editing all instances of **chipster-generic.sh**. Architecture is configured by changing the PLATFORM line to match your hardware architecture (see comment above the line for options). To just get things running, you can use the architecture specific scripts under **<component>/bin/<architecture>/chipster-<component>**. 
 
   
 
@@ -529,7 +529,7 @@ If you installed Chipster yourself, then the automatic update mechanism is not a
   * chipster/comp/modules - custom tool scripts 
   * chipster/webstart/web-root/manual - custom manual pages 
 
-When Chipster is upgraded, also tool dependencies need updating. For exact details on changes between versions, look at the update-exec.sh script at &lt;http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/updates/&gt;. 
+When Chipster is upgraded, also tool dependencies need updating. For exact details on changes between versions, look at the update-exec.sh script at http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/updates/. 
 
 ## Directory layout
 
@@ -568,11 +568,11 @@ Typically Chipster is installed to **/opt/chipster**. Inside the installation di
 
 All of the component directories follow the same basic layout. The contents of the component directories are given below. "Wrapper" means here [Java Service Wrapper](http://wrapper.tanukisoftware.org/), which is bundled with Chipster server installation. 
     
-    * chipster/&lt;component name&gt;
+    * chipster/<component name>
       * bin - executable files and utility scripts
-        * chipster-&lt;component name&gt; - main executable script (use this)
-        * linux-x86-&lt;32 | 64&gt; - platform specific executables
-          * chipster-&lt;component name&gt; - platform specific executable script
+        * chipster-<component name> - main executable script (use this)
+        * linux-x86-<32 | 64> - platform specific executables
+          * chipster-<component name> - platform specific executable script
           * wrapper - wrapper binary
       * logs - log files for wrapper (console output) and Chipster itself
         * wrapper.log
@@ -595,18 +595,18 @@ All of the component directories follow the same basic layout. The contents of t
       * jobs-data - working directory for jobs (compute service)
       * modules - directory containing analysis tools (compute service)
         * microarray - microarray tools, in tool type specific subdirectories
-           * R-&lt;version&gt;
+           * R-<version>
            * bsh
            * java
            * microarray-module.xml - tool configuration for this module
         * ngs - NGS tools, in tool type specific subdirectories
-           * R-&lt;version&gt;
+           * R-<version>
            * java
            * ngs-module.xml - tool configuration for this module
         * sequence - sequence analysis tools, in tool type specific subdirectories
            * shell
            * sequence-module.xml - tool configuration for this module
-        * &lt;third party modules&gt;
+        * <third party modules>
       * database - monitoring database (manager)
       * database-backups - backups for monitoring database (manager)
 
@@ -622,60 +622,60 @@ Chipster stores application configuration to a file called **chipster-config.xml
 
 Configuration is loaded in two steps. First an internal default configuration is loaded (**chipster-config-specification.xml,** located inside the Chipster JAR) and then the normal configuration file **chipster-config.xml**. The latter contains only information that needs to be set per instance basis, so it is quite minimalistic. However it is possible to overwrite configuration entries of the internal default configuration using the normal configuration file. Just include the entry in the file and it will replace the default one. 
 
-The recommended way to configure a new Chipster instance is to use the **configure.sh** script located at the installation root directory. It will configure all the components and the Web Start client descriptor. You can also modify the configuration files manually. For information on meaning of the different configuration entries, please refer to **&lt;https://github.com/chipster/chipster/blob/master/src/main/resources/chipster-config-specification.xml&gt;** in the code repository. 
+The recommended way to configure a new Chipster instance is to use the **configure.sh** script located at the installation root directory. It will configure all the components and the Web Start client descriptor. You can also modify the configuration files manually. For information on meaning of the different configuration entries, please refer to https://github.com/chipster/chipster/blob/master/src/main/resources/chipster-config-specification.xml in the code repository. 
 
 ### Loading configuration over URL
 
-Each Chipster component (client, analysis server, file broker etc.) has its own configuration file. If configuration file is not explicitly specified, **chipster-config.xml** is used. Configuration can be loaded over URL by passing an argument **-config &lt;url&gt;** at component startup. You can also specify a local file (e.g. **-config file:/path/to/config.xml**). For Web Start clients configuration file can be set in the **chipster.jnlp** descriptor file. Using this mechanism allows administrator to manage configuration centrally (such as the address of the broker server). 
+Each Chipster component (client, analysis server, file broker etc.) has its own configuration file. If configuration file is not explicitly specified, **chipster-config.xml** is used. Configuration can be loaded over URL by passing an argument **-config <url>** at component startup. You can also specify a local file (e.g. **-config file:/path/to/config.xml**). For Web Start clients configuration file can be set in the **chipster.jnlp** descriptor file. Using this mechanism allows administrator to manage configuration centrally (such as the address of the broker server). 
 
 ### The configuration file
 
 The configuration file **chipster-config.xml** contains all configuration entries that different components require. See below for an example configuration file of a file broker component. 
     
     
-    &lt;configuration content-version="3"&gt;
+    <configuration content-version="3">
     
-        &lt;configuration-module moduleId="messaging"&gt;
+        <configuration-module moduleId="messaging">
     
-            &lt;entry entryKey="broker-host"&gt;
-                &lt;value&gt;&lt;/value&gt;
-            &lt;/entry&gt;
+            <entry entryKey="broker-host">
+                <value></value>
+            </entry>
     
-            &lt;entry entryKey="broker-protocol"&gt;
-                &lt;value&gt;&lt;/value&gt;
-            &lt;/entry&gt;
+            <entry entryKey="broker-protocol">
+                <value></value>
+            </entry>
     
-            &lt;entry entryKey="broker-port"&gt;
-                &lt;value&gt;&lt;/value&gt;
-            &lt;/entry&gt;
+            <entry entryKey="broker-port">
+                <value></value>
+            </entry>
     
-        &lt;/configuration-module&gt;
+        </configuration-module>
     
-        &lt;configuration-module moduleId="security"&gt;
+        <configuration-module moduleId="security">
     
-            &lt;entry entryKey="username"&gt;
-                &lt;value&gt;filebroker&lt;/value&gt;
-            &lt;/entry&gt;
+            <entry entryKey="username">
+                <value>filebroker</value>
+            </entry>
     
-            &lt;entry entryKey="password"&gt;
-                &lt;value&gt;filebroker&lt;/value&gt;
-            &lt;/entry&gt;
+            <entry entryKey="password">
+                <value>filebroker</value>
+            </entry>
     
-        &lt;/configuration-module&gt;
+        </configuration-module>
     
-        &lt;configuration-module moduleId="filebroker"&gt;
+        <configuration-module moduleId="filebroker">
     
-            &lt;entry entryKey="url"&gt;
-                &lt;value&gt;http://chipster.example.com:8080&lt;/value&gt;
-            &lt;/entry&gt;
+            <entry entryKey="url">
+                <value>http://chipster.example.com:8080</value>
+            </entry>
     
-            &lt;entry entryKey="port"&gt;
-                &lt;value&gt;8080&lt;/value&gt;
-            &lt;/entry&gt;
+            <entry entryKey="port">
+                <value>8080</value>
+            </entry>
     
-        &lt;/configuration-module&gt;
+        </configuration-module>
     
-    &lt;/configuration&gt;
+    </configuration>
 
 The file contains several modules (XML element **configuration-module**), and the selection of modules varies between different components. Modules **security** and **messaging** are related to how Chipster node connects to messaging fabric and are always required. Additionally, there are node specific modules, such as **filebroker** in the example. 
 
@@ -705,9 +705,9 @@ Client uses TCP or SSL to connect to message and file brokers. This communicatio
 
 By default Chipster ignores Java proxy settings and always uses direct connection. Is is so because many proxies are not truly HTTP/1.1 compatible and mess up communication. It is possible the disable the override and make Chipster to use Java proxy settings. In chipster-config.xml, add the following under the module messaging: 
     
-    &lt;entry entryKey="disable-proxy" type="boolean" description="should we ignore Java proxy settings and connect directly"&gt;
-    &lt;value&gt;false&lt;/value&gt;
-    &lt;/entry&gt;
+    <entry entryKey="disable-proxy" type="boolean" description="should we ignore Java proxy settings and connect directly">
+    <value>false</value>
+    </entry>
 
 The change needs to made to chipster-config.xml of clients. In normal setups it is served by webstart server and will be in effect when clients are restarted. 
 
@@ -748,7 +748,7 @@ You can either use the keystore.ks dummy keystore that is bundled with Chipster 
 You need to: 
 
   * copy keystore.ks to chipster/activemq/conf 
-  * open chipster/activemq/bin/&lt;platform&gt;/wrapper.conf and edit the following settings (uncomment if needed) 
+  * open chipster/activemq/bin/<platform>/wrapper.conf and edit the following settings (uncomment if needed) 
     * javax.net.ssl.keystorePassword=microarray (or whatever you have used) 
     * javax.net.ssl.keystore=%ACTIVEMQ_BASE/conf/keystore.ks 
   * open chipster/activemq/conf/activemq.xml and change protocol to "ssl" (you can change port also) 
@@ -757,8 +757,8 @@ You need to:
 
 For each of the server components, you need to: 
 
-  * copy keystore.ks to chipster/&lt;component&gt;/security 
-  * open chipster/&lt;component&gt;/conf/chipster-config.xml and in module "messaging" change protocol to "ssl" (you can change port also) 
+  * copy keystore.ks to chipster/<component>/security 
+  * open chipster/<component>/conf/chipster-config.xml and in module "messaging" change protocol to "ssl" (you can change port also) 
 
 That's it. You also need to change setting in the module "security" if you have used other than default values; see [#Generating_SSL_keys] for more details. 
 
@@ -798,18 +798,18 @@ Chipster components have subdirectory **security** where keystore is stored in f
 
 After deploying new keystore you have to configure modules to understand them. If you used default trusted key alias or keystore password, no changes are required. Keystore related settings are placed to configuration module **security**, in configuration file **chipster-config.xml**. 
     
-    &lt;configuration-module moduleId="security" description="encryption and authentication"&gt;
-      &lt;entry entryKey="keystore" type="string" description="keystore file for SSL"&gt;
-        &lt;value&gt;${chipster_security_dir}/keystore.ks&lt;/value&gt;
-      &lt;/entry&gt;
+    <configuration-module moduleId="security" description="encryption and authentication">
+      <entry entryKey="keystore" type="string" description="keystore file for SSL">
+        <value>${chipster_security_dir}/keystore.ks</value>
+      </entry>
     
-      &lt;entry entryKey="keypass" type="string" description="keystore password for SSL"&gt;
-        &lt;value&gt;microarray&lt;/value&gt;
-      &lt;/entry&gt;
+      <entry entryKey="keypass" type="string" description="keystore password for SSL">
+        <value>microarray</value>
+      </entry>
     
-      &lt;entry entryKey="keyalias" type="string" description="alias of key to be used for SSL"&gt;
-        &lt;value&gt;microarray&lt;/value&gt;
-      &lt;/entry&gt;
+      <entry entryKey="keyalias" type="string" description="alias of key to be used for SSL">
+        <value>microarray</value>
+      </entry>
     
             ...
     
@@ -823,7 +823,7 @@ Default configuration does not have SSL specific settings, so you need to add th
 The simplest supported authentication mechanism is the user file in **auth/security/users**. The format is: 
     
     
-    &lt;username&gt;:&lt;password&gt;:&lt;exp. date as YYYY-MM-DD&gt;:comment
+    <username>:<password>:<exp. date as YYYY-MM-DD>:comment
     
 
 Only username and password are required. Blank lines and comment lines starting with **#** are allowed. 
@@ -879,7 +879,7 @@ Example sessions make it possible to try different client features and tools eve
 
 To modify these sessions, create a password for this special account just like for any other account and log in with this username. The file menu contains `Open cloud session`, `Save cloud session` and `Manage cloud sessions` for managing these sessions. It is always safe to add new sessions, but removal of datasets or sessions should be made only during a service break to avoid causing problems for users that are accessing those dataset at the same time. 
 
-For programmatical access, its easier to handle example sessions as zip files in `&lt;/opt/chipster-beta/fileserver/file-root/example-session/tt&gt;. Any modifications to these files will be updated to example sessions when the filebroker is started. Also all modifications done by &lt;tt&gt;example_session_owner` are exported to this directory. 
+For programmatical access, its easier to handle example sessions as zip files in _/opt/chipster-beta/fileserver/file-root/example-session/tt_. Any modifications to these files will be updated to example sessions when the filebroker is started. Also all modifications done by _<tt>example_session_owner_ are exported to this directory. 
 
 (Additionally, example sessions can be published over http by setting configuration item `example-session-path` to `public/example-session`. After that it's possible to download all example session in a single tar archive at http://filebroker.host:port/public/example-session/all-example-session.tar) 
 
@@ -895,24 +895,24 @@ The simplest way to run compute service is to make it completely stateless. For 
 
 For better performance, compute service can access file broker repository directly (both inputs and outputs). By default the service will access files on the file broker directly from disk if they are installed on the same server. To disable the optimisation, you can clear the following entry from **chipster/comp/config/chipster-config.xml**: 
     
-    &lt;entry entryKey="local-filebroker-user-data-path" type="string" description="path to local filebroker's user data directory"&gt;
-    &lt;value&gt;&lt;/value&gt;
-    &lt;/entry&gt;
+    <entry entryKey="local-filebroker-user-data-path" type="string" description="path to local filebroker's user data directory">
+    <value></value>
+    </entry>
 
 Compute service cleans up after each job. For debugging purposes this can be disabled by adding the following entry to **comp** module in **chipster/comp/config/chipster-config.xml**: 
     
-    &lt;entry entryKey="sweep-work-dir" type="boolean"&gt;
-    &lt;value&gt;false&lt;/value&gt;
-    &lt;/entry&gt;
+    <entry entryKey="sweep-work-dir" type="boolean">
+    <value>false</value>
+    </entry>
 
 ### Compute service network traffic
 
 Both clients and comp server use file broker's public IP address for file transfers. If you want to optimize network traffic between file broker and comp servers and use internal IP instead, set this internal file broker IP in comp configuration: 
     
     
-    &lt;entry entryKey="overriding-filebroker-ip" type="string" description="connect to filebroker using this ip address instead of its public address"&gt;
-    &lt;value&gt;INTERNAL_IP&lt;/value&gt;
-    &lt;/entry&gt;
+    <entry entryKey="overriding-filebroker-ip" type="string" description="connect to filebroker using this ip address instead of its public address">
+    <value>INTERNAL_IP</value>
+    </entry>
     
 
 ## Authentication service
@@ -956,7 +956,7 @@ You should also follow [conventions for Chipster analysis tools](#Tool_conventio
 
 ### Adding and modifying tools
 
-Chipster tools are divided into modules. Modules are high level packages that cover some specific area of data analysis, such as next generation sequencing. At compute server, modules are stored in **chipster/comp/modules** directory. Each module has its own subdirectory, where the tools are located in tool type specific subdirectories. Tools can be R scripts, BeanShell scripts, or header stubs that define how command line tools are invoked etc. Besides the tools themselves, each module has a configuration file **&lt;module name&gt;-module.xml** that lists all tools, maps them to runtimes (configured at compute service level) and gives tool specific parameters, if needed. 
+Chipster tools are divided into modules. Modules are high level packages that cover some specific area of data analysis, such as next generation sequencing. At compute server, modules are stored in **chipster/comp/modules** directory. Each module has its own subdirectory, where the tools are located in tool type specific subdirectories. Tools can be R scripts, BeanShell scripts, or header stubs that define how command line tools are invoked etc. Besides the tools themselves, each module has a configuration file **<module name>-module.xml** that lists all tools, maps them to runtimes (configured at compute service level) and gives tool specific parameters, if needed. 
 
 To get started, go and have a look at the **modules** directory. Changes to tool files are detected dynamically, so you can make a change and see what happens when you run the tool in the client. Changes to tool code do not require any restarting, allowing you to write and test tools simultaneously. However, please note that changes to tool headers and module configuration files require client and compute service restart. 
 
@@ -1099,24 +1099,24 @@ Below is an example of an imaginery tool that highlights all different features 
 For geek users, a more formal syntax defination is below. It is in the form of rewrite rules. First rule in the list is the initial rule where rewriting is started. Quoted texts are snippets of SADL. For example, TOOL is a term that is rewritten using the given rules, but "TOOL" is a string that should be found in the source code. Operators&nbsp;?, +, * and | have their common semantics. The canonical syntax definition in maintained in the Javadoc documentation of the class SADLSyntax. 
     
     
-    -&gt; TOOL+
-    TOOL -&gt; "TOOL" NAME DESCRIPTION INPUT* OUTPUT* PARAMETER*
-    INPUT -&gt; "INPUT" META? OPTIONALITY? NAME "TYPE" TYPE_NAME DESCRIPTION
-    OUTPUT -&gt; "OUTPUT" META? OPTIONALITY? NAME DESCRIPTION
-    PARAMETER -&gt; "PARAMETER" OPTIONALITY? NAME "TYPE" PARAMETER_TYPE PARAMETER_FROM? PARAMETER_TO? PARAMETER_DEFAULT? DESCRIPTION 
-    PARAMETER_TYPE -&gt; TOKEN | PARAMETER_TYPE_ENUM
-    PARAMETER_TYPE_ENUM -&gt; "[" PARAMETER_TYPE_ENUM_ELEMENTS "]"
-    PARAMETER_TYPE_ENUM_ELEMENTS -&gt; NAME | NAME "," PARAMETER_TYPE_ENUM_ELEMENTS
-    PARAMETER_FROM -&gt; "FROM" TOKEN
-    PARAMETER_TO -&gt; "TO" TOKEN
-    PARAMETER_DEFAULT -&gt; "DEFAULT" PARAMETER_DEFAULT_ELEMENT
-    PARAMETER_DEFAULT_ELEMENT -&gt; TOKEN | TOKEN "," PARAMETER_DEFAULT_ELEMENT 
-    OPTIONALITY -&gt; "OPTIONAL"
-    META -&gt; "META"
-    NAME -&gt; TOKEN | TOKEN ":" TOKEN
-    DESCRIPTION -&gt; TOKEN
-    TYPE_NAME -&gt; TOKEN (see SADLSyntax.InputType for declaration, implementations pluggable)
-    TOKEN -&gt; any single token produced by tokeniser
+    -> TOOL+
+    TOOL -> "TOOL" NAME DESCRIPTION INPUT* OUTPUT* PARAMETER*
+    INPUT -> "INPUT" META? OPTIONALITY? NAME "TYPE" TYPE_NAME DESCRIPTION
+    OUTPUT -> "OUTPUT" META? OPTIONALITY? NAME DESCRIPTION
+    PARAMETER -> "PARAMETER" OPTIONALITY? NAME "TYPE" PARAMETER_TYPE PARAMETER_FROM? PARAMETER_TO? PARAMETER_DEFAULT? DESCRIPTION 
+    PARAMETER_TYPE -> TOKEN | PARAMETER_TYPE_ENUM
+    PARAMETER_TYPE_ENUM -> "[" PARAMETER_TYPE_ENUM_ELEMENTS "]"
+    PARAMETER_TYPE_ENUM_ELEMENTS -> NAME | NAME "," PARAMETER_TYPE_ENUM_ELEMENTS
+    PARAMETER_FROM -> "FROM" TOKEN
+    PARAMETER_TO -> "TO" TOKEN
+    PARAMETER_DEFAULT -> "DEFAULT" PARAMETER_DEFAULT_ELEMENT
+    PARAMETER_DEFAULT_ELEMENT -> TOKEN | TOKEN "," PARAMETER_DEFAULT_ELEMENT 
+    OPTIONALITY -> "OPTIONAL"
+    META -> "META"
+    NAME -> TOKEN | TOKEN ":" TOKEN
+    DESCRIPTION -> TOKEN
+    TYPE_NAME -> TOKEN (see SADLSyntax.InputType for declaration, implementations pluggable)
+    TOKEN -> any single token produced by tokeniser
     
 
 ## Tool conventions
