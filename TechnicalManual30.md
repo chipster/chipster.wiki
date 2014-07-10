@@ -316,11 +316,11 @@ Installation packages can be obtained from http://chipster.sourceforge.net/downl
 
 After downloading extract the tar archive. It contains directory "chipster", where all components are in their own subdirectories. It can be placed anywhere, but usually **/opt/chipster** is used. 
 
-Downloading and extraction can be done easily on command line (adjust version number 2.3.0 as needed): 
+Downloading and extraction can be done easily on command line: 
     
     cd /opt
-    wget http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/versions/2.3.0/chipster-2.3.0.tar.gz
-    tar -xzf chipster-2.3.0.tar.gz
+    wget http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/versions/<version>/chipster-<version>.tar.gz
+    tar -xzf chipster-<version>.tar.gz
 
   
 **2) Installing external tools**
@@ -336,7 +336,7 @@ To configure the Chipster services, run the following two scripts. Both scripts 
 
 **configure.sh** configures all the components, and **genpasswd.sh** generates secure passwords that server components use to authenticate each other. 
 
-**4) Starting and stopping service**s 
+**4) Starting and stopping services** 
 
 To start all the Chipster services, run: 
     
@@ -363,14 +363,21 @@ The default username/password is chipster/chipster. Users can be added by editin
 
 The steps needed to make services start at boot time are somewhat system dependent. In most Linux systems two steps are needed: 
 
-  * Make link from /etc/init.d/ to the executable of the service, for example `/etc/init.d/chipster-auth -> /opt/chipster/auth/bin/chipster-auth`. 
+  * Make link from /etc/init.d/ to the executable of the service, for example 
+
+    /etc/init.d/chipster-auth -> /opt/chipster/auth/bin/chipster-auth
+
   * Make links from /etc/rcX.d to the link at /etc/init.d to define the runlevels at which the service is started (typically 3). 
 
 You can also control Chipster as a single service 
 
   * Make link from /etc/init.d/ to the Chipster service script chipster/chipster 
 
-In Red Hat Linux `chkconfig` can take care of creating the runlevel links, and you can use `service <service name> start | stop | status | console` to control services. 
+In Red Hat Linux `chkconfig` can take care of creating the runlevel links, and you can use 
+
+    service <service name> start | stop | status | console
+
+to control services. 
 
 Please note that brokers must be started before other components can be started. This is taken care for you if you use the single service option. 
 
@@ -378,7 +385,7 @@ Please note that brokers must be started before other components can be started.
 
 One of the key ideas behind Chipster is to take all the high quality tools in the relevant field of data analysis and integrate them together. For the end user, this is great. Unfortunately for the person installing the system the situation is not that optimal. We really wish that substantial amount of the best data analysis algorithms were available in some clean, platform independent format and we could simply distribute them just like we distribute Chipster itself. But it is not reality, at least yet. So we have to face the facts and install different analysis applications the way the original author had in mind. 
 
-**For these reasons, we strongly recommend you to [choose the virtual machine based distribution](#Virtual_machine_installation) . There you have everything integrated and ready to run.**
+**For these reasons, we strongly recommend you to [choose the virtual machine based distribution](#virtual-machine-installation).** There you have everything integrated and ready to run. You can also use the virtual machine images as a template for customising your own images.
 
 ### Manual tool installation
 
@@ -402,19 +409,19 @@ Follow steps onwards from _Install external applications and datasets_.
 
 ## Client installation in Linux
 
-Client installs automatically with Java Web Start. 
+Chipster client is fully Linux compatible and supported on Linux platforms. It installs automatically with Java Web Start. 
 
 ## Installation in Mac OS X
 
 Chipster client is fully Mac OS X compatible and supported on Mac platforms. It installs automatically with Java Web Start. 
 
-Chipster server supports Mac OS X. The installation is identical to Linux installation, so please refer there for instructions. We recommend virtual machine installation for the server environment in Mac OS X. 
+Chipster server supports is not supported on Mac OS X. We recommend virtual machine installation for the server environment in Mac OS X. 
 
 ## Installation in Windows
 
 Chipster client is fully Windows compatible and supported on Windows platforms. It installs automatically with Java Web Start. 
 
-Chipster server has experimental support for Windows. As the bioinformatics tool environment is Unix oriented, doing a complete installation in Windows will require significant efforts. We recommend virtual machine installation for the server environment in Windows. 
+Chipster server supports is not supported on Windows. We recommend virtual machine installation for the server environment in Mac OS X. 
 
 # System administration
 
@@ -481,9 +488,13 @@ Or to restart the compute service, use:
     
     service chipster-comp restart
 
-So the service name is **chipster-<component directory name>**. 
+So the service name is 
 
-If any of these give you error "Could not detect hardware architecture, please set platform manually.", it means that hardware architecture (which binary to run) was not detected automatically. It can be set manually by editing all instances of **chipster-generic.sh**. Architecture is configured by changing the PLATFORM line to match your hardware architecture (see comment above the line for options). To just get things running, you can use the architecture specific scripts under **<component>/bin/<architecture>/chipster-<component>**. 
+    chipster-<component directory name>
+
+If any of these give you error "Could not detect hardware architecture, please set platform manually.", it means that hardware architecture (which binary to run) was not detected automatically. It can be set manually by editing all instances of **chipster-generic.sh**. Architecture is configured by changing the PLATFORM line to match your hardware architecture (see comment above the line for options). To just get things running, you can use the architecture specific scripts under 
+
+    <component>/bin/<architecture>/chipster-<component>
 
   
 
@@ -506,7 +517,7 @@ The actual update script is called update-exec.sh and is located at
     
     http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/updates/
 
-. When run, update-exec.sh downloads files, unpacks them, moves things around when needed and does other required setup steps. 
+When run, update-exec.sh downloads files, unpacks them, moves things around when needed and does other required setup steps. 
 
 Chipster update system only manages Chipster installation and tool dependencies. You should also take care of keeping the operating system of the VM installation up to date, using normal Debian tools, such as aptitude. 
     
