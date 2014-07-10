@@ -1,5 +1,3 @@
-[TOC]
-
 # Technical manual for Chipster
 
 The manual covers Chipster platform version 3.0 and later. It instructs in setting up your own Chipster server, adding your own tools into Chipster, and more. For the user manual, please see http://chipster.csc.fi/manual/. 
@@ -12,18 +10,20 @@ The system consists of compute, authentication and management services. The serv
 
 # System installation
 
+The recommended way to get Chipster server running is virtual machine installation, as it comes with all dependencies bundled. 
+
 ## Virtual machine installation
 
-The recommended way to get Chipster server running is virtual machine installation. Chipster is packaged as complete virtual machine images that can be deployed to a variety of virtualisation platforms. The images are based on Ubuntu Linux 11.10 (Oneiric). Images are available in vmdk and qcow2 format, supporting essentially all virtualisation platforms. 
+Chipster is packaged as complete virtual machine images that can be deployed to a variety of virtualisation platforms. The images are based on Ubuntu Linux 11.10 (Oneiric). Images are available in vmdk and qcow2 format, supporting essentially all virtualisation platforms. 
 
-** To use the Chipster virtual machine, you need to:**
+**To use the Chipster virtual machine, you need to:**
 
   1. Install virtualisation software such as VirtualBox or VMware Player 
   2. Download Chipster virtual machine 
   3. Start the Chipster virtual machine 
   4. Start Chipster client 
 
-  
+These steps are now described in detail.
 
 
 ### Installing virtualisation software
@@ -35,8 +35,6 @@ To run a virtual machine, you need a virtualisation software installed on the co
 
 KVM, OpenNebula and VMware Enterprise are also supported. 
 
-  
-
 
 ### Instructions for VirtualBox
 
@@ -46,7 +44,7 @@ Download all the files from VirtualBox directory under the desired version from:
 
   * http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/ 
 
-Note that the total size is around hundred gigabytes or more. 
+Note that the image files are large.
 
 #### Add Chipster virtual machine to VirtualBox
 
@@ -57,12 +55,11 @@ Note that the total size is around hundred gigabytes or more.
 #### Configure Chipster virtual machine
 
   * Select "Settings" and "Network" and change the Attached to: Bridged Adapter (it's NAT by default, VirtualBox NAT does not yet work with Chipster) 
-    * Note: if you need to run Chipster server without any network, you can use "Host-only" network mode. Depending on your environment, you might need to first create a new host only network in VirtualBox Preferences. 
+    * If you need to run Chipster server without any network, you can use "Host-only" network mode. Depending on your environment, you might need to first create a new host only network in VirtualBox Preferences. 
 
 #### Start Chipster virtual machine
 
   * Select "Start" 
-    * _Note: In Mac environment, the presence of VMware tools in the image sometimes causes troubles during the boot (freezes with kernel panic). It is solved by a reboot. In future versions of the virtual machine VMware tools will disabled by default._
 
   
 
@@ -75,7 +72,7 @@ Download all the files from VMware directory under the desired version from:
 
   * http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/ 
 
-Note that the total size is around hundred gigabytes or more. 
+Note that the image files are large.
 
 #### Add Chipster virtual machine to VMware Player
 
@@ -98,7 +95,7 @@ Download all the files from KVM directory under the desired version from:
 
   * http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/ 
 
-Note that the total size is around hundred gigabytes or more. 
+Note that the image files are large.
 
 #### Add Chipster virtual machine
 
@@ -109,10 +106,10 @@ We are going to use bridged network. If you are using RedHat or Fedora Linux, yo
     sudo service network restart
     
 
-Now we can add Chipster virtual machine, or domain, as it is called in _virsh_ lingo. 
+Now we can add Chipster virtual machine, or domain, as it is called in virsh lingo. 
     
     
-    sudo virsh iface-bridge &lt;YOUR NETWORK DEVICE&gt; brv
+    sudo virsh iface-bridge <YOUR NETWORK DEVICE&> brv
     
 
 Next edit _chipster.xml_ and update paths to disk images to the directory where you have put them. Paths need to be full. 
