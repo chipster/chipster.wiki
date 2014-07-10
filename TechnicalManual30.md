@@ -251,7 +251,7 @@ If you don't know the hostname or IP address of the virtual machine you have sta
 
 If you fail to start the client, there is typically something wrong in the network settings. See next section on how to automatically reconfigure the network as a quick fix. 
 
-Before starting to actually use Chipster, it is highly recommended to update the installation to get latest bug fixes. See [#Upgrading_server_installation]. 
+Before starting to actually use Chipster, it is highly recommended to update the installation to get latest bug fixes. See [Upgrading server installation](#Upgrading server installation). 
 
 ### Configuring Chipster
 
