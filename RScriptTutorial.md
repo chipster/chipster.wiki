@@ -115,4 +115,24 @@ You can see a long list of HTML pages. Their names match tool names, but manual 
 
 To create a manual page for a tool saved in foobar.R, create a file called foobar.html and fill it in by e.g. using this template: 
     
+    <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+    <html lang="en">
+      <head><title>Tool name</title></head>
+      <body>
+        <h2>Category / Tool name</h2>
+        <h3>Description</h3>
+        <p>Short description of the tool...</p>
+        <h3>Parameters</h3>
+        <ul>
+          <li>Parameter 1: description</li>
+        </ul>
+
+        <h3>Details</h3>
+        <p>More detailed description...</p>
     
+        <h3>Output</h3>
+        <ul>
+          <li>Output 1: description</li>
+        </ul>
+
+    </body>
