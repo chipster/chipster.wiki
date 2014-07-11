@@ -870,7 +870,7 @@ You can change metadata backup settings in `fileserver/conf/chipster-config.xml`
   * Copy backed up database `metadata-backups/filebroker-metadata-db-backup-yyyy-mm-dd_hh-mm:ss/ChipsterFilebrokerMetadataDatabase` to `db-root`
   * Restart chipster filebroker `service chipster-fileserver start` or `/opt/chipster/fileserver/bin/linux-x86-64/chipster-fileserver start`
 
-It is also possible to restore a backup by using certain connection URL attributes, but at the moment that requires changing the java code. See http://db.apache.org/derby/docs/10.9/adminguide/cadminhubbkup98797.html for more information. 
+It is also possible to restore a backup by using certain connection URL attributes, but at the moment that requires changing the java code. See [Apache Derby backup documentation](http://db.apache.org/derby/docs/10.9/adminguide/cadminhubbkup98797.html) for more information. 
 
   
 
@@ -883,7 +883,9 @@ To modify these sessions, create a password for this special account just like f
 
 For programmatical access, its easier to handle example sessions as zip files in _/opt/chipster-beta/fileserver/file-root/example-session/tt_. Any modifications to these files will be updated to example sessions when the filebroker is started. Also all modifications done by _<tt>example_session_owner_ are exported to this directory. 
 
-(Additionally, example sessions can be published over http by setting configuration item `example-session-path` to `public/example-session`. After that it's possible to download all example session in a single tar archive at http://filebroker.host:port/public/example-session/all-example-session.tar) 
+Additionally, example sessions can be published over http by setting configuration item `example-session-path` to `public/example-session`. After that it's possible to download all example session in a single tar archive at 
+
+    http://<filebroker host>:<port>/public/example-session/all-example-session.tar
 
 ## Compute service
 
@@ -931,11 +933,15 @@ Manager service is not required. In principle there can be multiple services run
 
 By default, manager takes a backup of the database daily at 0:05 am and saves it under `/opt/chipster/manager/database-backups`. Daily backups are stored for 30 days, after which only the first backup of each month is retained. 
 
-When the service is monitored by automatically running jobs, these test jobs will eventually make the job database unnecessarily large. This can be avoided by defining the test accounts in manager configuration `admin-test-account-list` (see [Configuration system](#Configuration_system)). This will delete the test jobs from the database after 30 days and exclude also those jobs from the statistics in `admin-web` by default. 
+When the service is monitored by automatically running jobs, these test jobs will eventually make the job database unnecessarily large. This can be avoided by defining the test accounts in manager configuration `admin-test-account-list` (see [Configuration system](#configuration-system)). This will delete the test jobs from the database after 30 days and exclude also those jobs from the statistics in `admin-web` by default. 
 
 ### Admin web
 
-Admin web is a web user interface for doing chipster administration. It is disabled by default, by can be enabled in manager configuation by setting `start-admin` to `true` and setting `admin-username` and `admin-password`. This will start the Admin web in http://manager.host:admin-port/admin-web/. Features of admin web include: 
+Admin web is a web user interface for doing chipster administration. It is disabled by default, by can be enabled in manager configuation by setting `start-admin` to `true` and setting `admin-username` and `admin-password`. This will start the Admin web in 
+
+    http://<manager host>:<port>/admin-web/
+
+Features of admin web include: 
 
   * list of connected servers and clients 
   * view storage usage and delete cloud sessions 
@@ -954,7 +960,7 @@ Basically, you have to do three things:
   * write a tool description in [SADLFormat], so that the script can be run and shown in the client application 
   * make compute service aware of the tool 
 
-You should also follow [conventions for Chipster analysis tools](#Tool_conventions). 
+You should also follow [conventions for Chipster analysis tools](#tool-conventions). 
 
 ### Adding and modifying tools
 
