@@ -1,12 +1,9 @@
-[TOC]
-
-## Mounting server filesystem via SSH
+# Mounting server filesystem via SSH
 
 When running Chipster server in a virtual machine, the host system can not see directly the filesystem inside the "virtual box". Logging into the system and running text editors inside the virtual machine quickly becomes tedious. 
 
 There are several ways to access files at the server more conveniently, including shared folders, NFS, rsync and deploy scripts. However SFTP is often the easiest solution. The idea is to use SFTP (SSH file transfer protocol) to browse the server, just like you would browse files on your own workstation. To get started, you need to log into the server and check the IP address it is using. Following steps depend on your host operating system. 
 
-  
 
 
 ### Setting up SFTP access in Linux
