@@ -4,7 +4,7 @@ This Wiki contains technical manuals for all versions of Chipster. They cover is
 
   * Technical manual 
     * [Latest version](TechnicalManual) (3.0)
-    * Older versions are available from archived [Sourceforge wiki]() 
+    * Older versions are available from archived [Sourceforge wiki](https://sourceforge.net/p/chipster/wiki/Main_Page/) 
   * Miscellaneous 
     * [R script integration tutorial](RScriptTutorial) 
     * [Setting up SSH mount tutorial](SSHMountTutorial) 
