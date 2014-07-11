@@ -10,4 +10,4 @@ This Wiki contains technical manuals for all versions of Chipster. They cover is
     * [Setting up SSH mount tutorial](SSHMountTutorial) 
 
   
-For more documentation, including end user documentation, please see [documentation page](http://chipster.sourceforge.net/documentation.shtml). 
+For more documentation, including end user documentation, please see [documentation page](http://chipster.github.io/chipster/#documentation). 
