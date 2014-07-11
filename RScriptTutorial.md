@@ -4,7 +4,7 @@ This tutorial will show how to modify or add new analysis tool to a Chipster ser
 
 To be able to work with tool scripts you need to be able to log into the Chipster server. This is an important restriction to guarantee security of the server: analysis tools are essentially unrestricted pieces of code that will be run on the server, meaning that the ability to add or modify tools is equal to the ability to log into the system. 
 
-In practice, developing R scripts for Chipster means editing files on the _comp/modules_ subdirectory of the Chipster installation inside the server. This can be done either by logging into the Linux command line and running the file editor there, or connecting the server filesystem and editing the files using the file editor you normally use. Let's first have a look at the command line option, as you always need the command line for some server administration tasks anyway. 
+In practice, developing R scripts for Chipster means editing files on the `comp/modules` subdirectory of the Chipster installation inside the server. This can be done either by logging into the Linux command line and running the file editor there, or connecting the server filesystem and editing the files using the file editor you normally use. Let's first have a look at the command line option, as you always need the command line for some server administration tasks anyway. 
 
   
 
@@ -100,7 +100,7 @@ To remove flag filtering and add p-value filtering, you would change the snippet
     <tool runtime="R-2.12"><resource>filter-pvalue.R</resource></tool>
     
 
-The **runtime** attribute defines the runtime environment to use when running the tool. They are specified in _comp/config/runtimes.xml_. For R scripts, you need to pick the correct version of the R environment for your script (in these examples, it is R 2.12). As we have seen, scripts are stored in runtime specific subdirectories of the module. It means that tools can have different versions for different runtimes, allowing to cater for e.g. differences between R syntax. Mostly this functionality is used when a set of scripts is gradually updated to a later R version. 
+The runtime attribute defines the runtime environment to use when running the tool. They are specified in `comp/config/runtimes.xml`. For R scripts, you need to pick the correct version of the R environment for your script (in these examples, it is R 2.12). As we have seen, scripts are stored in runtime specific subdirectories of the module. It means that tools can have different versions for different runtimes, allowing to cater for e.g. differences between R syntax. Mostly this functionality is used when a set of scripts is gradually updated to a later R version. 
 
 ### Creating manual pages
 
@@ -134,4 +134,4 @@ To create a manual page for a tool saved in foobar.R, create a file called fooba
         </ul>
     </body>
 
-Manual pages are stored to `chipster/webstart/web-root/manual`.
+Manual pages are stored to `webstart/web-root/manual`.
