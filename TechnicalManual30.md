@@ -691,14 +691,6 @@ The file contains several modules (XML element **configuration-module**), and th
 
 Inside the module, there are configuration entries (XML element **entry**). Every entry has a key (XML attribute **entryKey**) and it contains one or more values (XML element **value**). 
 
-### Programming API
-
-Configuration can be accessed in Java code as shown below. 
-    
-    DirectoryLayout.initialiseServerLayout(Arrays.asList(new String[] {}));
-    Configuration configuration = DirectoryLayout.getInstance().getConfiguration();
-
-First directory layout must be initialised. Here we initialised server layout and do not specify any node specific configuration modules that need to exist. Next we fetch a **fi.csc.microarray.config.Configuration** object that can be used to read configuration modules and entries. 
 
 ## Firewalls and proxies
 
@@ -778,7 +770,7 @@ Some international versions of the Java Runtime do not have all the strong secur
 
 ### Generating SSL keys
 
-Chipster comes with dummy keystore that gets you going with SSL. If you want to use SSL not only for encrypting communication but also for establishing trust between server components and clients, you have to replace these publicly available keys with your own ones. Chipster uses Java's built-in SSL implementation. Keystore can be manipulated as explained in [Java Security documentation](http://java.sun.com/security/reference/docs/), so you can also use your existing keys. 
+Chipster comes with dummy keystore that gets you going with SSL. If you want to use SSL not only for encrypting communication but also for establishing trust between server components and clients, you have to replace these publicly available keys with your own ones. Chipster uses Java's built-in SSL implementation. Keystore can be manipulated as explained in [Java Security documentation](http://docs.oracle.com/javase/6/docs/technotes/tools/windows/keytool.html), so you can also use your existing keys. 
 
 Here we describe how you can generate your own SSL keys. Please note that these keys are not approved by any Certificate Authority, and cause warnings if used outside of Chipster environment. 
 
@@ -846,7 +838,7 @@ See [Authentication via LDAP](LDAP).
 
 Chipster server components can be divided into services and brokers. Services are independent components that perform tasks related to their roles. They do not use server socket and for that reason can be deployed behind a firewall. When services are started, they "call back" to broker components that take care of communication between the services. Broker components do use server sockects. 
 
-Look at #Directory_layout to see where each of the components is located on the Chipster installation. 
+Look at [Directory layout](#directory-layout) to see where each of the components is located on the Chipster installation. 
 
 ## Message broker
 
