@@ -126,13 +126,12 @@ To create a manual page for a tool saved in foobar.R, create a file called fooba
         <ul>
           <li>Parameter 1: description</li>
         </ul>
-
         <h3>Details</h3>
-        <p>More detailed description...</p>
-    
+        <p>More detailed description...</p>    
         <h3>Output</h3>
         <ul>
           <li>Output 1: description</li>
         </ul>
-
     </body>
+
+Manual pages are stored to ´chipster/webstart/web-root/manual´.
