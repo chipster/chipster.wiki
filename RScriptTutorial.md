@@ -60,7 +60,7 @@ The tool should look like the following:
     # JTT 22.6.2006
     
     # Loads the file
-    file
+    file<-c("normalized.tsv")
 
 As you can see, there are two parts in the script. First there are 3 lines of header, which describes the tool for Chipster. After the header you have the script itself, just a regular script of R commands. The header is commented so that the description snippet can be conveniently part of the executable R script file. It is written using simple and compact description language called SADL. The most practical way to get started with SADL descriptions is to have a look at similar tools and their headers. For complete reference, look at [technical manual](TechnicalManual#describing-tools-with-sadl). 
 
@@ -87,17 +87,17 @@ To add or remove a tool, edit the corresponding module configuration file, e.g.:
 Tool can be removed by simply removing or commenting out the XML entry from the file. To add a tool, create a new entry. As an example, consider this snippet from **microarray-module.xml**: 
     
     
-    &lt;tool runtime="R-2.12"&gt;&lt;resource&gt;filter-expression.R&lt;/resource&gt;&lt;/tool&gt;
-    &lt;tool runtime="R-2.12"&gt;&lt;resource&gt;filter-flags.R&lt;/resource&gt;&lt;/tool&gt;
-    &lt;tool runtime="R-2.12"&gt;&lt;resource&gt;filter-sd.R&lt;/resource&gt;&lt;/tool&gt;
+    <tool runtime="R-2.12"><resource>filter-expression.R</resource></tool>
+    <tool runtime="R-2.12"><resource>filter-flags.R</resource></tool>
+    <tool runtime="R-2.12"><resource>filter-sd.R</resource></tool>
     
 
 To remove flag filtering and add p-value filtering, you would change the snippet to following: 
     
     
-    &lt;tool runtime="R-2.12"&gt;&lt;resource&gt;filter-expression.R&lt;/resource&gt;&lt;/tool&gt;
-    &lt;tool runtime="R-2.12"&gt;&lt;resource&gt;filter-sd.R&lt;/resource&gt;&lt;/tool&gt;
-    &lt;tool runtime="R-2.12"&gt;&lt;resource&gt;filter-pvalue.R&lt;/resource&gt;&lt;/tool&gt;
+    <tool runtime="R-2.12"><resource>filter-expression.R</resource></tool>
+    <tool runtime="R-2.12"><resource>filter-sd.R</resource></tool>
+    <tool runtime="R-2.12"><resource>filter-pvalue.R</resource></tool>
     
 
 The **runtime** attribute defines the runtime environment to use when running the tool. They are specified in _comp/config/runtimes.xml_. For R scripts, you need to pick the correct version of the R environment for your script (in these examples, it is R 2.12). As we have seen, scripts are stored in runtime specific subdirectories of the module. It means that tools can have different versions for different runtimes, allowing to cater for e.g. differences between R syntax. Mostly this functionality is used when a set of scripts is gradually updated to a later R version. 
@@ -114,6 +114,5 @@ The client has a More help button associated with each tool. It takes user to a 
 You can see a long list of HTML pages. Their names match tool names, but manual pages are not organised into module and runtime hierarchies. 
 
 To create a manual page for a tool saved in foobar.R, create a file called foobar.html and fill it in by e.g. using this template: 
-    
     
     
