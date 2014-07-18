@@ -739,7 +739,7 @@ Internal address is the actual IP or host name of the node that the server is ru
 
 ### Setting up SSL
 
-By default Chipster server installation uses plain TCP for communication. Setting up SSL is not trivial when using Java's default implementation, so it is not done by default. However here you'll find instructions on how to do it. 
+By default Chipster server installation uses plain TCP for communication. Setting up SSL is not trivial when using Java's default implementation, so it is not done by default. However here you'll find instructions on how to do it. In a production environment you should configure SSL at least to message broker.
 
 **Step 1. Locate keystore**
 
@@ -762,7 +762,15 @@ For each of the server components, you need to:
   * copy keystore.ks to chipster/<component>/security 
   * open chipster/<component>/conf/chipster-config.xml and in module "messaging" change protocol to "ssl" (you can change port also) 
 
-That's it. You also need to change setting in the module "security" if you have used other than default values; see [Generating SSL keys](#generating-ssl-keys) for more details. 
+**Step 4. Configure file broker**
+
+When you have done step 3, then all confidential information and metadata (including file names and owners) will be encrypted. You can also encrypt the payload of file transfers, though it will have impact on performance. To do so, you need to also configure the file broker to use SSL.
+
+First, you need to have SSL keystore set up (step 1). Then you just have to 
+
+  * open chipster/fileserver/conf/chipster-config.xml and in module "filebroker" within entry "url" change protocol from "http" to "https" (you can change port also) 
+
+That's it. You also need to change settings in the module "security" if you have used other than default values; see [Generating SSL keys](#generating-ssl-keys) for more details. 
 
 If the client application fails to start with UnknownHostException, the problem is that hostname cannot be resolved on the workstation. Java SSL requires that hostnames can be resolved for both endpoints. This can happen in Linux, so try "host foobar" on shell. If it says "host not found" your network is a bit problematic. You can add "foobar" to your /etc/hosts after localhost, like "127.0.0.1 localhost foobar", and it should work. You can also contact system administrator to find out why your hostname cannot be resolved. 
 
