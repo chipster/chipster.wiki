@@ -138,7 +138,7 @@ de-isoforms-cufflinks.tsv
 de-genes-cufflinks.bed
 de-isoforms-cufflinks.bed
 ```
-Command `view` shows more details about a dataset. You can also view the content the dataset using command `print`.
+Command `view` shows more details about the dataset. You can also view the content the dataset using command `print`.
 ```
 >>>view de-isoforms-cufflinks.tsv
 Dataset            de-isoforms-cufflinks.tsv
