@@ -103,7 +103,7 @@ Example sessions/microarray
 ```
 As mentioned earlier, it takes a few seconds for Chipster to start, so it faster to use it in interactive mode, where it needs to connect only once. On the other hand, if you want pipe results to other programs, use command line version instead. From now on, this page will show only the command, like its used in interactive mode, but feel free to put `bash chipster-cli.bash @credentials` in front of each command to do the same on command line.
 
-Let's open an example session. We have to add quotes around the name, because there is a space character in it.
+Let's open an example session. We have the name in quotes, because contains a space character.
 
     open-session "Example sessions/NGS"
 
