@@ -171,7 +171,7 @@ ngs		Utilities		SortGtf.java		Sort GTF
 ngs		Utilities		SortTsv.java		Sort TSV
 ngs		Utilities		SortVcf.java		Sort VCF
 ```
-Tool SortTsv.java` is our choice because our file is a TSV file. To run the tool, we need to know about its parameters.
+Tool `SortTsv.java` is our choice because our file is a TSV file. To run the tool, we need to know about its parameters.
 ```
 >>>tool SortTsv.java
 SortTsv.java		Utilities / Sort TSV
