@@ -64,7 +64,7 @@ Programs help text is printed:
 
     use 'COMMAND -h' to show command arguments
 ```
-We don't have to care about config file, because it is already set by the startup script. Client needs your username and password to connect ot Chipster server. You could give those as command line arguments, but it's better idea to save those in file. Use your favorite editor to create a file like this:
+We don't have to care about config file, because it is already set by the startup script. Client needs your username and password to connect ot Chipster server. You could give those as command line arguments, but it's better idea to save those in a file. Use your favorite editor to create a file like this:
 ```
 --username
 YOUR_USERNAME
@@ -77,7 +77,7 @@ For example, using `nano`:
 
 Type in content. Press `Ctrl-o` and `Enter` to save and `Ctrl-x` to quit.
 
-Now let's start Chipster in interactive mode using the credentials file. It takes a few seconds to connect. If you want to see how connecting is proggressing, enable also `--verbose` option.
+Now, let's start Chipster in interactive mode using the credentials file. It takes a few seconds to connect. If you want to see how connecting is proggressing, enable also `--verbose` option.
 
     bash chipster-cli.bash @credentials --verbose interactive
 
@@ -87,6 +87,21 @@ Fetching analysis descriptions... ok
 Chipster command line client in interactive mode, type '-h' for help or 'exit' to quit
 >>>
 ```
+Like the message suggests, you can enter `-h` to see again the help message above. All commands (excluding `interactive` and `exit`) are available both on command line and in the interactive mode. For example to list the available sessions on server, you can type the command in interactive mode:
+
+    >>>list-sessions
+
+Or directly on the command line (type `exit` to leave the interactive mode):
+
+    bash chipster-cli.bash @credentials list-sessions
+
+Both alternatives print the same list of example sessions.
+```
+Example sessions/
+Example sessions/NGS
+Example sessions/microarray
+```
+As mentioned earlier, it takes a few seconds for Chipster to start, so it faster to use it in interactive mode, where it needs to connect only once. On the other hand, if you want pipe results to other programs, use command line version instead. From now on, this page will show only the command, like its used in interactive mode, but feel free to put `bash chipster-cli.bash @credentials` in front of each command to do the same on command line.
 
 
 
