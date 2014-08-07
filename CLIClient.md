@@ -12,4 +12,4 @@ For the time being, Chipster command line client should be considered experiment
 
 Let's start by donwloading the startup script.
 
-   wget http://chipster.csc.fi/chipster-cli.bash
+    wget http://chipster.csc.fi/chipster-cli.bash
