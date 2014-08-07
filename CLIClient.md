@@ -11,16 +11,4 @@ Chipster bundles analysis tools and visualisations and therefore a graphical use
 For the time being, Chipster command line client should be considered experimental. So make sure you have good backups of your data. If you encounter any problems with the command line client, please let us know.
 
 Let's start by donwloading the startup script.
-`
-[ ]$ wget http://chipster.csc.fi/chipster-cli.bash
---2014-08-07 12:59:37--  http://vm0180.kaj.pouta.csc.fi:8081/chipster-cli.bash
-Resolving vm0180.kaj.pouta.csc.fi... 86.50.168.180
-Connecting to vm0180.kaj.pouta.csc.fi|86.50.168.180|:8081... connected.
-HTTP request sent, awaiting response... 200 OK
-Length: 451
-Saving to: `chipster-cli.bash'
-
-100%[===========================================================================>] 451         --.-K/s   in 0s      
-
-2014-08-07 12:59:37 (27,9 MB/s) - `chipster-cli.bash' saved [451/451]
-`
+`wget http://chipster.csc.fi/chipster-cli.bash`
