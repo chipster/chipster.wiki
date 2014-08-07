@@ -134,6 +134,138 @@ de-isoforms-cufflinks.tsv
 de-genes-cufflinks.bed
 de-isoforms-cufflinks.bed
 ```
+Command `view` shows more details about a dataset. You can also view the content the dataset using command `print`.
+```
+>>>view de-isoforms-cufflinks.tsv
+Dataset            de-isoforms-cufflinks.tsv
+Date               2014-05-21T13:20:14.290+03:00
+Size               3023 bytes
+Notes              
+Produced by tool   cuffdiff2.R
+Using inputs       h1-hESC.bam GM12878.bam
+Parameters         output.type=concise internalgtf=hg19 chr=chr1 fdr=0.05 mmread=no bias=no genome=hg19 
+
+Input of following tools and the datasets produced
+
+>>>print de-isoforms-cufflinks.tsv
+chr	start	end	test_id	gene_id	symbol	locus	sample_1	sample_2	status	FPKM_1	FPKM_2	log2_FC	test_stat	p_value	q_value	significant
+1	chr19	2476122	2478257	ENST00000215631	ENSG00000099860	GADD45B	chr19:2476122-2478257	q1	q2	OK	020971.3	Inf	NA	5e-05	0.00118333	yes
+2	chr19	2754711	2783354	ENST00000221566	ENSG00000104969	SGTA	chr19:2754711-2783354	q1	q2	OK	06756.25	Inf	NA	5e-05	0.00118333	yes
+...
+```
+Next we are going to sort this file. Command `tools` prints all available tools, but often it is more practical to make the list shorter with a search term. For example, see what sort tools are available.
+```
+>>>tools sort
+microarray		Utilities		sort-samples.R		Sort samples
+microarray		Utilities		sort-genes.R		Sort genes
+ngs		Utilities		samtools-sort-index-BAM.R		Sort and index BAM
+ngs		Utilities		samtools-convert-SAMtoBAM-sort-index.R		Convert SAM to BAM, sort and index
+ngs		Utilities		SortBed.java		Sort BED
+ngs		Utilities		SortGtf.java		Sort GTF
+ngs		Utilities		SortTsv.java		Sort TSV
+ngs		Utilities		SortVcf.java		Sort VCF
+```
+Tool SortTsv.java` is our choice because our file is a TSV file. To run the tool, we need to know about its parameters.
+```
+>>>tool SortTsv.java
+SortTsv.java		Utilities / Sort TSV
+
+    Sort a TSV file by chromosome and start position.
+
+PARAMETERS
+
+column		Chromosome column
+	single selection:
+		first		First
+		second		Second
 
 
-    
+    Select the column that contains chromosome information.
+```
+We need to know also how the `run` command is used.
+```
+>>>run -h
+usage: run [-h] tool-id [--dataset [DATASET [DATASET ...]]] [--parameter [PARAMETER [PARAMETER ...]]]
+
+positional arguments:
+  tool-id
+
+optional arguments:
+  -h, --help             show this help message and exit
+  --dataset [DATASET [DATASET ...]]
+                         input dataset(s) for a tool
+  --parameter [PARAMETER [PARAMETER ...]]
+                         set parameters for a tool, e.g. parameter=VALUE
+```
+Now we know enough to actually run the tool. When the next command prompt `>>>` appears, the job is completed.
+```
+>>>run SortTsv.java --dataset de-isoforms-cufflinks.tsv --parameter column=second
+Running....
+>>>
+```
+Finally, we can export the file and save everything in a zip session.
+```
+>>>export sorted.tsv
+>>>save-session tutorial.zip
+>>>exit
+```
+Next time you start Chipster command line client in this same directory, it will continue where you left it. It saves its state in a file called `cli-working-copy.zip`. When you want to remove all datasets and start from the scracth again, use command `clear-session` or delete this file.
+
+## Programmatical access and scripting
+
+The default output of the program is ment for humans and might be changed whenever we found out a better way to present that information. For scripts you should use output in yaml format, which presents the data itself and which we try to keep more stable.
+```
+bash chipster-cli.bash @credentials --yaml tools sort
+local: {}
+microarray:
+  Preprocessing: []
+  Statistics: []
+  Pathways: []
+  Visualisation: []
+  Quality control: []
+  Annotation: []
+  Clustering: []
+  Normalisation: []
+  Utilities:
+  - name: Sort samples
+    tool: sort-samples.R
+  - name: Sort genes
+    tool: sort-genes.R
+  Copy number aberrations: []
+  Promoter analysis: []
+internal: {}
+misc:
+  Phylogeny: []
+  Protein sequence analysis: []
+  Sequence alignment: []
+  Data retrieval: []
+  Sequence utilities: []
+  Other tools: []
+  Nucleic sequence analysis: []
+  BLAST: []
+ngs:
+  Preprocessing: []
+  RNA-seq: []
+  Metagenomics: []
+  Variants: []
+  miRNA-seq: []
+  Quality control: []
+  CNA-seq: []
+  Alignment: []
+  ChIP-seq and FAIRE-seq: []
+  Matching sets of genomic regions: []
+  Utilities:
+  - name: Sort and index BAM
+    tool: samtools-sort-index-BAM.R
+  - name: Convert SAM to BAM, sort and index
+    tool: samtools-convert-SAMtoBAM-sort-index.R
+  - name: Sort BED
+    tool: SortBed.java
+  - name: Sort GTF
+    tool: SortGtf.java
+  - name: Sort TSV
+    tool: SortTsv.java
+  - name: Sort VCF
+    tool: SortVcf.java
+```
+
