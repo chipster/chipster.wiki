@@ -87,7 +87,7 @@ Fetching analysis descriptions... ok
 Chipster command line client in interactive mode, type '-h' for help or 'exit' to quit
 >>>
 ```
-Like the message suggests, you can enter `-h` to see again the help message above. All commands (excluding `interactive` and `exit`) are available both on command line and in the interactive mode. For example to list the available sessions on server, you can type the command in interactive mode:
+Like the message suggests, you can enter `-h` to see again the help message above. All commands are available both on command line and in the interactive mode. For example to list the available sessions on server, you can type the command in interactive mode:
 
     >>>list-sessions
 
