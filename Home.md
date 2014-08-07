@@ -8,6 +8,7 @@ This Wiki contains technical manuals for all versions of Chipster. They cover is
   * Miscellaneous 
     * [R script integration tutorial](RScriptTutorial) 
     * [Setting up SSH mount tutorial](SSHMountTutorial) 
+    * [Chipster command line client](CLIClient)
 
   
 For more documentation, including end user documentation, please see [documentation page](http://chipster.github.io/chipster/#documentation). 
