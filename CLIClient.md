@@ -103,6 +103,36 @@ Example sessions/microarray
 ```
 As mentioned earlier, it takes a few seconds for Chipster to start, so it faster to use it in interactive mode, where it needs to connect only once. On the other hand, if you want pipe results to other programs, use command line version instead. From now on, this page will show only the command, like its used in interactive mode, but feel free to put `bash chipster-cli.bash @credentials` in front of each command to do the same on command line.
 
+Let's open one an example session. We have to add quotes around the name, because there is a space character in it.
 
+    open-session "Example sessions/NGS"
 
+`list` command prints the list of datasets in this session.
+```
+h1-hESC_RNAseq.fastq
+per_base_sequence_content.png
+per_base_quality.png
+PrinseqReport-viewInExternalBrowser.html
+GM12878_RNAseq.fastq
+per_base_sequence_content.png
+per_base_quality.png
+trimmed.fastq
+trimmed.fastq
+insertions.bed
+GM12878.bam
+junctions.bed
+GM12878.bam.bai
+deletions.bed
+insertions.bed
+h1-hESC.bam
+junctions.bed
+h1-hESC.bam.bai
+deletions.bed
+de-genes-cufflinks.tsv
+cufflinks-log.txt
+de-isoforms-cufflinks.tsv
+de-genes-cufflinks.bed
+de-isoforms-cufflinks.bed
+```
 
+    
