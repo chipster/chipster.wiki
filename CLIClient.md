@@ -16,7 +16,7 @@ Let's start by donwloading the startup script. You have to do this only once.
 
 Run it.
 
-<verbose>
+`
     bash chipster-cli.bash 
 
 Programs help text is printed:
@@ -64,4 +64,4 @@ Programs help text is printed:
     exit (quit)          quit interactive mode
 
     use 'COMMAND -h' to show command arguments
-</verbose>
+`
