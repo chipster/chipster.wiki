@@ -18,9 +18,8 @@ Run it.
 
     bash chipster-cli.bash 
 
-```
 Programs help text is printed:
-
+```
     usage: Chipster command line client
        [-h] [-c CONFIG] [-u USERNAME] [-p PASSWORD] [-W WORKING-COPY] [-v] [-q] [-y]
        {list,view,print,history,rename,delete,import,export,tools,tool,run,save-workflow,run-workflow,open-session,save-session,clear-session,list-sessions,delete-session,interactive,exit,quit}
