@@ -107,7 +107,7 @@ As mentioned earlier, it takes a few seconds for Chipster to start, but interact
 
 ## Open session and inspect it
 
-Let's open an example session. We have the put name in quotes, because contains a space character.
+Let's open an example session. We have the put name in quotes, because there is a space character in it.
 
     open-session "Example sessions/NGS"
 
