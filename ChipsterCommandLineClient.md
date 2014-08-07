@@ -64,7 +64,7 @@ Program's help text is printed.
 
     use 'COMMAND -h' to show command arguments
 ```
-We don't have to care about config file, because it is already set by the startup script. Client needs your username and password to connect ot Chipster server. You could give those as command line arguments, but it's better idea to save those in a file. Use your favorite editor to create a file like this:
+Client needs your username and password to connect to Chipster server. We don't have to care about config file, because it is already set by the startup script. You could the username and password direclty in command line arguments, but it's better idea to save those in a file. Use your favorite editor to create a file like this:
 ```
 --username
 YOUR_USERNAME
