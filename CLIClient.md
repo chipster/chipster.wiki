@@ -11,4 +11,5 @@ Chipster bundles analysis tools and visualisations and therefore a graphical use
 For the time being, Chipster command line client should be considered experimental. So make sure you have good backups of your data. If you encounter any problems with the command line client, please let us know.
 
 Let's start by donwloading the startup script.
+
    wget http://chipster.csc.fi/chipster-cli.bash
