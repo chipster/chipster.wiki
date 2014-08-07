@@ -8,7 +8,7 @@ Chipster bundles analysis tools and visualisations and therefore a graphical use
 * want to produce Chipster sessions in your custom data pipeline
 * have a pile of chipster sessions and want to extract what tools were run in them and with what parameters
 
-For the time being, Chipster command line client should be considered experimental. So make sure you have good backups of your data. If you encounter any problems with the command line client, please let us know.
+Chipster command line client is tested only with Linux and OS X. For the time being, it should be considered experimental, so make sure you have good backups of your data. If you encounter any problems with the command line client, please let us know.
 
 Let's start by donwloading the startup script. You have to do this only once.
 
@@ -64,3 +64,30 @@ Programs help text is printed:
 
     use 'COMMAND -h' to show command arguments
 ```
+We don't have to care about config file, because it is already set by the startup script. Client needs your username and password to connect ot Chipster server. You could give those as command line arguments, but it's better idea to save those in file. Use your favorite editor to create a file like this:
+```
+--username
+YOUR_USERNAME
+--password
+YOUR_PASSWORD
+```
+For example, using `nano`:
+
+    nano credentials
+
+Type in content. Press `Ctrl-o` and `Enter` to save and `Ctrl-x` to quit.
+
+Now let's start Chipster in interactive mode using the credentials file. It takes a few seconds to connect. If you want to see how connecting is proggressing, enable also `--verbose` option.
+
+    bash chipster-cli.bash @credentials --verbose interactive
+
+```
+Connecting to broker at chipster.csc.fi... ok
+Fetching analysis descriptions... ok
+Chipster command line client in interactive mode, type '-h' for help or 'exit' to quit
+>>>
+```
+
+
+
+
