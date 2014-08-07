@@ -18,7 +18,7 @@ Run it.
 
     bash chipster-cli.bash 
 
-Program's help text is printed:
+Program's help text is printed.
 ```
     usage: Chipster command line client
        [-h] [-c CONFIG] [-u USERNAME] [-p PASSWORD] [-W WORKING-COPY] [-v] [-q] [-y]
