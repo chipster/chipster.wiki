@@ -2,6 +2,8 @@
 
 **Not yet released!**
 
+## Getting started
+
 Chipster bundles analysis tools and visualisations and therefore a graphical user interface is an obvious choice. However, sometimes it's easier to work on the comand line, for example when you
 * want to automate analysis steps with shell scripts
 * have big data files on a server to which you only have a command line access
@@ -103,6 +105,8 @@ Example sessions/microarray
 ```
 As mentioned earlier, it takes a few seconds for Chipster to start, but interactive mode needs to connect only once and is therefore faster to use. On the other hand, if you want pipe results to other programs, use command line version instead. From now on, this page will show only the command, like its used in interactive mode, but feel free to put `bash chipster-cli.bash @credentials` in front of each command to do the same on command line.
 
+## Open session and inspect it
+
 Let's open an example session. We have the name in quotes, because contains a space character.
 
     open-session "Example sessions/NGS"
@@ -153,6 +157,8 @@ chr	start	end	test_id	gene_id	symbol	locus	sample_1	sample_2	status	FPKM_1	FPKM_
 2	chr19	2754711	2783354	ENST00000221566	ENSG00000104969	SGTA	chr19:2754711-2783354	q1	q2	OK	06756.25	Inf	NA	5e-05	0.00118333	yes
 ...
 ```
+## Running a tool
+
 Next we are going to sort this file. Command `tools` prints all available tools, but often it is more practical to make the list shorter with a search term. For example, see what sort tools are available.
 ```
 >>>tools sort
@@ -203,6 +209,8 @@ Now we know enough to actually run the tool. When the next command prompt `>>>` 
 Running....
 >>>
 ```
+## Save changes
+
 Finally, we can export the file and save everything in a zip session.
 ```
 >>>export sorted.tsv
