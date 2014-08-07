@@ -8,7 +8,7 @@ Chipster bundles analysis tools and visualisations and therefore a graphical use
 * want to produce Chipster sessions in your custom data pipeline
 * have a pile of chipster sessions and want to extract what tools were run in them and with what parameters
 
-Chipster command line client is tested only with Linux and OS X. For the time being, it should be considered experimental, so make sure you have good backups of your data. If you encounter any problems with the command line client, please let us know.
+Chipster command line client is tested only on Linux and OS X. For the time being, it should be considered experimental, so make sure you have good backups of your data. If you encounter any problems with the command line client, please let us know.
 
 Let's start by donwloading the startup script. You have to do this only once.
 
