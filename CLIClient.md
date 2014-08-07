@@ -16,9 +16,9 @@ Let's start by donwloading the startup script. You have to do this only once.
 
 Run it.
 
-`
     bash chipster-cli.bash 
 
+'''
 Programs help text is printed:
 
     usage: Chipster command line client
@@ -64,4 +64,4 @@ Programs help text is printed:
     exit (quit)          quit interactive mode
 
     use 'COMMAND -h' to show command arguments
-`
+'''
