@@ -107,7 +107,7 @@ Let's open one an example session. We have to add quotes around the name, becaus
 
     open-session "Example sessions/NGS"
 
-`list` command prints the list of datasets in this session.
+Command `list` prints the list of datasets in this session.
 ```
 h1-hESC_RNAseq.fastq
 per_base_sequence_content.png
@@ -134,5 +134,6 @@ de-isoforms-cufflinks.tsv
 de-genes-cufflinks.bed
 de-isoforms-cufflinks.bed
 ```
+
 
     
