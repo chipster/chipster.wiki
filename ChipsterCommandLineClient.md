@@ -217,7 +217,7 @@ Finally, we can export the file and save everything in a zip session.
 >>>save-session tutorial.zip
 >>>exit
 ```
-Next time you start Chipster command line client in this same directory, it will continue where you left it. It saves its state in a file called `cli-working-copy.zip`. When you want to remove all datasets and start from the scracth again, use command `clear-session` or delete this file.
+Next time you start Chipster command line client in this same directory, it will continue where you left it. It saves its state in a file called `cli-working-copy.zip`. When you want to remove all datasets and start from the scratch again, use command `clear-session` or delete this file.
 
 ## Programmatical access and scripting
 
