@@ -22,12 +22,12 @@ Run it.
 
 Program's help text is printed.
 ```
-    usage: Chipster command line client
+usage: Chipster command line client
        [-h] [-c CONFIG] [-u USERNAME] [-p PASSWORD] [-W WORKING-COPY] [-v] [-q] [-y]
-       {list,view,print,history,rename,delete,import,export,tools,tool,run,save-workflow,run-workflow,open-session,save-session,clear-session,list-sessions,delete-session,interactive,exit,quit}
+       {list-datasets,dataset,print,history,rename,delete,import,export,list-tools,tool,run,save-workflow,run-workflow,open-session,save-session,clear-session,list-sessions,delete-session,interactive,exit,quit}
        ...
 
-    optional arguments:
+optional arguments:
   -h, --help             show this help message and exit
   -c CONFIG, --config CONFIG
                          chipster client configuration file
@@ -41,18 +41,18 @@ Program's help text is printed.
   -q, --quiet            uppress status messages and print only requested data
   -y, --yaml             output in yaml format for programmatical access
 
-    commands:
-  {list,view,print,history,rename,delete,import,export,tools,tool,run,save-workflow,run-workflow,open-session,save-session,clear-session,list-sessions,delete-session,interactive,exit,quit}
-    list                 list datasets
-    view                 view dataset details
+commands:
+  {list-datasets,dataset,print,history,rename,delete,import,export,list-tools,tool,run,save-workflow,run-workflow,open-session,save-session,clear-session,list-sessions,delete-session,interactive,exit,quit}
+    list-datasets        list datasets
+    dataset              view dataset details
     print                output dataset contents
     history              view history, set verbose to view also source codes
     rename               rename dataset
     delete               delete dataset
     import               import file
     export               export dataset to file
-    tools                list tools, search term is optional
-    tool                 show tool details
+    list-tools           list tools, search term is optional
+    tool                 show tool details, set verbose to view parameter help texts.
     run                  run tool
     save-workflow        save workflow
     run-workflow         run workflow
@@ -64,7 +64,7 @@ Program's help text is printed.
     interactive          enter interactive mode
     exit (quit)          quit interactive mode
 
-    use 'COMMAND -h' to show command arguments
+use 'COMMAND -h' to show command arguments
 ```
 Client needs your username and password to connect to Chipster server. The help text above mentions also config file, but we don't have to care about it, because it is already set by the startup script. You could enter the username and password directly in command line arguments, but it's better idea to save those in a file. Use your favorite editor to create a file like this:
 ```
@@ -77,7 +77,7 @@ For example, using `nano`:
 
     nano credentials
 
-Type in content. Press `Ctrl-o` and `Enter` to save and `Ctrl-x` to quit.
+Type in content. Press `Ctrl-O` and `Enter` to save and `Ctrl-X` to quit.
 
 Now, let's start Chipster in interactive mode using the credentials file. It takes a few seconds to connect. If you want to see how connecting is proggressing, enable also `--verbose` option.
 
@@ -111,7 +111,7 @@ Let's open an example session. We have the put name in quotes, because there is 
 
     open-session "Example sessions/NGS"
 
-Command `list` prints the list of datasets in this session.
+Command `list-datasets` prints the list of datasets in this session.
 ```
 h1-hESC_RNAseq.fastq
 per_base_sequence_content.png
@@ -138,9 +138,9 @@ de-isoforms-cufflinks.tsv
 de-genes-cufflinks.bed
 de-isoforms-cufflinks.bed
 ```
-Command `view` shows more details about the dataset. You can also view the content of the dataset using command `print`.
+Command `dataset` shows more details about the dataset. You can also view the content of the dataset using command `print`.
 ```
->>>view de-isoforms-cufflinks.tsv
+>>>dataset de-isoforms-cufflinks.tsv
 Dataset            de-isoforms-cufflinks.tsv
 Date               2014-05-21T13:20:14.290+03:00
 Size               3023 bytes
@@ -149,7 +149,8 @@ Produced by tool   cuffdiff2.R
 Using inputs       h1-hESC.bam GM12878.bam
 Parameters         output.type=concise internalgtf=hg19 chr=chr1 fdr=0.05 mmread=no bias=no genome=hg19 
 
-Input of following tools and the datasets produced
+INPUT OF                                          OUTPUT DATASETS
+SortTsv.java                                      sorted.tsv sorted.tsv
 
 >>>print de-isoforms-cufflinks.tsv
 chr	start	end	test_id	gene_id	symbol	locus	sample_1	sample_2	status	FPKM_1	FPKM_2	log2_FC	test_stat	p_value	q_value	significant
@@ -159,32 +160,33 @@ chr	start	end	test_id	gene_id	symbol	locus	sample_1	sample_2	status	FPKM_1	FPKM_
 ```
 ## Running a tool
 
-Next we are going to sort this file. Command `tools` prints all available tools, but often it is more practical to make the list shorter with a search term. For example, see what sort tools are available.
+Next we are going to sort this file. Command `list-tools` prints all available tools, but often it is more practical to make the list shorter with a search term. For example, see what sort tools are available.
 ```
->>>tools sort
-microarray		Utilities		sort-samples.R		Sort samples
-microarray		Utilities		sort-genes.R		Sort genes
-ngs		Utilities		samtools-sort-index-BAM.R		Sort and index BAM
-ngs		Utilities		samtools-convert-SAMtoBAM-sort-index.R		Convert SAM to BAM, sort and index
-ngs		Utilities		SortBed.java		Sort BED
-ngs		Utilities		SortGtf.java		Sort GTF
-ngs		Utilities		SortTsv.java		Sort TSV
-ngs		Utilities		SortVcf.java		Sort VCF
+>>>list-tools sort
+microarray          Utilities                               sort-samples.R                                    Sort samples                            
+microarray          Utilities                               sort-genes.R                                      Sort genes                              
+ngs                 Utilities                               samtools-sort-index-BAM.R                         Sort and index BAM                      
+ngs                 Utilities                               samtools-convert-SAMtoBAM-sort-index.R            Convert SAM to BAM, sort and index      
+ngs                 Utilities                               SortBed.java                                      Sort BED                                
+ngs                 Utilities                               SortGtf.java                                      Sort GTF                                
+ngs                 Utilities                               SortTsv.java                                      Sort TSV                                
+ngs                 Utilities                               SortVcf.java                                      Sort VCF
 ```
-Tool `SortTsv.java` is our choice because our file is a TSV file. To run the tool, we need to know about its parameters.
+Tool `SortTsv.java` is our choice because our file is a TSV file. To run the tool, we need to know about its parameters. Use --verbose option to see also help texts for each parameter.
 ```
->>>tool SortTsv.java
-SortTsv.java		Utilities / Sort TSV
+>>>--verbose tool SortTsv.java
+SortTsv.java                                      Utilities / Sort TSV                              
 
     Sort a TSV file by chromosome and start position.
 
 PARAMETERS
 
-column		Chromosome column
-	single selection:
-		first		First
-		second		Second
+column                        single selection, default               
+    Chromosome column
 
+    OPTION                                                      NAME
+    first                                                       First
+    second                                                      Second
 
     Select the column that contains chromosome information.
 ```
@@ -223,57 +225,23 @@ Next time you start Chipster command line client in this same directory, it will
 
 The default output of the program is ment for humans and might be changed whenever we found out a better way to present that information. For scripts you should use output in yaml format, which presents the data itself and which we try to keep more stable.
 ```
-bash chipster-cli.bash @credentials --yaml tools sort
-local: {}
-microarray:
-  Preprocessing: []
-  Statistics: []
-  Pathways: []
-  Visualisation: []
-  Quality control: []
-  Annotation: []
-  Clustering: []
-  Normalisation: []
-  Utilities:
-  - name: Sort samples
-    tool: sort-samples.R
-  - name: Sort genes
-    tool: sort-genes.R
-  Copy number aberrations: []
-  Promoter analysis: []
-internal: {}
-misc:
-  Phylogeny: []
-  Protein sequence analysis: []
-  Sequence alignment: []
-  Data retrieval: []
-  Sequence utilities: []
-  Other tools: []
-  Nucleic sequence analysis: []
-  BLAST: []
-ngs:
-  Preprocessing: []
-  RNA-seq: []
-  Metagenomics: []
-  Variants: []
-  miRNA-seq: []
-  Quality control: []
-  CNA-seq: []
-  Alignment: []
-  ChIP-seq and FAIRE-seq: []
-  Matching sets of genomic regions: []
-  Utilities:
-  - name: Sort and index BAM
-    tool: samtools-sort-index-BAM.R
-  - name: Convert SAM to BAM, sort and index
-    tool: samtools-convert-SAMtoBAM-sort-index.R
-  - name: Sort BED
-    tool: SortBed.java
-  - name: Sort GTF
-    tool: SortGtf.java
-  - name: Sort TSV
-    tool: SortTsv.java
-  - name: Sort VCF
-    tool: SortVcf.java
+bash chipster-cli.bash @credentials --yaml tool SortTsv.java
+help: ''
+description: Sort a TSV file by chromosome and start position.
+name: Utilities / Sort TSV
+tool: SortTsv.java
+parameters:
+- min: 0
+  default: ''
+  max: 1
+  parameter: column
+  description: Select the column that contains chromosome information.
+  name: Chromosome column
+  type: ENUM
+  options:
+  - name: First
+    option: first
+  - name: Second
+    option: second
 ```
 
