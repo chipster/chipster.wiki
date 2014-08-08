@@ -1,6 +1,39 @@
+
 # Technical manual for Chipster
 
 The manual covers Chipster platform version 3.0 and later. It instructs in setting up your own Chipster server, adding your own tools into Chipster, and more. For the user manual, please see http://chipster.csc.fi/manual/. 
+
+## Table of contents
+
+* [Technical manual for Chipster](#technical-manual-for-chipster)
+    * [Introduction](#introduction)
+* [System installation](#system-installation)
+    * [Virtual machine installation](#virtual-machine-installation)
+    * [System installation in Linux](#system-installation-in-linux)
+    * [Tool installation in Linux](#tool-installation-in-linux)
+    * [Client installation in Linux](#client-installation-in-linux)
+    * [Installation in Mac OS X](#installation-in-mac-os-x)
+    * [Installation in Windows](#installation-in-windows)
+* [System administration](#system-administration)
+    * [Chipster architecture](#chipster-architecture)
+    * [Running components](#running-components)
+    * [Upgrading server installation](#upgrading-server-installation)
+    * [Directory layout](#directory-layout)
+    * [Configuration system](#configuration-system)
+    * [Firewalls and proxies](#firewalls-and-proxies)
+    * [NAT](#nat)
+    * [Secure communications](#secure-communications)
+    * [Authentication](#authentication)
+    * [Message broker](#message-broker)
+    * [File broker](#file-broker)
+    * [Compute service](#compute-service)
+    * [Authentication service](#authentication-service)
+    * [Manager service](#manager-service)
+* [Tool development](#tool-development)
+    * [Writing Chipster tools](#writing-chipster-tools)
+    * [Describing tools with SADL](#describing-tools-with-sadl)
+    * [Tool conventions](#tool-conventions)
+ 
 
 ## Introduction
 
