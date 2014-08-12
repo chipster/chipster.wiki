@@ -285,6 +285,9 @@ bash chipster-cli.bash @credentials save-session $2
 ```
 #!/bin/bash
 
+# exit on error
+set -e
+
 if [[ -z $1 ]]
 then 
     echo "usage: extract-tools.bash INPUT_SESSION.ZIP OUTPUT_SESSION.ZIP"
@@ -315,6 +318,9 @@ rm datasets tools
 The previous example is easy to understand, but it takes quite a while to run. If you think about abusing interactive mode to make it faster, here it is. However, the speed problem should really be fixed in the client itself to keep the scripts as clear as possible and not like this.
 ```
 #!/bin/bash
+
+# exit on error
+set -e
 
 if [[ -z $1 ]]
 then 
