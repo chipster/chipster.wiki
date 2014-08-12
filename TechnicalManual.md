@@ -1,4 +1,3 @@
-
 # Technical manual for Chipster
 
 The manual covers Chipster platform version 3.0 and later. It instructs in setting up your own Chipster server, adding your own tools into Chipster, and more. For the user manual, please see http://chipster.csc.fi/manual/. 
@@ -454,7 +453,7 @@ Chipster server supports is not supported on Mac OS X. We recommend virtual mach
 
 Chipster client is fully Windows compatible and supported on Windows platforms. It installs automatically with Java Web Start. 
 
-Chipster server supports is not supported on Windows. We recommend virtual machine installation for the server environment in Mac OS X. 
+Chipster server supports is not supported on Windows. We recommend virtual machine installation for the server environment in Windows. 
 
 # System administration
 
@@ -586,7 +585,8 @@ Chipster directory layout is different on client and server sides. On client sid
 Application data (logs, SSL keys, user preferences) is stored in a one place and user data (sessions, workflows) in another. 
 
   * Windows 
-    * Application data stored in Local Settings\Application Data\Chipster inside user's home directory 
+    * Application data stored in Local Settings\Application Data\Chipster inside user's home directory (in Windows XP?)
+    * Application data stored in AppData\Local\Chipster inside user's home directory  (in Windows 7)
     * User data stored in My Documents inside user's home directory 
   * Mac OS X 
     * Application data stored in Library/Application Support/Chipster inside user's home directory 
