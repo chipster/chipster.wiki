@@ -222,7 +222,7 @@ Finally, we can export the file and save everything in a zip session.
 Next time you start Chipster command line client in this same directory, it will continue where you left it. It saves its state in a file called `cli-working-copy.zip`. When you want to remove all datasets and start from the scratch again, use command `clear-session` or delete this file.
 
 ## Programmatical access and scripting
-
+### Yaml output
 The default output of the program is ment for humans and might be changed whenever we found out a better way to present that information. For scripts you should use output in yaml format, which presents the data itself and which we try to keep more stable.
 ```
 bash chipster-cli.bash @credentials --yaml tool SortTsv.java
@@ -244,4 +244,121 @@ parameters:
   - name: Second
     option: second
 ```
+In command lines scripts, use [shyaml](https://github.com/0k/shyaml) to parse these yaml outputs. See its documentation for installation instructions.
+### Example 1: Run SortBed.java tool for each BED file in a session
+```
+#!/bin/bash
 
+# exit on error
+set -e
+
+if [[ -z $2 ]]
+then 
+    echo "usage: sort-bed.bash INPUT_SESSION.ZIP OUTPUT_SESSION.ZIP"
+    exit 1
+fi
+
+# open session
+bash chipster-cli.bash @credentials clear-session
+bash chipster-cli.bash @credentials open-session $1
+
+# find BED files
+bash chipster-cli.bash @credentials --yaml list-datasets | shyaml get-values | grep ".bed" > datasets
+
+while read dataset
+do
+    echo "sorting $dataset..."
+
+    # run sort tool
+    bash chipster-cli.bash @credentials --quiet run SortBed.java --dataset $dataset
+
+    # rename output
+    filename=$(basename $dataset .bed)
+    bash chipster-cli.bash @credentials rename sorted.bed $filename-sort.bed
+done < datasets
+rm datasets
+
+# save session
+bash chipster-cli.bash @credentials save-session $2
+```
+### Example 2: List all tools used in the session
+```
+#!/bin/bash
+
+if [[ -z $1 ]]
+then 
+    echo "usage: extract-tools.bash INPUT_SESSION.ZIP OUTPUT_SESSION.ZIP"
+    exit 1
+fi
+
+# open session
+bash chipster-cli.bash @credentials clear
+bash chipster-cli.bash @credentials open-session $1
+
+# list datasets
+bash chipster-cli.bash @credentials --yaml list-datasets | shyaml get-values > datasets
+
+rm -f tools
+while read dataset
+do
+    # get a source tool of the dataset
+    bash chipster-cli.bash @credentials --yaml dataset $dataset | shyaml get-value tool >> tools
+    echo "" >> tools
+done < datasets
+
+# remove duplicates
+cat tools | sort | uniq
+
+rm datasets tools
+```
+### Example 2.1: List all tools used in the session
+The previous example is easy to understand, but it takes quite a while to run. If you think about abusing interactive mode to make it faster, here it is. However, the speed problem should really be fixed in the client itself to keep the scripts as clear as possible and not like this.
+```
+#!/bin/bash
+
+if [[ -z $1 ]]
+then 
+    echo "usage: extract-tools2.bash INPUT_SESSION.ZIP OUTPUT_SESSION.ZIP"
+    exit 1
+fi
+
+# open session
+bash chipster-cli.bash @credentials clear
+bash chipster-cli.bash @credentials open-session $1
+
+# list datasets
+bash chipster-cli.bash @credentials --yaml list-datasets | shyaml get-values > datasets
+
+# this will be used to separate yaml outputs
+echo "---" > yaml-delimiter
+
+# prepare a list of commands
+rm -f commands
+echo "--quiet import yaml-delimiter" >> commands
+
+while read dataset
+do
+    echo "--quiet print yaml-delimiter" >> commands
+    echo "--yaml --quiet dataset $dataset" >> commands
+done < datasets
+
+echo "exit" >> commands
+
+# run the list of commands in interactive mode
+cat commands | bash chipster-cli.bash @credentials --yaml --quiet interactive > tool-yamls
+
+# split the multi-document yaml to separate files
+awk '/---/{n++}{print >"tool-" n ".yaml" }' tool-yamls
+
+rm -f tools
+for f in tool-*.yaml
+do
+    cat $f | shyaml get-value tool >> tools
+    echo "" >> tools
+done
+
+# remove duplicates
+cat tools | sort | uniq
+
+rm datasets commands tools yaml-delimiter tool-yamls
+```
