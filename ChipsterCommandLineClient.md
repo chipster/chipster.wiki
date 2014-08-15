@@ -325,15 +325,15 @@ set -e
 
 if [[ -z $1 ]]
 then 
-    echo "usage: extract-tools2.bash INPUT_SESSION.ZIP OUTPUT_SESSION.ZIP"
+    echo "usage: extract-tools2.bash INPUT_SESSION.ZIP"
     exit 1
 fi
 
-# open session
+echo "Opening session..."
 bash chipster-cli.bash @credentials clear
 bash chipster-cli.bash @credentials open-session $1
 
-# list datasets
+echo "Listing datasets..."
 bash chipster-cli.bash @credentials --yaml list-datasets | shyaml get-values > datasets
 
 # this will be used to separate yaml outputs
@@ -351,7 +351,7 @@ done < datasets
 
 echo "exit" >> commands
 
-# run the list of commands in interactive mode
+echo "Getting a list of tools..."
 cat commands | bash chipster-cli.bash @credentials --yaml --quiet interactive > tool-yamls
 
 # split the multi-document yaml to separate files
@@ -364,8 +364,8 @@ do
     echo "" >> tools
 done
 
-# remove duplicates
+echo "Sorted list of all tools:"
 cat tools | sort | uniq
 
-rm datasets commands tools yaml-delimiter tool-yamls
+rm datasets commands tools yaml-delimiter tool-yamls tool-*.yaml
 ```
