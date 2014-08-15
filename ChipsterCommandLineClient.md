@@ -258,16 +258,16 @@ then
     exit 1
 fi
 
-# open session
+echo "Opening session $1..."
 bash chipster-cli.bash @credentials clear-session
 bash chipster-cli.bash @credentials open-session $1
 
-# find BED files
+echo "Searching BED files..."
 bash chipster-cli.bash @credentials --yaml list-datasets | shyaml get-values | grep ".bed" > datasets
 
 while read dataset
 do
-    echo "sorting $dataset..."
+    echo "Sorting $dataset..."
 
     # run sort tool
     bash chipster-cli.bash @credentials --quiet run SortBed.java --dataset $dataset
@@ -278,8 +278,9 @@ do
 done < datasets
 rm datasets
 
-# save session
+echo "Saving session $2..."
 bash chipster-cli.bash @credentials save-session $2
+
 ```
 ### Example 2: List all tools used in the session
 ```
