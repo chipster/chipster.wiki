@@ -291,26 +291,26 @@ set -e
 
 if [[ -z $1 ]]
 then 
-    echo "usage: extract-tools.bash INPUT_SESSION.ZIP OUTPUT_SESSION.ZIP"
+    echo "usage: extract-tools.bash INPUT_SESSION.ZIP"
     exit 1
 fi
 
-# open session
+echo "Opening session $1..."
 bash chipster-cli.bash @credentials clear
 bash chipster-cli.bash @credentials open-session $1
 
-# list datasets
+echo "Listing datasets..."
 bash chipster-cli.bash @credentials --yaml list-datasets | shyaml get-values > datasets
 
 rm -f tools
 while read dataset
 do
-    # get a source tool of the dataset
-    bash chipster-cli.bash @credentials --yaml dataset $dataset | shyaml get-value tool >> tools
-    echo "" >> tools
+    tool=$(bash chipster-cli.bash @credentials --yaml dataset $dataset | shyaml get-value tool)
+    echo $tool >> tools
+    echo "Dataset $dataset was produced by tool $tool"
 done < datasets
 
-# remove duplicates
+echo "Sorted list of all tools:"
 cat tools | sort | uniq
 
 rm datasets tools
