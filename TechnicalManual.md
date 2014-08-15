@@ -32,6 +32,7 @@ The manual covers Chipster platform version 3.0 and later. It instructs in setti
     * [Writing Chipster tools](#writing-chipster-tools)
     * [Describing tools with SADL](#describing-tools-with-sadl)
     * [Tool conventions](#tool-conventions)
+* [Troubleshooting](#troubleshooting)
  
 
 ## Introduction
@@ -1186,3 +1187,7 @@ The goal in Chipster is to always produce a coherent user experience. Here are s
 ### Sequence analysis module (Embster)
 
   * Follow EMBOSS conventions 
+
+## Troubleshooting
+
+For getting support, we recommend using the [chipster-tech mailing list](http://chipster.github.io/chipster/#mailing-lists). You don't need to subscribe to send or view messages.
