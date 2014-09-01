@@ -1,7 +1,5 @@
 # Chipster command line client
 
-**Not yet released!**
-
 ## Getting started
 
 Chipster bundles analysis tools and visualisations and therefore a graphical user interface is an obvious choice. However, sometimes it's easier to work on the comand line, for example when you
@@ -282,7 +280,34 @@ echo "Saving session $2..."
 bash chipster-cli.bash @credentials save-session $2
 
 ```
-### Example 2: List all tools used in the session
+### Example 2: Iterate throught the list of all tools
+```
+#!/bin/bash
+
+# exit on error
+set -e
+
+echo "Get a list of all tools..."
+
+bash chipster-cli.bash @credentials --yaml list-tools > tools.yaml
+
+rm -f tool-list
+
+cat tools.yaml | shyaml keys | while read key
+do
+  cat tools.yaml | shyaml keys "$key" | while read category
+  do
+    cat tools.yaml | shyaml get-values-0 "$key.$category" | while read -r -d $'\0' tool
+    do
+      echo "$tool" | shyaml get-value tool >> tool-list
+      echo "" >> tool-list
+    done
+  done
+done
+
+cat tool-list | sort | uniq
+```
+### Example 3: List all tools used in the session
 ```
 #!/bin/bash
 
@@ -315,7 +340,7 @@ cat tools | sort | uniq
 
 rm datasets tools
 ```
-### Example 2.1: List all tools used in the session
+### Example 3.1: List all tools used in the session
 The previous example is easy to understand, but it takes quite a while to run. If you think about abusing interactive mode to make it faster, here it is. However, the speed problem should really be fixed in the client itself to keep the scripts as clear as possible and not like this.
 ```
 #!/bin/bash
