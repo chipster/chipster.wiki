@@ -299,13 +299,12 @@ do
   do
     cat tools.yaml | shyaml get-values-0 "$key.$category" | while read -r -d $'\0' tool
     do
-      echo "$tool" | shyaml get-value tool >> tool-list
-      echo "" >> tool-list
+      echo "$tool" | shyaml get-value tool
+      echo ""
     done
   done
 done
 
-cat tool-list | sort | uniq
 ```
 ### Example 3: List all tools used in the session
 ```
