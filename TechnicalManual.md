@@ -777,14 +777,14 @@ By default Chipster server installation uses plain TCP for communication. Settin
 
 **Step 1. Locate keystore**
 
-You can either use the keystore.ks dummy keystore that is bundled with Chipster clients and generate your own (see [Generating SSL keys](#generating-ssl-keys)). Save it to file keystore.ks. 
+You can either use the keystore.ks dummy keystore that is bundled with Chipster clients or generate your own (see [Generating SSL keys](#generating-ssl-keys)). Save it to file keystore.ks. 
 
 **Step 2. Configure message broker**
 
 You need to: 
 
   * copy keystore.ks to chipster/activemq/conf 
-  * open chipster/activemq/bin/<platform>/wrapper.conf and edit the following settings (uncomment if needed) 
+  * open chipster/activemq/bin/&lt;platform&gt;/wrapper.conf and edit the following settings (uncomment if needed) 
     * javax.net.ssl.keystorePassword=microarray (or whatever you have used) 
     * javax.net.ssl.keystore=%ACTIVEMQ_BASE/conf/keystore.ks 
   * open chipster/activemq/conf/activemq.xml and change protocol to "ssl" (you can change port also) 
@@ -793,8 +793,8 @@ You need to:
 
 For each of the server components, you need to: 
 
-  * copy keystore.ks to chipster/<component>/security 
-  * open chipster/<component>/conf/chipster-config.xml and in module "messaging" change protocol to "ssl" (you can change port also) 
+  * copy keystore.ks to chipster/&lt;component&gt;/security 
+  * open chipster/&lt;component&gt;/conf/chipster-config.xml and in module "messaging" change protocol to "ssl" (you can change port also) 
 
 **Step 4. Configure file broker**
 
