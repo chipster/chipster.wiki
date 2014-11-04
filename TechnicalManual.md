@@ -1,6 +1,6 @@
 # Technical manual for Chipster
 
-The manual covers Chipster platform version 3.0 and later. It instructs in setting up your own Chipster server, adding your own tools into Chipster, and more. For the user manual, please see http://chipster.csc.fi/manual/. 
+The manual covers Chipster platform version 3.1 and later. It instructs in setting up your own Chipster server, adding your own tools into Chipster, and more. For the user manual, please see http://chipster.csc.fi/manual/. 
 
 ## Table of contents
 
@@ -47,17 +47,30 @@ The recommended way to get Chipster server running is virtual machine installati
 
 ## Virtual machine installation
 
-Chipster is packaged as complete virtual machine images that can be deployed to a variety of virtualisation platforms. The images are based on Ubuntu Linux 11.10 (Oneiric). Images are available in vmdk and qcow2 format, supporting essentially all virtualisation platforms. 
+Chipster is packaged as complete virtual machine images that can be deployed to a variety of virtualisation platforms. The images are based on Ubuntu Linux 12.04 (Precise Pangolin). Images are available in ova, vmdk and qcow2 format, supporting essentially all virtualisation platforms.
+
+**Image formats**
+
+It's advisable to use ova format in VirtualBox and VMware Player. In ova format, a single image file is all that is needed.
+
+Vmdk and qcow2 are useful for making custom server installations. Chipster virtual machine consists of three disk images: 
+
+  1. Root
+  2. Tools
+  3. Data
+
+In vmdk and qcow2 format, these three images are in separate files.  
+Root image contains the Ubuntu operating system and the Chipster software without any external tools. Both tools and data images are initially only empty disks. Tools image will be used for installing the external tools package, in step 4 below. The data image will be used for storing users' datasets.
 
 **To use the Chipster virtual machine, you need to:**
 
   1. Install virtualisation software such as VirtualBox or VMware Player 
   2. Download Chipster virtual machine 
-  3. Start the Chipster virtual machine 
-  4. Start Chipster client 
+  3. Start the Chipster virtual machine
+  4. Download tools package
+  5. Start Chipster client 
 
 These steps are now described in detail.
-
 
 ### Installing virtualisation software
 
@@ -75,27 +88,25 @@ KVM, OpenNebula and VMware Enterprise are also supported.
 
 Download all the files from VirtualBox directory under the desired version from: 
 
-  * http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/ 
-
-Note that the image files are large.
+  * http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/
 
 #### Add Chipster virtual machine to VirtualBox
 
   * Open VirtualBox 
-  * Select "Machine"->"Add" 
-  * Go to the folder where you downloaded Chipster virtual machine files and select chipster.vbox and "Open" 
+  * Select "File"->"Import appliance..." 
+  * Click the folder icon and go to the folder where you downloaded Chipster virtual machine files and select chipster.ova and "Open"
+  * Click "Next" and "Import"
+
+VirtualBox won't let you to import the same machine again with the same name "Chipster". You can find the existing virtual machines in folder "VirtualBox VMs" under your home directory. In this case, repeat the steps above and rename the machine before clicking "Import". 
 
 #### Configure Chipster virtual machine
 
-  * Select "Settings" and "Network" and change the Attached to: Bridged Adapter (it's NAT by default, VirtualBox NAT does not yet work with Chipster) 
+  * Select "Settings" and "Network" and change the Attached to: Bridged Adapter (it's NAT by default, VirtualBox NAT does not allow connections to Chipster virtual machine) 
     * If you need to run Chipster server without any network, you can use "Host-only" network mode. Depending on your environment, you might need to first create a new host only network in VirtualBox Preferences. 
 
 #### Start Chipster virtual machine
 
   * Select "Start" 
-
-  
-
 
 ### Instructions for VMware Player
 
@@ -105,18 +116,16 @@ Download all the files from VMware directory under the desired version from:
 
   * http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/ 
 
-Note that the image files are large.
-
 #### Add Chipster virtual machine to VMware Player
 
   * Run VMware Player 
   * Select "Open a virtual machine" 
-  * Select chipster.vmx and 'Open' 
+  * Select chipster.ova and 'Open'
+  * If the import fails because of OVF specification checks, just click "Retry"
 
 #### Start Chipster virtual machine
 
-  * Click "Play virtual machine" 
-  * If you get a notification about missing VMware tools, just ignore it for now. 
+  * Click "Play virtual machine"
 
 ### Instructions for KVM (libvirt)
 
@@ -127,8 +136,6 @@ Unless you consider yourself a hacker, we recommend VirtualBox or VMware instead
 Download all the files from KVM directory under the desired version from: 
 
   * http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/ 
-
-Note that the image files are large.
 
 #### Add Chipster virtual machine
 
@@ -270,7 +277,18 @@ To get you started with OpenNebula integration, here is _.vmdef_ template file t
 
 Unlike in previous example, here we have less conservative CPU and memory settings. 
 
-You can also specify full URL's as SOURCE of the disk images. That way machines can be booted from a centralised file server. 
+You can also specify full URL's as SOURCE of the disk images. That way machines can be booted from a centralised file server.
+
+### Download tools package
+
+The Chipster virtual machine images contains only the Chipster installation. The analysis tools, databases, genomes and indexes are installed in a separate package: 
+
+  * Login to VM using username: ubuntu, password: chipster
+  * TODO
+    
+This downloads about 200 GB from servers in Finland. This step is needed, because it would be impractical to handle that big virtual machine images.
+
+If you skip this step, you can only run a few tools implemented in Java or Python, like sort tools. 
 
 ### Start Chipster client
 
@@ -288,7 +306,7 @@ Before starting to actually use Chipster, it is highly recommended to update the
 
 ### Configuring Chipster
 
-  * Login to VM using username: chipster, password: chipster 
+  * Login to VM using username: ubuntu, password: chipster 
   * Check the IP address of the vm 
     * IP address is printed in the "message of the day" when you login 
     * Or you can use: 
@@ -319,9 +337,13 @@ which auto detects the IP address and uses default values for other settings.
         
         http://<vm ip address>:8081
 
-  * For administering the OS installation of the virtual machine, "chipster" account has sudo rights 
+There are two accounts by default:
+
+  * Username: ubuntu, password: chipster
+    * has sudo rights for administering the OS installation of the virtual machine
+  * Username: chipster, password: chipster
+    * for running the chipster service 
     * su or sudo rights are not required for running Chipster 
-    * You can create a separate administration account and remove sudo rights from chipster 
 
 ## System installation in Linux
 
@@ -892,10 +914,7 @@ Message broker is required. Logically there is only one message broker. ActiveMQ
 
 File broker is the central file repository of the system. It is based on the Jetty server and uses HTTP or HTTPS protocols for communication. 
 
-File broker is required. There can be one or more file brokers in the system. When file brokers are added, clients and services start to distribute files randomly on the available file brokers. 
-
-  
-
+File broker is required. There can be only one of them in the installation.
 
 ### Metadata database backups
 
@@ -921,13 +940,13 @@ It is also possible to restore a backup by using certain connection URL attribut
 
 Example sessions make it possible to try different client features and tools even when there isn't suitable dataset at hand. Example sessions are stored on filebroker. There is a special username `example_session_owner`, whose cloud sessions are shown for all other users as example sessions. 
 
-To modify these sessions, create a password for this special account just like for any other account and log in with this username. The file menu contains `Open cloud session`, `Save cloud session` and `Manage cloud sessions` for managing these sessions. It is always safe to add new sessions, but removal of datasets or sessions should be made only during a service break to avoid causing problems for users that are accessing those dataset at the same time. 
+To modify these sessions, create a password for this special account just like for any other account and log in to client with this username. The file menu contains `Open cloud session`, `Save cloud session` and `Manage cloud sessions` for managing these sessions. It is always safe to add new sessions, but removal of datasets or sessions should be made only during a service break to avoid causing problems for users that are accessing those dataset at the same time. 
 
-For programmatical access, its easier to handle example sessions as zip files in _/opt/chipster-beta/fileserver/file-root/example-session/tt_. Any modifications to these files will be updated to example sessions when the filebroker is started. Also all modifications done by _<tt>example_session_owner_ are exported to this directory. 
+For programmatical access, its easier to handle example sessions as zip files in _/opt/chipster-beta/fileserver/file-root/example-session/_. Any modifications to these files will be updated to example sessions when the filebroker is started. Also all modifications done by _<tt>example_session_owner_ are exported to this directory. 
 
 Additionally, example sessions can be published over http by setting configuration item `example-session-path` to `public/example-session`. After that it's possible to download all example session in a single tar archive at 
 
-    http://<filebroker host>:<port>/public/example-session/all-example-session.tar
+    http://<filebroker host>:<port>/public/example-session/all-example-sessions.tar
 
 ## Compute service
 
@@ -979,9 +998,23 @@ When the service is monitored by automatically running jobs, these test jobs wil
 
 ### Admin web
 
-Admin web is a web user interface for doing chipster administration. It is disabled by default, by can be enabled in manager configuation by setting `start-admin` to `true` and setting `admin-username` and `admin-password`. This will start the Admin web in 
+Admin web is a web user interface for administration of the Chipster servers. It is disabled by default, by can be enabled in manager configuration:
 
-    http://<manager host>:<port>/admin-web/
+    <entry entryKey="start-admin" type="boolean" description="start admin web console">
+    	<value>true</value>
+    </entry>
+
+    <entry entryKey="admin-username" type="string" description="admin web console username">
+    	<value>chipster</value>
+    </entry>
+
+    <entry entryKey="admin-password" type="string" description="admin web console password">
+    	<value>chipster</value>
+    </entry>
+ 
+ Restarting manager will start the Admin web in 
+
+    http://<manager host>:8083/admin-web/
 
 Features of admin web include: 
 
@@ -990,7 +1023,31 @@ Features of admin web include:
   * view list of running jobs 
   * view, sort and filter content of a job database 
   * view various job statistics 
-  * maintenance tools, like stop comp server gracefully 
+  * maintenance tools, like stop comp server gracefully
+  
+If your installation is visible to the internet, set firewall rules the restrict access to this port.
+  
+### H2 console
+
+Admin web has a user interface for viewing, sortin and filtering a job database and various job statistics. Alternatively, H2 console allows you to write SQL queries directly to the database. H2 console can be enabled in manager configuration:
+
+    <entry entryKey="database-username" type="string" description="username for JDBC">
+    	<value>chipster</value>
+    </entry>
+
+    <entry entryKey="database-password" type="string" description="password for JDBC">
+    	<value></value>
+    </entry>
+
+    <entry entryKey="start-web-console" type="boolean" description="is web console enabled">
+    	<value>true</value>
+    </entry>
+
+Restarting manager after these changes will start the H2 console in 
+
+    http://<manager host>:8082/
+    
+On the login page, set connection url to ´jdbc:h2:database/chipster-manager´ and enter the default credentials mentioned in the above config. If your installation is visible to the internet, set firewall rules the restrict access to this port.  
 
 # Tool development
 
