@@ -1025,7 +1025,7 @@ Features of admin web include:
   * view various job statistics 
   * maintenance tools, like stop comp server gracefully
   
-If your installation is visible to the internet, set firewall rules the restrict access to this port.
+If your installation is visible to the internet, set firewall rules to restrict access to this port.
   
 ### H2 console
 
@@ -1047,7 +1047,7 @@ Restarting manager after these changes will start the H2 console in
 
     http://<manager host>:8082/
     
-On the login page, set connection url to ´jdbc:h2:database/chipster-manager´ and enter the default credentials mentioned in the above config. If your installation is visible to the internet, set firewall rules the restrict access to this port.  
+On the login page, set connection url to ´jdbc:h2:database/chipster-manager´ and enter the default credentials mentioned in the above config. If your installation is visible to the internet, set firewall rules to restrict access to this port.  
 
 # Tool development
 
