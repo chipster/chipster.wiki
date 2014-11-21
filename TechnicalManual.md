@@ -795,15 +795,15 @@ Internal address is the actual IP or host name of the node that the server is ru
 
 ### Setting up SSL
 
-By default Chipster virtual machine is configured to use SSL encrypted communication with self-signed keys. These keys are generated when the virtual machine is started for the first time. All the communication is encrypted, but you should get your keys signed by Certificate Authority (CA) to make sure you are connecting to an authentic server. There are two components that need keys: message broker and file broker and you may want to create different for each. See Java documentation for how to get your keys signed by CA. [Java Security documentation](http://docs.oracle.com/javase/6/docs/technotes/tools/windows/keytool.html)
+By default Chipster virtual machine is configured to use SSL encrypted communication with self-signed keys. These keys are generated when the virtual machine is started for the first time. All the communication is encrypted, but you should get your keys signed by a Certificate Authority (CA) to make sure you are connecting to an authentic server. There are two components that need keys: message broker and file broker and you may want to create own key for both of them. See Java documentation for how to get your keys signed by CA. [Java Security documentation](http://docs.oracle.com/javase/6/docs/technotes/tools/windows/keytool.html)
 
 **Step 1. Locate keystore**
 
 You can either use the self-signed keystores and truststore generated in the virtual machine boot, generate your own (see [Generating SSL keys](#generating-ssl-keys)) or use the keys signed by CA. Use of CA signed keys is more secure and easier to configure, at least after you have acquired the signed certificate. 
 
-There are two parts in SSL: encryption and authentication. Encryption ensures the confidentiality of the communication and is based on private keys. Message broker and file broker have keystore files that contains their private keys. These files must be kept secret and must be avaiailable only to these two server processes. 
+There are two parts in SSL: encryption and authentication. Encryption ensures the confidentiality of the communication and is based on private keys. Message broker and file broker have keystore files that contains their private keys. These files must be kept secret and must be available only to these two server processes. 
 
-Authentication ensures that the clients are communicating with an authentic server. When using CA signed keys, the client can check that server has an authentic certificate for that hostname. Authenticity of the CA signed certificates is verified using the the certificate chain stored in server's keystore and the root CA certificates included in the Java. This is happens automatically always when a client connects to the server.
+Authentication ensures that the clients are communicating with an authentic server. When using CA signed keys, the client can check that server has an authentic certificate for that hostname. Authenticity of the CA signed certificates is verified using the the certificate chain stored in server's keystore and the root CA certificates included in the Java. This verification happens automatically always when a client connects to a SSL secured server.
 
 As the name suggests, self-signed keys aren't signed by any CA and thus the authenticity of the server can be verified only by having a certificate of the self-signed key on the client side. In Chipster, these certificates are saved in a single truststore file called client.ts, which is copied to all other components.
 
@@ -815,7 +815,7 @@ By default, message broker's keystore is called broker.ks.
   * open chipster/activemq/bin/&lt;platform&gt;/wrapper.conf and edit the following settings (uncomment if needed) 
     * javax.net.ssl.keystorePassword=password (or whatever you have used) 
     * javax.net.ssl.keystore=%ACTIVEMQ_BASE/conf/broker.ks 
-  * open chipster/activemq/conf/activemq.xml and change protocol to "ssl" (you can change port also) 
+  * open chipster/activemq/conf/activemq.xml and check that the protocol is "ssl" (you can change port also) 
   
 **Step 3. Configure file broker**
 
@@ -831,7 +831,7 @@ First, you need to have SSL keystore set up (step 1). Then you just have to
     	<entry entryKey="filebroker-keystore" type="string" description="filebroker keystore file for SSL">
     		<value>${chipster_security_dir}/filebroker.ks</value>
     	</entry>
-
+    
     	<entry entryKey="storepass" type="string" description="keystore password for SSL">
     		<value>password</value>
     	</entry>
@@ -839,27 +839,27 @@ First, you need to have SSL keystore set up (step 1). Then you just have to
 
 **Step 4. Configure Chipster components**
 
-All components communicating with message broker and file broker need to check the identity of these servers. The configuration is little bit different depending on whether the certificate is signed by CA or self-signed.
+All components communicating with message broker and file broker must check the identity of these servers. The configuration is little bit different depending on whether you are using CA signed or self-signed certificate.
 
-For a CA signed certificate, the virtual machines' default configuration for self-singed certificates must be removed. This is easiest to do with the configure.sh tool, but you can also manually remove these configuration items in each confguration file. The default values for these configuration items, when not overridden by the virtual machine configuration are compatible with CA singed certificate: no truststore is used and hostname verification is enabled.
+For a CA signed certificate, the virtual machines' default configuration for self-singed certificates must be removed. This is easiest to do with the configure.sh tool, but you can also manually remove these configuration items in each confguration file. The default values for these configuration items, when not overridden by the virtual machine configuration, are compatible with CA singed certificate: no truststore is used and hostname verification is enabled.
 
     cd /opt/chipster
  
     bash configure.sh edit client remove security/client-truststore
-    bash configure.sh edit all    remove security/server-truststore
+    bash configure.sh edit servers    remove security/server-truststore
 
     bash configure.sh edit client remove security/verify-hostname
-    bash configure.sh edit all    remove security/verify-hostname
+    bash configure.sh edit servers    remove security/verify-hostname
 
 In case of a self-signed certificate, the virtual machine already has a suitable configuration. By default, the trusstore file is called client.ts, it has a password "password" and a hostname verification is disabled. For reference, these are commands for making this default configuration in case you want to edit any of these default values.
  
     cd /opt/chipster
  
     bash configure.sh edit client set security/client-truststore client.ts
-    bash configure.sh edit all    set security/server-truststore ${chipster_security_dir}/client.ts
+    bash configure.sh edit servers    set security/server-truststore ${chipster_security_dir}/client.ts
 
     bash configure.sh edit client set security/verify-hostname false
-    bash configure.sh edit all    set security/verify-hostname false
+    bash configure.sh edit servers    set security/verify-hostname false
 
 Restart all server components.
 
@@ -880,9 +880,9 @@ When troubleshooting SSL, it is sometimes a good idea to check that everything w
 
 ### Generating SSL keys
 
-Chipster comes with dummy keystore that gets you going with SSL. If you want to use SSL not only for encrypting communication but also for establishing trust between server components and clients, you have to replace these publicly available keys with your own ones. Chipster uses Java's built-in SSL implementation. Keystore can be manipulated as explained in [Java Security documentation](http://docs.oracle.com/javase/6/docs/technotes/tools/windows/keytool.html), so you can also use your existing keys. 
+Chipster comes with a self-signed keystore that gets you going with SSL.  Chipster uses Java's built-in SSL implementation. Keystore can be manipulated as explained in [Java Security documentation](http://docs.oracle.com/javase/6/docs/technotes/tools/windows/keytool.html), so you can also use your existing keys. 
 
-Here we describe how you can generate your own SSL keys. Please note that these keys are not approved by any Certificate Authority, and cause warnings if used outside of Chipster environment. 
+You should use CA signed keys always when possible, but here we describe how you can generate your own self-singed SSL keys. Please note that these keys are not approved by any Certificate Authority, and cause warnings if used outside of Chipster environment. 
 
 **Step 1.** Generate keys
 
