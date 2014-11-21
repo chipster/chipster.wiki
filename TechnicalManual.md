@@ -311,8 +311,8 @@ Download **root.qcow2** file under the desired version from:
 
 **Volumes**
   * Select "Volumes"
-  * Create two volumes: **tools** and **data**. The tools must be at least 200 GB and size of the data depends on the datasets you are going to analyze. Setting both disks to 500 GB is a good start and leaves some space for updates.  
-  * Click "Edit attachments", select your instance,  give a device name (e.g. /dev/vdc/ for tools and /dev/vdd for data) and click "Attach Volume". Repeat for the other volume.
+  * Create two volumes: **tools** and **data**. The tools volume must be at least 200 GB and size of the data volume depends on the datasets you are going to analyze. Setting both disks to 500 GB is a good start and leaves some space for updates.  
+  * On tools volume, click "Edit attachments", select your instance,  give a device name (e.g. /dev/vdc/) and click "Attach Volume". Repeat on the data volume (device name e.g. /dev/vdd)
   * Log in to your instance using ssh or Instant Console ("Instances" -> your instance -> "Console"). Username **ubuntu**, password **chipster**.
 
 Move existing data directories (even if they are empty) and create a mount point
@@ -336,7 +336,7 @@ Labels "tools" and "data" are defined in **/etc/fstab** and should be automatica
     /dev/vdc        500G   33M  500G   1% /mnt/tools
     /dev/vdd        500G   33M  500G   1% /mnt/data
     
-Copy data directories back in place
+Move data directories back in place
 
     sudo chown chipster:chipster /mnt/data /mnt/tools
     sudo mv /mnt/data_old/* /mnt/data
@@ -359,9 +359,11 @@ The Chipster virtual machine images contains only the Chipster installation. The
   * Go to chipster directory: **cd /opt/chipster**
   * Download tools: **sudo bash download-tools.sh**
     
-This downloads about 200 GB from servers in Finland. This step is needed, because it would be impractical to handle that big virtual machine images.
+This downloads about 200 GB from servers in Finland. This step is needed, because it would be impractical to handle that big virtual machine images. Restart comp to load the new tools.s
 
-If you skip this step, you can only run a few tools implemented in Java or Python, like sort tools. 
+    sudo service chipster-comp restart
+
+If you skip this download step, you can only run a few tools implemented in Java or Python, like sort tools. 
 
 ### Start Chipster client
 
