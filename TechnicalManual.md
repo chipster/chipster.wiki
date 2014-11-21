@@ -827,12 +827,12 @@ First, you need to have SSL keystore set up (step 1). Then you just have to
   * By default, file broker's keystore file is called filebroker.ks and its password is "password". If you have used something else, copy these configuration items to chipster/fileserver/conf/chipster-config.xml and edit accordingly.
   
     <configuration-module moduleId="security" description="encryption and authentication">
-    	<entry entryKey="filebroker-keystore" type="string" description="filebroker keystore file for SSL">
-    		<value>${chipster_security_dir}/filebroker.ks</value>
-    	</entry>    
-    	<entry entryKey="storepass" type="string" description="keystore password for SSL">
-    		<value>password</value>
-    	</entry>
+    <entry entryKey="filebroker-keystore" type="string" description="filebroker keystore file for SSL">
+    <value>${chipster_security_dir}/filebroker.ks</value>
+    </entry>    
+    <entry entryKey="storepass" type="string" description="keystore password for SSL">
+    <value>password</value>
+    </entry>
     </configuration-module>
 
 **Step 4. Configure Chipster components**
