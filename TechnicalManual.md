@@ -928,7 +928,7 @@ In case of a self-signed certificate, the virtual machine already has a suitable
     cd /opt/chipster
  
     bash configure.sh edit client set security/client-truststore client.ts
-    bash configure.sh edit servers    set security/server-truststore ${chipster_security_dir}/client.ts
+    bash configure.sh edit servers    set security/server-truststore '${chipster_security_dir}/client.ts'
 
     bash configure.sh edit client set security/verify-hostname false
     bash configure.sh edit servers    set security/verify-hostname false
