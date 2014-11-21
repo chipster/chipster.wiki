@@ -359,7 +359,7 @@ The Chipster virtual machine images contains only the Chipster installation. The
   * Go to chipster directory: **cd /opt/chipster**
   * Download tools: **sudo bash download-tools.sh**
     
-This downloads about 200 GB from servers in Finland. This step is needed, because it would be impractical to handle that big virtual machine images. Restart comp to load the new tools.s
+This downloads about 120 GB from servers in Finland. This step is needed, because it would be impractical to handle that big virtual machine images. Restart comp to load the new tools.
 
     sudo service chipster-comp restart
 
