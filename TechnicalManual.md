@@ -795,7 +795,7 @@ Internal address is the actual IP or host name of the node that the server is ru
 
 ### Setting up SSL
 
-By default Chipster virtual machine is configured to use SSL encrypted communication with self-signed keys. These keys are generated when the virtual machine is started for the first time. All the communication is encrypted, but you should get your keys signed by a Certificate Authority (CA) to make sure you are connecting to an authentic server. There are two components that need keys: message broker and file broker and you may want to create own key for both of them. See Java documentation for how to get your keys signed by CA. [Java Security documentation](http://docs.oracle.com/javase/6/docs/technotes/tools/windows/keytool.html)
+By default Chipster virtual machine is configured to use SSL encrypted communication with self-signed keys. These keys are generated when the virtual machine is started for the first time. All the communication is encrypted, but you should get your keys signed by a Certificate Authority (CA) to make sure you are connecting to an authentic server. There are two components that need keys: message broker and file broker and you may want to create own key for both of them. See [Java Security documentation](http://docs.oracle.com/javase/6/docs/technotes/tools/windows/keytool.html) for how to get your keys signed by a CA.
 
 **Step 1. Locate keystore**
 
@@ -811,8 +811,8 @@ As the name suggests, self-signed keys aren't signed by any CA and thus the auth
 
 By default, message broker's keystore is called broker.ks.
 
-  * copy broker.ks to chipster/activemq/conf 
-  * open chipster/activemq/bin/&lt;platform&gt;/wrapper.conf and edit the following settings (uncomment if needed) 
+  * copy **broker.ks** to **chipster/activemq/conf**
+  * open **chipster/activemq/bin/&lt;platform&gt;/wrapper.conf** and edit the following settings (uncomment if needed) 
     * javax.net.ssl.keystorePassword=password (or whatever you have used) 
     * javax.net.ssl.keystore=%ACTIVEMQ_BASE/conf/broker.ks 
   * open chipster/activemq/conf/activemq.xml and check that the protocol is "ssl" (you can change port also) 
@@ -822,10 +822,10 @@ By default, message broker's keystore is called broker.ks.
 When you have done step 2, then all confidential information and metadata (including file names and owners) will be encrypted. You can also encrypt the payload of file transfers, though it will have impact on performance. To do so, you need to also configure the file broker to use SSL.
 
 First, you need to have SSL keystore set up (step 1). Then you just have to 
-  * copy filebroker.ks to chipster/fileserver/security
-  * open chipster/fileserver/conf/chipster-config.xml and in module "filebroker" within entry "url" change protocol from "http" to "https" (you can change port also)
+  * copy **filebroker.ks** to **chipster/fileserver/security**
+  * open **chipster/fileserver/conf/chipster-config.xml** and in module "filebroker" within entry "url" change protocol from **http** to **https** (you can change port also)
    
-By default, file broker's keystore file is called filebroker.ks and its password is "password". If you have used something else, copy these configuration items to chipster/fileserver/conf/chipster-config.xml and edit accordingly.
+By default, file broker's keystore file is called **filebroker.ks** and its password is **password**. If you have used something else, copy these configuration items to **chipster/fileserver/conf/chipster-config.xml** and edit accordingly.
 
     <entry entryKey="filebroker-keystore" type="string" description="filebroker keystore file for SSL">
     	<value>${chipster_security_dir}/filebroker.ks</value>
@@ -848,7 +848,7 @@ For a CA signed certificate, the virtual machines' default configuration for sel
     bash configure.sh edit client remove security/verify-hostname
     bash configure.sh edit servers    remove security/verify-hostname
 
-In case of a self-signed certificate, the virtual machine already has a suitable configuration. By default, the trusstore file is called client.ts, it has a password "password" and a hostname verification is disabled. For reference, these are commands for making this default configuration in case you want to edit any of these default values.
+In case of a self-signed certificate, the virtual machine already has a suitable configuration. By default, the trusstore file is called **client.ts**, it has a password **password** and a hostname verification is disabled. For reference, these are commands for making this default configuration in case you want to edit any of these default values.
  
     cd /opt/chipster
  
