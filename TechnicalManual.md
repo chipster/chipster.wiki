@@ -825,7 +825,7 @@ First, you need to have SSL keystore set up (step 1). Then you just have to
   * copy filebroker.ks to chipster/fileserver/security
   * open chipster/fileserver/conf/chipster-config.xml and in module "filebroker" within entry "url" change protocol from "http" to "https" (you can change port also) 
   * By default, file broker's keystore file is called filebroker.ks and its password is "password". If you have used something else, copy these configuration items to chipster/fileserver/conf/chipster-config.xml and edit accordingly.
-  
+    
     <entry entryKey="filebroker-keystore" type="string" description="filebroker keystore file for SSL">
     <value>${chipster_security_dir}/filebroker.ks</value>
     </entry>    
