@@ -279,12 +279,83 @@ Unlike in previous example, here we have less conservative CPU and memory settin
 
 You can also specify full URL's as SOURCE of the disk images. That way machines can be booted from a centralised file server.
 
+### Instructions for cloud (OpenStack)
+
+#### Download Chipster virtual machine
+
+These instructions are written for OpenStack cloud using its Horizon user interface, but the process should be very similar also in other clouds. The key difference from the VirtualBox or VMware installation is that only the root image is used and user data and tools are stored on volumes.
+   
+Download **root.qcow2** file under the desired version from: 
+
+  * http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/
+
+#### Add Chipster virtual machine to OpenStack
+
+  * Log in to Horizon 
+  * Select "Image & Snapshots" -> "Create image"
+  * Give a name for the image  
+  * Click the "Browse..." and select **root.gcow2** file you downloaded. Select **qcow2** format and click "Create image"
+
+#### Configure Chipster virtual machine
+
+**Security group**
+  * Select "Access & Security" and create a security group which allows you to access ports 8080, 8081 and 61616
+**Instance**
+  * Select "Instances" -> "Launch instance"
+  * Select the image you just created
+  * Give a name for the instance
+  * On "Access & Security" tab, select the security group you created
+  * On "Networking" tab, add a network for your instance
+  * Click "Launch"
+**Volumes**
+  * Select "Volumes"
+  * Create two volumes: **tools** and **data**. The tools must be at least 200 GB and size of the data depends on the datasets you are going to analyze. Setting both disks to 500 GB is a good start and leaves some space for updates.  
+  * Click "Edit attachments", select your instance,  give a device name (e.g. /dev/vdc/ for tools and /dev/vdd for data) and click "Attach Volume". Repeat for the other volume.
+  * Log in to your instance using ssh or Instant Console ("Instances" -> your instance -> "Console"). Username **ubuntu**, password **chipster**.
+
+Move existing data directories (even if they are empty) and create a mount point
+  
+    sudo mv /mnt/data /mnt/data_old
+    sudo mkdir /mnt/data
+    
+Create filesystems 
+
+    sudo mkfs.xfs -f -L tools /dev/vdc
+    sudo mkfs.xfs -f -L data /dev/vdd
+    
+Labels "tools" and "data" are defined in **/etc/fstab** and should be automatically mounted in a few seconds. Run commnad **df -h** and it should print something like this:
+
+    Filesystem      Size  Used Avail Use% Mounted on
+    /dev/vda1       9.4G  6.5G  2.5G  73% /
+    udev            1.7G  8.0K  1.7G   1% /dev
+    tmpfs           344M  236K  343M   1% /run
+    none            5.0M     0  5.0M   0% /run/lock
+    none            1.7G     0  1.7G   0% /run/shm
+    /dev/vdc        500G   33M  500G   1% /mnt/tools
+    /dev/vdd        500G   33M  500G   1% /mnt/data
+    
+Copy data directories back in place
+
+    sudo chown chipster:chipster /mnt/data /mnt/tools
+    sudo mv /mnt/data_old/* /mnt/data
+    sudo rmdir /mnt/data_old
+  
+Restart Chispter server components
+
+    sudo service chipster restart
+    
+Wait for couple seconds and check that all of them are running
+
+    sudo service chipster restart
+
+
 ### Download tools package
 
 The Chipster virtual machine images contains only the Chipster installation. The analysis tools, databases, genomes and indexes are installed in a separate package: 
 
   * Login to VM using username: ubuntu, password: chipster
-  * TODO
+  * Go to chipster directory: **cd /opt/chipster**
+  * Download tools: **sudo bash download-tools.sh**
     
 This downloads about 200 GB from servers in Finland. This step is needed, because it would be impractical to handle that big virtual machine images.
 
