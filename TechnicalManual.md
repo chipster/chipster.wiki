@@ -300,6 +300,7 @@ Download **root.qcow2** file under the desired version from:
 
 **Security group**
   * Select "Access & Security" and create a security group which allows you to access ports 8080, 8081 and 61616
+
 **Instance**
   * Select "Instances" -> "Launch instance"
   * Select the image you just created
@@ -307,6 +308,7 @@ Download **root.qcow2** file under the desired version from:
   * On "Access & Security" tab, select the security group you created
   * On "Networking" tab, add a network for your instance
   * Click "Launch"
+
 **Volumes**
   * Select "Volumes"
   * Create two volumes: **tools** and **data**. The tools must be at least 200 GB and size of the data depends on the datasets you are going to analyze. Setting both disks to 500 GB is a good start and leaves some space for updates.  
