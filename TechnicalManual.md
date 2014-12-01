@@ -327,8 +327,8 @@ Labels "tools" and "data" are defined in **/etc/fstab** and should be automatica
     tmpfs           344M  236K  343M   1% /run
     none            5.0M     0  5.0M   0% /run/lock
     none            1.7G     0  1.7G   0% /run/shm
-    /dev/vdc        500G   33M  500G   1% /mnt/tools
-    /dev/vdd        500G   33M  500G   1% /mnt/data
+    /dev/vdc        500G   33M  500G   1% /mnt/data
+    /dev/vdd        500G   33M  500G   1% /mnt/tools
     
 Move data directories back in place
 
