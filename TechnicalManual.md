@@ -332,10 +332,14 @@ Labels "data" and "tools" are defined in **/etc/fstab** and should be automatica
     
 Move data directories back in place
 
-    sudo chown chipster:chipster /mnt/data /mnt/tools
+    sudo chown chipster:chipster /mnt/data
     sudo mv /mnt/data_old/* /mnt/data
     sudo rmdir /mnt/data_old
   
+Chown tools for ubuntu
+
+    sudo chown ubuntu:ubuntu /mnt/tools
+    
 Restart Chipster server components
 
     sudo service chipster restart
@@ -351,7 +355,7 @@ The Chipster virtual machine images contains only the Chipster installation. The
 
   * Login to VM using username: ubuntu, password: chipster
   * Go to chipster directory: **cd /opt/chipster**
-  * Download tools: **sudo bash download-tools.sh**
+  * Download tools: **bash download-tools.sh**
     
 This downloads about 120 GB from servers in Finland. This step is needed, because it would be impractical to handle that big virtual machine images. Restart comp to load the new tools.
 
