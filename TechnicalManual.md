@@ -305,7 +305,7 @@ Download **root.qcow2** from misc directory under the desired version from:
 
 **Volumes**
   * Select "Volumes"
-  * Create two volumes: **tools** and **data**. The tools volume must be at least 200 GB and size of the data volume depends on the datasets you are going to analyze. Setting both disks to 500 GB is a good start and leaves some space for updates.  
+  * Create two volumes: **tools** and **data**. The size of the tools volume must be at least 200 GB and the size of the data volume depends on the datasets you are going to analyze. Setting both disks to 500 GB is a good start and leaves some space for updates.  
   * On tools volume, click "Edit attachments", select your instance,  give a device name (e.g. /dev/vdc/) and click "Attach Volume". Repeat on the data volume (device name e.g. /dev/vdd)
   * Log in to your instance using ssh or Instant Console ("Instances" -> your instance -> "Console"). Username **ubuntu**, password **chipster**.
 
