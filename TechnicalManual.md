@@ -335,7 +335,7 @@ Move data directories back in place
     sudo mv /mnt/data_old/* /mnt/data
     sudo rmdir /mnt/data_old
   
-Restart Chispter server components
+Restart Chipster server components
 
     sudo service chipster restart
     
