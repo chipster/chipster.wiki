@@ -287,7 +287,8 @@ Download **root.qcow2** from misc directory under the desired version from:
   * Log in to Horizon 
   * Select "Image & Snapshots" -> "Create image"
   * Give a name for the image  
-  * Click the "Browse..." and select **root.gcow2** file you downloaded. Select **qcow2** format and click "Create image"
+  * Click the "Browse..." and select **root.qcow2** file you downloaded. Select **qcow2** format and click "Create image"
+  * It will take a while until the image is uploaded
 
 #### Configure Chipster virtual machine
 
