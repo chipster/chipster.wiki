@@ -340,7 +340,21 @@ Chown tools for ubuntu
 
     sudo chown ubuntu:ubuntu /mnt/tools
     
-Restart Chipster server components
+**Floating IP**
+
+  * Usually a floating IP address has to be added to make the instance visible outside of the cloud network
+  * Select "Access & Security" and tab "Floating IPs"
+  * You can use any floating IP which isn't yeat associated with an instance, or click "Allocate IP To Project" to add a new one
+  * Click "Associate Floatin IP", select your instance and click "Associate"
+
+Configure the new floating IP in Chipster
+
+    cd /opt/chipster
+    sudo bash configure.sh
+
+Give your floating IP when the configuration tool asks for your public host/ip. It's the first question it asks and you can leave all other questions to default values. 
+    
+Restart Chipster's server components
 
     sudo service chipster restart
     
