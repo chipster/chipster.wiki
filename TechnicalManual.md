@@ -342,7 +342,7 @@ Restart Chipster server components
     
 Wait for couple seconds and check that all of them are running
 
-    sudo service chipster restart
+    sudo service chipster status
 
 
 ### Download tools package
