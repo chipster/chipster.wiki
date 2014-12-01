@@ -86,7 +86,7 @@ KVM, OpenNebula and VMware Enterprise are also supported.
 
 #### Download Chipster virtual machine
 
-Download all the files from VirtualBox directory under the desired version from: 
+Download file **Chipster.ova** under the desired version from: 
 
   * http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/
 
@@ -112,7 +112,7 @@ VirtualBox won't let you to import the same machine again with the same name "Ch
 
 #### Download Chipster virtual machine
 
-Download all the files from VMware directory under the desired version from: 
+Download files **chipster.vmx**, **root.vmdk**, **data.vmdk** and **tools-empty.vmdk** from misc directory under the desired version from: 
 
   * http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/ 
 
@@ -133,7 +133,7 @@ Unless you consider yourself a hacker, we recommend VirtualBox or VMware instead
 
 #### Download Chipster virtual machine
 
-Download all the files from KVM directory under the desired version from: 
+Download files **root.qcow2**, **data.qcow2** and **tools-empty.qcow2** from misc directory under the desired version from: 
 
   * http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/ 
 
@@ -244,21 +244,14 @@ To get you started with OpenNebula integration, here is _.vmdef_ template file t
     DISK = [
       TYPE     = "disk",
       TARGET   = "vdb",
-      SOURCE   = "scratch.qcow2",
+      SOURCE   = "data.qcow2",
       DRIVER   = "qcow2"
     ]
-    
+        
     DISK = [
       TYPE     = "disk",
       TARGET   = "vdc",
-      SOURCE   = "swap.qcow2",
-      DRIVER   = "qcow2"
-    ]
-    
-    DISK = [
-      TYPE     = "disk",
-      TARGET   = "vdd",
-      SOURCE   = "tools.qcow2",
+      SOURCE   = "tools-empty.qcow2",
       DRIVER   = "qcow2"
     ]
     
@@ -285,7 +278,7 @@ You can also specify full URL's as SOURCE of the disk images. That way machines 
 
 These instructions are written for OpenStack cloud using its Horizon user interface, but the process should be very similar also in other clouds. The key difference from the VirtualBox or VMware installation is that only the root image is used and user data and tools are stored on volumes.
    
-Download **root.qcow2** file under the desired version from: 
+Download **root.qcow2** from misc directory under the desired version from: 
 
   * http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/
 
