@@ -319,7 +319,7 @@ Create filesystems
     sudo mkfs.xfs -f -L data /dev/vdc
     sudo mkfs.xfs -f -L tools /dev/vdd
     
-Labels "tools" and "data" are defined in **/etc/fstab** and should be automatically mounted in a few seconds. Run commnad **df -h** and it should print something like this:
+Labels "data" and "tools" are defined in **/etc/fstab** and should be automatically mounted in a few seconds. Run commnad **df -h** and it should print something like this:
 
     Filesystem      Size  Used Avail Use% Mounted on
     /dev/vda1       9.4G  6.5G  2.5G  73% /
