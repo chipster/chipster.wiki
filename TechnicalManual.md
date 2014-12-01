@@ -316,8 +316,8 @@ Move existing data directories (even if they are empty) and create a mount point
     
 Create filesystems 
 
-    sudo mkfs.xfs -f -L data /dev/vdd
-    sudo mkfs.xfs -f -L tools /dev/vdc
+    sudo mkfs.xfs -f -L data /dev/vdc
+    sudo mkfs.xfs -f -L tools /dev/vdd
     
 Labels "tools" and "data" are defined in **/etc/fstab** and should be automatically mounted in a few seconds. Run commnad **df -h** and it should print something like this:
 
