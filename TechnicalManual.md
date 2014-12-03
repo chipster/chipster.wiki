@@ -82,7 +82,7 @@ To run a virtual machine, you need a virtualisation software installed on the co
 KVM, OpenNebula and VMware Enterprise are also supported. 
 
 
-### Instructions for VirtualBox
+### Instructions for VirtualBox (online)
 
 #### Download Chipster virtual machine
 
@@ -107,6 +107,45 @@ VirtualBox won't let you to import the same machine again with the same name "Ch
 #### Start Chipster virtual machine
 
   * Select "Start" 
+  
+### Instructions for VirtualBox (offline)
+
+Please follow online version of the VirtualBox instructions above always when your installation machine has a decent internet connection. The instructions above download an empty tools image, and the tools package is later downloaded over the internet. 
+
+These instructions demonstrate how to create a virtual machine with a tools image, which already contains the tools. Handling this kind of big image file is not always easy, but it makes it possible to install virtual machine also when the internet connection is not available.
+
+#### Download Chipster virtual machine
+
+Download files **root.vmdk**, **data.vmdk** and **tools.vmdk** from the misc directory under the desired version from: 
+
+  * http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/
+
+#### Add Chipster virtual machine to VirtualBox
+
+  * Open VirtualBox 
+  * Select "Machine"->"New..."
+  * Give a name for the machine 
+  * For type, select "Linux"
+  * For version, select "Ubuntu (64 bit)"
+  * Click "Next" twice
+  * Select "Use an existing virutal hard drive file"
+  * Click the folder icon and go to the folder where you downloaded Chipster virtual machine files and select root.vmdk and "Open"
+  * Click "Create"
+  * Select "Machine"->"Settings" and "Storage"
+  * Right-click on "Controller: SATA" and choose "Add hard disk"
+  * Click "Choose existing disk", locate the data.vmdk file you downloaded and click "Open"
+  * Repeat previous two steps for file tools.vmdk
+  
+#### Configure Chipster virtual machine
+
+  * Select "Settings" and "Network" and change the Attached to: Bridged Adapter (it's NAT by default, VirtualBox NAT does not allow connections to Chipster virtual machine) 
+    * If you need to run Chipster server without any network, you can use "Host-only" network mode. Depending on your environment, you might need to first create a new host only network in VirtualBox Preferences. 
+
+#### Start Chipster virtual machine
+
+  * Select "Start"
+  
+You can skip the later section of [Download tools package](#download-tools-package) and continue at [Start Chipster Client](#start-chipster-client). 
 
 ### Instructions for VMware Player
 
