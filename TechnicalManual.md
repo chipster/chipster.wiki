@@ -159,7 +159,7 @@ Download files **chipster.vmx**, **root.vmdk**, **data.vmdk** and **tools-empty.
 
   * Run VMware Player 
   * Select "Open a virtual machine" 
-  * Select chipster.ova and 'Open'
+  * Select chipster.vmx and 'Open'
   * If the import fails because of OVF specification checks, just click "Retry"
 
 #### Start Chipster virtual machine
