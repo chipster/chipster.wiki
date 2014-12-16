@@ -112,7 +112,7 @@ The default network settings won't work with Chipster. Select "Settings" and "Ne
       * Rule 2: Protocol TCP, Host Port 8081, Guest Port 8081
       * Rule 3: Protocol TCP, Host Port 61616, Guest Port 61616
       * Leave "Host IP" and "Guest IP" empty (unless you have assigned a static IP for your VM)  
-      * Follow [NAT](#nat) instructions to configure Chipster for NAT
+      * Follow [NAT](#nat) instructions to configure Chipster for NAT after starting the VM
  
 More information in [VirtualBox networking manual](https://www.virtualbox.org/manual/ch06.html). 
    
@@ -918,6 +918,8 @@ Operating through NAT makes network configuration more complicated, because serv
   * Run configure.sh 
     * Use external address for public ip/host 
     * Use internal address for private ip/host
+  * Restart chipster services
+    * **sudo service chipster restart**
     
 Internal address is the actual IP or host name of the node that the server is running on. External address is the NAT'ed externally visible IP or host name that is mapped to the internal address. Same port numbers must be used internally and externally.
 
