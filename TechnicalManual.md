@@ -114,7 +114,7 @@ The default network settings won't work with Chipster. Select "Settings" and "Ne
       * Leave "Host IP" and "Guest IP" empty (unless you have assigned a static IP for your VM)  
       * Follow [NAT](#nat) instructions to configure Chipster for NAT
  
- See [VirtualBox networking manual](https://www.virtualbox.org/manual/ch06.html) for details. 
+More information in [VirtualBox networking manual](https://www.virtualbox.org/manual/ch06.html). 
    
 #### Start Chipster virtual machine
 
