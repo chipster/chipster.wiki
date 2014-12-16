@@ -112,7 +112,9 @@ The default network settings won't work with Chipster. Select "Settings" and "Ne
       * Rule 2: Protocol TCP, Host Port 8081, Guest Port 8081
       * Rule 3: Protocol TCP, Host Port 61616, Guest Port 61616
       * Leave "Host IP" and "Guest IP" empty (unless you have assigned a static IP for your VM)  
-      * Follow [NAT](#nat) instructions to configure Chipster for NAT 
+      * Follow [NAT](#nat) instructions to configure Chipster for NAT
+ 
+ See [VirtualBox networking manual](https://www.virtualbox.org/manual/ch06.html) for details. 
    
 #### Start Chipster virtual machine
 
