@@ -101,9 +101,19 @@ VirtualBox won't let you to import the same machine again with the same name "Ch
 
 #### Configure Chipster virtual machine
 
-  * Select "Settings" and "Network" and change the Attached to: Bridged Adapter (it's NAT by default, VirtualBox NAT does not allow connections to Chipster virtual machine) 
-    * If you need to run Chipster server without any network, you can use "Host-only" network mode. Depending on your environment, you might need to first create a new host only network in VirtualBox Preferences. 
-
+The default network settings won't work with Chipster. Select "Settings" and "Network". There are three alternative options and the first one is recommended:
+   * Bridged Adapter: In most networks (having a DHCP server), your VM will automatically get an IP address. 
+   * Host-only: Use this if your host isn't connected to any network. You can run Chipster client only on the host itself and the VM won't have internet connection. Depending on your environment, you might need to first create a new host only network in VirtualBox Preferences.
+   * NAT: VirtualBox will give an internal address for the VM and clients will connect to the host's address. You must configure port forwarding rules in VirtualBox to relay clients' traffic from host to VM and server components need a special configuration to work behind NAT.
+      * Set "Attached to" to "NAT"
+      * Click "Port forwarding"
+      * Click "+" icon to insert three port forwarding rules
+      * Rule 1: Protocol TCP, Host Port 8080, Guest Port 8080
+      * Rule 2: Protocol TCP, Host Port 8081, Guest Port 8081
+      * Rule 3: Protocol TCP, Host Port 61616, Guest Port 61616
+      * Leave "Host IP" and "Guest IP" empty (unless you have assigned a static IP for your VM)  
+      * Follow [NAT](#nat) instructions to configure Chipster for NAT 
+   
 #### Start Chipster virtual machine
 
   * Select "Start" 
@@ -138,8 +148,7 @@ Download files **root.vmdk**, **data.vmdk** and **tools.vmdk** from the misc dir
   
 #### Configure Chipster virtual machine
 
-  * Select "Settings" and "Network" and change the Attached to: Bridged Adapter (it's NAT by default, VirtualBox NAT does not allow connections to Chipster virtual machine) 
-    * If you need to run Chipster server without any network, you can use "Host-only" network mode. Depending on your environment, you might need to first create a new host only network in VirtualBox Preferences. 
+  * Select "Settings" and "Network" and change the Attached to: Bridged Adapter (or see [Instructions for VirtualBox (online)](#instructions-for-virtualbox-online) for alternative network configurations) 
 
 #### Start Chipster virtual machine
 
@@ -897,28 +906,28 @@ By default Chipster ignores Java proxy settings and always uses direct connectio
 
 The change needs to made to chipster-config.xml of clients. In normal setups it is served by webstart server and will be in effect when clients are restarted. 
 
-  
-
 
 ## NAT
 
 Sometimes the server environment needs to be installed behind NAT (network address translation). This usually happens when the server environment connects to internal network, which is not visible to public internet. To make the system accessible externally, NAT host is added that directs traffic between internal and external networks. Nowadays such a setup if typical especially for cloud installation (e.g. OpenStack based environment). 
 
-Operating through NAT makes network configuration more complicated, because servers need to bind to different addresses that they should be connected to. Chipster supports operation through NAT, but needs some manual tweaks to configuration after running the automatic configuration script. 
-
-Required steps are: 
+Operating through NAT makes network configuration more complicated, because servers need to bind to different addresses that they should be connected to. Chipster's configure.sh tool asks separately for public and private IP/hostname. 
 
   * Run configure.sh 
-    * Use internal address for message broker (ActiveMQ) host 
-    * Use external address for file broker host 
-  * Edit webstart/web-root/chipster.jnlp and change all occurrences of internal address to external address 
-  * Edit webstart/web-root/chipster-config.xml and change all occurrences of internal address to external address 
+    * Use external address for public ip/host 
+    * Use internal address for private ip/host
+    
+Internal address is the actual IP or host name of the node that the server is running on. External address is the NAT'ed externally visible IP or host name that is mapped to the internal address. Same port numbers must be used internally and externally.
 
-Internal address is the actual IP or host name of the node that the server is running on. External address is the NAT'ed externally visible IP or host name that is mapped to the internal address. Same port numbers must be used internally and externally. 
+In NAT, the client is able to communicate with the server only through the public address. Therefore, the public address is configured to files webstart/web-root/chipster.jnlp and webstart/web-root/chipster-config.xml. All server components use private address to connect to the message broker. 
+
+Most communication happens through the message broker, but file transfers between client, file broker and comp are a special case. Both clients and comp server use file broker's public IP address for file transfers. If you want to optimize network traffic between file broker and comp servers and use internal IP instead, set this internal file broker IP in comp configuration: 
+        
+    <entry entryKey="overriding-filebroker-ip" type="string" description="connect to filebroker using this ip address instead of its public address">
+    <value>INTERNAL_IP</value>
+    </entry>
 
   
-
-
 ## Secure communications
 
 ### Setting up SSL
@@ -1135,16 +1144,6 @@ Compute service cleans up after each job. For debugging purposes this can be dis
     <entry entryKey="sweep-work-dir" type="boolean">
     <value>false</value>
     </entry>
-
-### Compute service network traffic
-
-Both clients and comp server use file broker's public IP address for file transfers. If you want to optimize network traffic between file broker and comp servers and use internal IP instead, set this internal file broker IP in comp configuration: 
-    
-    
-    <entry entryKey="overriding-filebroker-ip" type="string" description="connect to filebroker using this ip address instead of its public address">
-    <value>INTERNAL_IP</value>
-    </entry>
-    
 
 ## Authentication service
 
