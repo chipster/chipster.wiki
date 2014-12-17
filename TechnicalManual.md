@@ -418,7 +418,7 @@ Next step in the installation is to [download tools](#download-tools-package).
 
 ### Download tools package
 
-The Chipster virtual machine images contains only the Chipster installation. The analysis tools, databases, genomes, indexes and example sessions are installed in a separate package. If you internet connection is slow or unreliable you should, see the next chapter instead.
+The Chipster virtual machine images contains only the Chipster installation. The analysis tools, databases, genomes, indexes and example sessions are installed in a separate package. If you internet connection is slow or unreliable you should see the next chapter instead.
 
   * Login to VM using username: ubuntu, password: chipster
   * Go to chipster directory: **cd /opt/chipster**
