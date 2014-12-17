@@ -118,7 +118,9 @@ More information in [VirtualBox networking manual](https://www.virtualbox.org/ma
    
 #### Start Chipster virtual machine
 
-  * Select "Start" 
+  * Select "Start"
+  
+Next step in the installation is to [download tools](#download-tools-package).  
   
 ### Instructions for VirtualBox (offline)
 
@@ -176,6 +178,8 @@ Download files **chipster.vmx**, **root.vmdk**, **data.vmdk** and **tools-empty.
 #### Start Chipster virtual machine
 
   * Click "Play virtual machine"
+  
+Next step in the installation is to [download tools](#download-tools-package).
 
 ### Instructions for KVM (libvirt)
 
@@ -257,9 +261,7 @@ And in Red Hat or Fedora, restart NetworkManager:
     sudo service NetworkManager start
     sudo service network restart
     
-
-  
-
+Next step in the installation is to [download tools](#download-tools-package).
 
 ### Instructions for OpenNebula
 
@@ -321,6 +323,8 @@ To get you started with OpenNebula integration, here is _.vmdef_ template file t
 Unlike in previous example, here we have less conservative CPU and memory settings. 
 
 You can also specify full URL's as SOURCE of the disk images. That way machines can be booted from a centralised file server.
+
+Next step in the installation is to [download tools](#download-tools-package).
 
 ### Instructions for cloud (OpenStack)
 
@@ -410,20 +414,42 @@ Wait for couple seconds and check that all of them are running
 
     sudo service chipster status
 
+Next step in the installation is to [download tools](#download-tools-package).
 
 ### Download tools package
 
-The Chipster virtual machine images contains only the Chipster installation. The analysis tools, databases, genomes and indexes are installed in a separate package: 
+The Chipster virtual machine images contains only the Chipster installation. The analysis tools, databases, genomes, indexes and example sessions are installed in a separate package. If you internet connection is slow or unreliable you should, see the next chapter instead.
 
   * Login to VM using username: ubuntu, password: chipster
   * Go to chipster directory: **cd /opt/chipster**
   * Download tools: **bash download-tools.sh**
     
-This downloads about 120 GB from servers in Finland. This step is needed, because it would be impractical to handle that big virtual machine images. Restart comp to load the new tools.
+This downloads about 120 GB from servers in Finland. This step is needed, because it would be impractical to handle that big virtual machine images. At least comp and file broker needs to be restarted load the new tools and example sessions. It will take a minute or two for the file broker to import all the example sessions.
 
-    sudo service chipster-comp restart
+    sudo service chipster restart
+    
+It will take a minute for the file broker to import all the example sessions. You can follow file broker's log to see how it is proceeding (tail -f /opt/chipster/fileserver/logs/chipster.log). If you start the client (instructions in the next chapter) before the import is completed, the example sessions link in the client may be hidden, or only part of the example sessions may be visible. Restarting the client after the import is completed will fix this.
 
-If you skip this download step, you can only run a few tools implemented in Java or Python, like sort tools. 
+If you skip this download step, you can only run a few tools implemented in Java or Python, like sort tools (NGS -> Utilities -> Sort BED/GTF/TSV/VCF). If you have troubles with the virtual machine, you can use these tools is to make sure that the Chipster itself is working, even before you have downloaded this tools package.
+
+### Download tools package manually
+
+For performance reasons, the **download-tools.sh** script above is downloading and extracting tools at the same time. If your internet connection isn't very fast or reliable, it safer do these steps manually to make sure the tools package is intact before trying to extract it. 
+
+Download **tools.tar.gz** from **tools** directory under the right version in **http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/**
+
+    cd /opt/chipster/tools
+    wget http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz
+
+Next to the tools.tar.gz package, there is a .md5 file. When the download completes, you can calculate the md5 of the downloaded file and check that it matches.
+
+    md5sum tools.tar.gz
+
+Finally just extract the package:
+
+    tar -zxf tools.tar.gz -C /opt/chipster/tools/
+    
+Restart chipster services like instructed above.
 
 ### Start Chipster client
 
