@@ -434,7 +434,7 @@ If you skip this download step, you can only run a few tools implemented in Java
 
 ### Download tools package manually
 
-For performance reasons, the **download-tools.sh** script above is downloading and extracting tools at the same time. If your internet connection isn't very fast or reliable, it safer do these steps manually to make sure the tools package is intact before trying to extract it. 
+For performance reasons, the **download-tools.sh** script above is downloading and extracting tools at the same time. If your internet connection isn't very fast or reliable, it's safer do these steps manually to make sure the tools package is intact before trying to extract it. 
 
 Download **tools.tar.gz** from **tools** directory under the right version in **http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/**
 
