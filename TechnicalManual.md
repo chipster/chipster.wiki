@@ -610,7 +610,7 @@ Chipster VM bundle comes with an automatic update tool that allows you to update
 
 **update.sh** script is just a bootstrap script that downloads the actual update script and executes it. This way the update system itself also gets updated when needed. 
 
-The actual update script is called update-exec.sh and is located at 
+The actual update script is called update-exec3.sh and is located at 
     
     http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/updates/
 

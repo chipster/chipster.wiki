@@ -1,0 +1,69 @@
+# Distributed comp tutorial
+
+This is a practical guide for settings up an advanced server installation, where two separate nodes are running compute servers. All other server components are running on a third node. Let's call it a broker node, because it has both message broker and file broker running on it.
+
+At first you have to decide how you want to handle the tools data. There are many ways to do this. You can repeat the most simple method on all nodes [Download tools package](TechnicalManual#download-tools-package), you may want to get a local copy of the package (see [Download tools package manually](TechnicalManual#download-tools-package-manually)) or setup a NFS server for storing only a single copy of the tools and mount it on all other nodes (read-only is enough). The last one makes it faster to start new compute servers, so let's go with that one. We'll setup the NFS server on the broker node.
+
+**Start nodes**
+
+Install three virtual machines according to [Instructions for cloud (OpenStack)](TechnicalManual#instructions-for-cloud-openstack). Two of them can be little bit different: 
+
+   * compute nodes connect only to broker node, so there is no need to open any ports to those nodes other than what you need for administration
+   * compute nodes will mount the tools over NFS, so there is no need for the tools volume either
+   * compute nodes needs a data volume for it's working directory. It doesn't store any persistent data, so for example 100 GB for each node is enough
+   * compute nodes don't need a floating IP address 
+   
+**Share tools**   
+   
+Next we'll setup the tools share on the broker node. First, [Download tools package](TechnicalManual#download-tools-package). 
+
+Install NFS server
+
+    sudo apt-get install nfs-kernel-server
+    
+Share tools directory. This will give a read only access to everyone, but your security group should block any outside users.
+
+    sudo bash -c 'echo "/mnt/tools *(ro,sync,no_root_squash,no_subtree_check)" >> /etc/exports'
+    
+Start the NFS server
+
+    sudo service nfs-kernel-server start
+
+Then on each compute node, open the /etc/fstab file and change the row containing "/mnt/tools" to this:
+
+    BROKER_IP:/mnt/tools /mnt/tools nfs ro,hard,intr 0 0
+    
+Mount it
+
+    sudo mount -a
+
+**Configure roles**
+
+At this point, make sure the broker node works correctly as a single node installation. Start a client and run some tools. Continue only if everything works.
+
+Disable comp on the broker node. You can also edit the file **/opt/chipster/chipster** and remove the three rows starting with "run comp" to makes sure that the command **sudo service chipster** works correctly.
+
+    sudo service chipster-comp stop
+    sudo rm /etc/init.d/chipster-comp
+    
+Disable all other components on each compute node. You can also edit the file **/opt/chipster/chipster** accordingly.
+
+    sudo service chipster stop
+    sudo rm /etc/init.d/chipster-activemq
+    sudo rm /etc/init.d/chipster-auth
+    sudo rm /etc/init.d/chipster-fileserver
+    sudo rm /etc/init.d/chipster-manager
+    sudo rm /etc/init.d/chipster-webstart
+    
+Run these commands on each compute node to copy a comp configuration file and a SSL/TLS trust store:
+    
+    cd /opt/chipster/comp    
+    sudo -u chipster scp BROKER_IP:/opt/chipster/comp/conf/chipster-config.xml conf/chipster.config.xml
+    sudo chown chipster:chipster security/client.ts
+    sudo -u chipster scp 192.168.15.97:/opt/chipster/comp/security/client.ts security/client.ts
+    
+Start comps
+
+    sudo service chipster-comp start
+    
+Check that client starts and is able to run jobs. You can also restart all servers and check that correct services come up. Setting up the [Admin web](TechnicalManual#admin-web) offers a web based user interface for monitoring this multi node installation.
