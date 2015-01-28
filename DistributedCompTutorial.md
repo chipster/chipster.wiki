@@ -6,12 +6,12 @@ At first you have to decide how you want to handle the tools data. There are man
 
 ## Start nodes
 
-Install three virtual machines according to [Instructions for cloud (OpenStack)](TechnicalManual#instructions-for-cloud-openstack). Two of them can be little bit different: 
+Install three virtual machines according to [Instructions for cloud (OpenStack)](TechnicalManual#instructions-for-cloud-openstack). Some steps can be skipped on two of them (which will be the compute nodes):
 
-   * compute nodes connect only to broker node, so there is no need to open any ports to those nodes other than what you need for administration
-   * compute nodes will mount the tools over NFS, so there is no need for the tools volume either
-   * compute nodes needs a data volume for it's working directory. It doesn't store any persistent data, so for example 100 GB for each node is enough
-   * compute nodes don't need a floating IP address 
+   * only outbound connections and administrative access needed in security groups
+   * no need for the tools volume (will be mounted over NFS)
+   * smaller data volume suffices, because there is no persistent data. For example 100 GB should be fine
+   * floating IP address is not needed 
    
 ## Share tools   
    
@@ -67,3 +67,5 @@ Start comps
     sudo service chipster-comp start
     
 Check that client starts and is able to run jobs. You can also restart all servers and check that correct services come up. Setting up the [Admin web](TechnicalManual#admin-web) offers a web based user interface for monitoring this multi node installation.
+
+Finally, you may want to automate the creation of compute nodes, so that you can easily adjust the size of your cluster. Updates should still work on the broker node and the easiest way to update compute nodes is simply to start new compute nodes from the new image and throw away the old ones.
