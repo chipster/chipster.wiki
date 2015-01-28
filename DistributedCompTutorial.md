@@ -2,7 +2,21 @@
 
 This is a practical guide for settings up an advanced server installation, where two separate nodes are running compute servers. All other server components are running on a third node. Let's call it a broker node, because it has both message broker and file broker running on it.
 
-At first you have to decide how you want to handle the tools data. There are many ways to do this. You can repeat the most simple method on all nodes [Download tools package](TechnicalManual#download-tools-package), you may want to get a local copy of the package (see [Download tools package manually](TechnicalManual#download-tools-package-manually)) or setup a NFS server for storing only a single copy of the tools and mount it on all other nodes (read-only is enough). The last one makes it faster to start new compute servers, so let's go with that one. We'll setup the NFS server on the broker node.
+Chipster itself is started from a virtual machine image, but all the analysis tools and databases come in separate package called tools. This tools package is quite big and thus the important question is to decide how to handle the tools.
+
+   * The simplest alternative is to donwload the tools package again on every node ([Download tools package](TechnicalManual#download-tools-package)). Downloading takes from hours to days depending on your internet connection to Finland and you need 200 GB of space on every node for this.    
+   * You can copy the tools package once to some server close to you and then copy it from there to all nodes. Copying it in local network will take an hour or two depending your disks' throughput and you still need enough space for it on every node. (see [Download tools package manually](TechnicalManual#download-tools-package-manually)) 
+   * Setup a NFS server for storing only a single copy of the tools and mount it on all other nodes. It's enough to have a read-only access to these files. Starting new compute nodes is as fast as starting a virtual machine image and the compute nodes don't need disk space for the tools.
+   
+The last one makes it faster to start new compute servers, so let's go with that one. The tools package is needed on the compute nodes and on the file broker. Because our file broker is running on the broker node and we need the tools there anyway, it is a good place also for the NFS server.
+
+There is another similar question about the users' files.
+
+   * When the compute server and file broker are running on the same node, the compute server can access the files on the file broker directly. The virtual machine is configured in this way by default.
+   * When the above optimization isn't explicitly configured, the compute nodes will download the input files from the file broker when starting a job and then upload the output files back to the file broker.
+   * Both the compute server and file broker could have a shared read-write network disk. 
+   
+Here we go with the second option, because it's simple and secure. In this option, the compute node can access only the files that it needs, not all the files stored on the file broker.
 
 ## Start nodes
 
@@ -83,4 +97,11 @@ To make Admin web more useful, set up better hostnames for your nodes. Replace t
     sudo nano /etc/hosts
     sudo service chipster restart         
 
-Finally, you may want to automate the creation of compute nodes, so that you can easily adjust the size of your cluster. Then the easiest way to update compute nodes is simply to start new compute nodes from the new image and throw away the old ones. Automatic update script should still work on the broker node. 
+Finally, you may want to automate the creation of compute nodes, so that you can easily adjust the size of your cluster. Then the easiest way to update compute nodes is simply to start new compute nodes from the new image and throw away the old ones. Automatic update script should still work on the broker node.
+
+## Distributing other components
+
+These instructions can be applied almosta directly for setting up a dedicated virtual machine for the manager or authentication components. Those components don't need tools or user's data, so you can simply skip those parts. Just start the node, copy configuration files and adjust right services to start on right nodes.
+
+It is of course possible to run the file broker and the NFS sever on a separate node also. In this case the original node of the message broker doesn't anymore need tools. When copying file broker's configuration and trust store, copy also its key store file in /opt/chipster/fileserver/security/filebroker.ks. Unlike other components, the file broker is accessed by the clients directly, so the security groups of this machine must be configured to allow these connections (to port 8080 by default).
+
