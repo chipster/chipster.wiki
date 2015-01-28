@@ -4,7 +4,7 @@ This is a practical guide for settings up an advanced server installation, where
 
 At first you have to decide how you want to handle the tools data. There are many ways to do this. You can repeat the most simple method on all nodes [Download tools package](TechnicalManual#download-tools-package), you may want to get a local copy of the package (see [Download tools package manually](TechnicalManual#download-tools-package-manually)) or setup a NFS server for storing only a single copy of the tools and mount it on all other nodes (read-only is enough). The last one makes it faster to start new compute servers, so let's go with that one. We'll setup the NFS server on the broker node.
 
-**Start nodes**
+## Start nodes
 
 Install three virtual machines according to [Instructions for cloud (OpenStack)](TechnicalManual#instructions-for-cloud-openstack). Two of them can be little bit different: 
 
@@ -13,7 +13,7 @@ Install three virtual machines according to [Instructions for cloud (OpenStack)]
    * compute nodes needs a data volume for it's working directory. It doesn't store any persistent data, so for example 100 GB for each node is enough
    * compute nodes don't need a floating IP address 
    
-**Share tools**   
+## Share tools   
    
 Next we'll setup the tools share on the broker node. First, [Download tools package](TechnicalManual#download-tools-package). 
 
@@ -37,7 +37,7 @@ Mount it
 
     sudo mount -a
 
-**Configure roles**
+## Configure roles
 
 At this point, make sure the broker node works correctly as a single node installation. Start a client and run some tools. Continue only if everything works.
 
