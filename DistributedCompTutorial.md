@@ -1,6 +1,6 @@
 # Distributed comp tutorial
 
-This is a practical guide for settings up an advanced server installation, where two separate nodes are running compute servers. All other server components are running on a third node. Let's call it a broker node, because it has both message broker and file broker running on it.
+This is a practical guide for setting up an advanced server installation, where two separate nodes are running compute servers. All other server components are running on a third node. Let's call it a broker node, because it has both message broker and file broker running on it.
 
 At first you have to decide how you want to handle the tools data. There are many ways to do this. You can repeat the most simple method on all nodes [Download tools package](TechnicalManual#download-tools-package), you may want to get a local copy of the package (see [Download tools package manually](TechnicalManual#download-tools-package-manually)) or setup a NFS server for storing only a single copy of the tools and mount it on all other nodes (read-only is enough). The last one makes it faster to start new compute servers, so let's go with that one. We'll setup the NFS server on the broker node.
 
