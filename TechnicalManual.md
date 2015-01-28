@@ -38,6 +38,8 @@ The manual covers Chipster platform version 3.1 and later. It instructs in setti
     * [Writing Chipster tools](#writing-chipster-tools)
     * [Describing tools with SADL](#describing-tools-with-sadl)
     * [Tool conventions](#tool-conventions)
+* [Features in development branches](#beta-features)
+    * [Job Manager](#job-manager)
 * [Troubleshooting](#troubleshooting)
  
 
@@ -1314,6 +1316,37 @@ The goal in Chipster is to always produce a coherent user experience. Here are s
 ### Sequence analysis module (Embster)
 
   * Follow EMBOSS conventions 
+
+## Features in development branches
+
+These features are not currently available in the released version of the Chipster, but will be released in the future versions.
+
+### Job Manager
+
+Job Manager (JM) is a job scheduler for Chipster which receives authenticated job submissions from clients and executes the jobs on Chipster Compute service on clients behalf. On a job has been submitted the client can shutdown and it can check and fetch the results once it connects to Chipster service on the next time. 
+ 
+The source code for JM is currently located in its own repository: https://github.com/CSC-IT-Center-for-Science/chipster-job-manager
+
+To use JM with Chipster the message routing configuration must be
+changed so that JobManager sits in between the client and compute servers. 
+
+JM uses Stomp, so following entry must be added to
+``transportConnectors`` section in ``chipster/activemq/conf/activemq.xml``:
+
+    ``<transportConnector name="stomp" uri="stomp://<server_ip>:61613"/>``
+
+The port number 61613 is the default for Stomp protocol.
+
+Latest version of JM can be installed with Python PIP tool:
+
+    ``pip install chipster-job-manager``
+
+To run JM a configuration file is needed. An example can be found from the source code repository: https://github.com/CSC-IT-Center-for-Science/chipster-job-manager/blob/master/etc/config.yaml.example
+
+The application is started with command:
+    ``python -m jobmanager.manager --logfile _logFile_ _configFile_``
+
+It's highly recommended to execute JM with process control system like Supervisor (http://supervisord.org/).
 
 ## Troubleshooting
 
