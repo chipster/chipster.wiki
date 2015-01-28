@@ -17,11 +17,11 @@ Install three virtual machines according to [Instructions for cloud (OpenStack)]
    
 Next we'll setup the tools share on the broker node. First, [Download tools package](TechnicalManual#download-tools-package). 
 
-Install NFS server
+Install a NFS server
 
     sudo apt-get install nfs-kernel-server
     
-Share tools directory. This will give a read only access to everyone, but your security group should block any outside users.
+Next job is to share the tools directory. This will give a read only access to everyone, but your security group should block any outside users.
 
     sudo bash -c 'echo "/mnt/tools *(ro,sync,no_root_squash,no_subtree_check)" >> /etc/exports'
     
@@ -29,7 +29,7 @@ Start the NFS server
 
     sudo service nfs-kernel-server start
 
-Then on each compute node, open the /etc/fstab file and change the row containing "/mnt/tools" to this:
+Then on each compute node, open the file **/etc/fstab** and change the row containing "/mnt/tools" to this:
 
     BROKER_IP:/mnt/tools /mnt/tools nfs ro,hard,intr 0 0
     
@@ -41,7 +41,7 @@ Mount it
 
 At this point, make sure the broker node works correctly as a single node installation. Start a client and run some tools. Continue only if everything works.
 
-Disable comp on the broker node. You can also edit the file **/opt/chipster/chipster** and remove the three rows starting with "run comp" to makes sure that the command **sudo service chipster** works correctly.
+Disable comp on the broker node. You can also edit the file **/opt/chipster/chipster** and remove the three rows starting with "run comp" to makes sure that the command **sudo service chipster** doesn't anymore start comp on this node.
 
     sudo service chipster-comp stop
     sudo rm /etc/init.d/chipster-comp
