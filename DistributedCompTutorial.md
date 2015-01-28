@@ -1,6 +1,6 @@
 # Distributed comp tutorial
 
-This is a practical guide for settings up an advanced server installation, where two separate nodes are running compute servers. All other server components are running on a third node. Let's call it a broker node, because it has both message broker and file broker running on it.
+This is a practical guide for setting up an advanced server installation, where two separate nodes are running compute servers. All other server components are running on a third node. Let's call it a broker node, because it has both message broker and file broker running on it.
 
 Chipster itself is started from a virtual machine image, but all the analysis tools and databases come in separate package called tools. This tools package is quite big and thus the important question is to decide how to handle the tools.
 
