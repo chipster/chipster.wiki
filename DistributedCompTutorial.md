@@ -60,7 +60,7 @@ Run these commands on each compute node to copy a comp configuration file and a 
     cd /opt/chipster/comp    
     sudo -u chipster scp BROKER_IP:/opt/chipster/comp/conf/chipster-config.xml conf/chipster.config.xml
     sudo chown chipster:chipster security/client.ts
-    sudo -u chipster scp 192.168.15.97:/opt/chipster/comp/security/client.ts security/client.ts
+    sudo -u chipster scp BROKER_IP:/opt/chipster/comp/security/client.ts security/client.ts
     
 Start comps
 
