@@ -8,11 +8,17 @@ The manual covers Chipster platform version 3.1 and later. It instructs in setti
     * [Introduction](#introduction)
 * [System installation](#system-installation)
     * [Virtual machine installation](#virtual-machine-installation)
-    * [System installation in Linux](#system-installation-in-linux)
-    * [Tool installation in Linux](#tool-installation-in-linux)
-    * [Client installation in Linux](#client-installation-in-linux)
-    * [Installation in Mac OS X](#installation-in-mac-os-x)
-    * [Installation in Windows](#installation-in-windows)
+    * [Installing virtualisation software](#installing-virtualisation-software)
+    * [Instructions for VirtualBox (online)](#instructions-for-virtualbox-online)
+    * [Instructions for VirtualBox (offline)](#instructions-for-virtualbox-offline)
+    * [Instructions for VMware Player](#instructions-for-vmware-player)
+    * [Instructions for KVM (libvirt)](#instructions-for-kvm-libvirt)
+    * [Instructions for OpenNebula](#instructions-for-opennebula)
+    * [Instructions for cloud (OpenStack)](#instructions-for-cloud-openstack)
+    * [Download tools package](#download-tools-package)
+    * [Download tools package manually](#download-tools-package-manually)
+    * [Start Chipster client](#start-chipster-client)
+    * [Configuring Chipster](#configuring-chipster)
 * [System administration](#system-administration)
     * [Chipster architecture](#chipster-architecture)
     * [Running components](#running-components)
@@ -43,7 +49,7 @@ The system consists of compute, authentication and management services. The serv
 
 # System installation
 
-The recommended way to get Chipster server running is virtual machine installation, as it comes with all dependencies bundled. 
+The recommended way to get Chipster server running is virtual machine installation, as it comes with all dependencies bundled.
 
 ## Virtual machine installation
 
@@ -72,7 +78,7 @@ Root image contains the Ubuntu operating system and the Chipster software withou
 
 These steps are now described in detail.
 
-### Installing virtualisation software
+## Installing virtualisation software
 
 To run a virtual machine, you need a virtualisation software installed on the computer, which is going to run the virtual machine. VirtualBox and VMware Player are two common virtualisation software products, which work with Chipster. 
 
@@ -82,15 +88,15 @@ To run a virtual machine, you need a virtualisation software installed on the co
 KVM, OpenNebula and VMware Enterprise are also supported. 
 
 
-### Instructions for VirtualBox (online)
+## Instructions for VirtualBox (online)
 
-#### Download Chipster virtual machine
+### Download Chipster virtual machine
 
 Download file **Chipster.ova** under the desired version from: 
 
   * http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/
 
-#### Add Chipster virtual machine to VirtualBox
+### Add Chipster virtual machine to VirtualBox
 
   * Open VirtualBox 
   * Select "File"->"Import appliance..." 
@@ -99,7 +105,7 @@ Download file **Chipster.ova** under the desired version from:
 
 VirtualBox won't let you to import the same machine again with the same name "Chipster". You can find the existing virtual machines in folder "VirtualBox VMs" under your home directory. In this case, repeat the steps above and rename the machine before clicking "Import". 
 
-#### Configure Chipster virtual machine
+### Configure Chipster virtual machine
 
 The default network settings won't work with Chipster. Select "Settings" and "Network". There are three alternative options and the first one is recommended:
    * Bridged Adapter: In most networks (having a DHCP server), your VM will automatically get an IP address. 
@@ -116,25 +122,25 @@ The default network settings won't work with Chipster. Select "Settings" and "Ne
  
 More information in [VirtualBox networking manual](https://www.virtualbox.org/manual/ch06.html). 
    
-#### Start Chipster virtual machine
+### Start Chipster virtual machine
 
   * Select "Start"
   
 Next step in the installation is to [download tools](#download-tools-package).  
   
-### Instructions for VirtualBox (offline)
+## Instructions for VirtualBox (offline)
 
 Please follow online version of the VirtualBox instructions above always when your installation machine has a decent internet connection. The instructions above download an empty tools image, and the tools package is later downloaded over the internet. 
 
 These instructions demonstrate how to create a virtual machine with a tools image, which already contains the tools. Handling this kind of big image file is not always easy, but it makes it possible to install virtual machine also when the internet connection is not available.
 
-#### Download Chipster virtual machine
+### Download Chipster virtual machine
 
 Download files **root.vmdk**, **data.vmdk** and **tools.vmdk** from the misc directory under the desired version from: 
 
   * http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/
 
-#### Add Chipster virtual machine to VirtualBox
+### Add Chipster virtual machine to VirtualBox
 
   * Open VirtualBox 
   * Select "Machine"->"New..."
@@ -150,48 +156,48 @@ Download files **root.vmdk**, **data.vmdk** and **tools.vmdk** from the misc dir
   * Click "Choose existing disk", locate the data.vmdk file you downloaded and click "Open"
   * Repeat previous two steps for file tools.vmdk
   
-#### Configure Chipster virtual machine
+### Configure Chipster virtual machine
 
   * Select "Settings" and "Network" and change the Attached to: Bridged Adapter (or see [Instructions for VirtualBox (online)](#instructions-for-virtualbox-online) for alternative network configurations) 
 
-#### Start Chipster virtual machine
+### Start Chipster virtual machine
 
   * Select "Start"
   
 You can skip the later section of [Download tools package](#download-tools-package) and continue at [Start Chipster Client](#start-chipster-client). 
 
-### Instructions for VMware Player
+## Instructions for VMware Player
 
-#### Download Chipster virtual machine
+### Download Chipster virtual machine
 
 Download files **chipster.vmx**, **root.vmdk**, **data.vmdk** and **tools-empty.vmdk** from misc directory under the desired version from: 
 
   * http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/ 
 
-#### Add Chipster virtual machine to VMware Player
+### Add Chipster virtual machine to VMware Player
 
   * Run VMware Player 
   * Select "Open a virtual machine" 
   * Select chipster.vmx and 'Open'
   * If the import fails because of OVF specification checks, just click "Retry"
 
-#### Start Chipster virtual machine
+### Start Chipster virtual machine
 
   * Click "Play virtual machine"
   
 Next step in the installation is to [download tools](#download-tools-package).
 
-### Instructions for KVM (libvirt)
+## Instructions for KVM (libvirt)
 
 Unless you consider yourself a hacker, we recommend VirtualBox or VMware instead of KVM. 
 
-#### Download Chipster virtual machine
+### Download Chipster virtual machine
 
 Download files **root.qcow2**, **data.qcow2** and **tools-empty.qcow2** from misc directory under the desired version from: 
 
   * http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/ 
 
-#### Add Chipster virtual machine
+### Add Chipster virtual machine
 
 We are going to use bridged network. If you are using RedHat or Fedora Linux, you first need to disable NetworkManager, as it does not support bridged mode: 
     
@@ -214,7 +220,7 @@ Now we can add the virtual machine (define domain):
     sudo virsh define chipster.xml
     
 
-#### Start Chipster virtual machine
+### Start Chipster virtual machine
 
 Start the virtual machine: 
     
@@ -233,7 +239,7 @@ To fix this, edit _/etc/libvirt/qemu.conf_ and set _user=root_ and _group=root_,
 
 Now you should able to start the domain 
 
-#### Access Chipster virtual machine
+### Access Chipster virtual machine
 
 To access Chipster server console, use VNC: 
     
@@ -241,7 +247,7 @@ To access Chipster server console, use VNC:
     vncviewer 0.0.0.0:27277
     
 
-#### Shutdown Chipster virtual machine
+### Shutdown Chipster virtual machine
 
 To shutdown the server, use: 
     
@@ -263,7 +269,7 @@ And in Red Hat or Fedora, restart NetworkManager:
     
 Next step in the installation is to [download tools](#download-tools-package).
 
-### Instructions for OpenNebula
+## Instructions for OpenNebula
 
 To get you started with OpenNebula integration, here is _.vmdef_ template file to use as a reference: 
     
@@ -326,9 +332,9 @@ You can also specify full URL's as SOURCE of the disk images. That way machines 
 
 Next step in the installation is to [download tools](#download-tools-package).
 
-### Instructions for cloud (OpenStack)
+## Instructions for cloud (OpenStack)
 
-#### Download Chipster virtual machine
+### Download Chipster virtual machine
 
 These instructions are written for OpenStack cloud using its Horizon user interface, but the process should be very similar also in other clouds. The key difference from the VirtualBox or VMware installation is that only the root image is used and user data and tools are stored on volumes.
    
@@ -336,7 +342,7 @@ Download **root.qcow2** from misc directory under the desired version from:
 
   * http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/
 
-#### Add Chipster virtual machine to OpenStack
+### Add Chipster virtual machine to OpenStack
 
   * Log in to Horizon 
   * Select "Image & Snapshots" -> "Create image"
@@ -344,7 +350,7 @@ Download **root.qcow2** from misc directory under the desired version from:
   * Click the "Browse..." and select **root.qcow2** file you downloaded. Select **qcow2** format and click "Create image"
   * It will take a while until the image is uploaded
 
-#### Configure Chipster virtual machine
+### Configure Chipster virtual machine
 
 **Security group**
   * Select "Access & Security" and create a security group which allows you to access ports 8080, 8081 and 61616
@@ -416,7 +422,7 @@ Wait for couple seconds and check that all of them are running
 
 Next step in the installation is to [download tools](#download-tools-package).
 
-### Download tools package
+## Download tools package
 
 The Chipster virtual machine images contains only the Chipster installation. The analysis tools, databases, genomes, indexes and example sessions are installed in a separate package. If you internet connection is slow or unreliable you should see the next chapter instead.
 
@@ -432,7 +438,7 @@ It will take a minute for the file broker to import all the example sessions. Yo
 
 If you skip this download step, you can only run a few tools implemented in Java or Python, like sort tools (NGS -> Utilities -> Sort BED/GTF/TSV/VCF). If you have troubles with the virtual machine, you can use these tools is to make sure that the Chipster itself is working, even before you have downloaded this tools package.
 
-### Download tools package manually
+## Download tools package manually
 
 For performance reasons, the **download-tools.sh** script above is downloading and extracting tools at the same time. If your internet connection isn't very fast or reliable, it's safer do these steps manually to make sure the tools package is intact before trying to extract it. 
 
@@ -451,9 +457,11 @@ Finally just extract the package:
     
 Restart chipster services like instructed above.
 
-### Start Chipster client
+## Start Chipster client
 
-Chipster servers are configured to start when the virtual machine is started. After you have the Chipster virtual machine running, start the Chipster client by pointing your web browser to 
+Chipster servers are configured to start when the virtual machine is started. Client is supported on any platform with Java 1.7 (Windows, OS X and Linux) and installed automatically with Java Web Start. 
+
+After you have the Chipster virtual machine running, start the Chipster client by pointing your web browser to 
     
     http://<hostname or IP address of the virtual machine>:8081
 
@@ -469,7 +477,7 @@ User documentation can be found at
 
     http://<hostname or IP address of the virtual machine>:8081/manual/
 
-### Configuring Chipster
+## Configuring Chipster
 
   * Login to VM using username: ubuntu, password: chipster 
   * Check the IP address of the vm 
@@ -508,140 +516,7 @@ There are two accounts by default:
     * has sudo rights for administering the OS installation of the virtual machine
   * Username: chipster, password: chipster
     * for running the chipster service 
-    * su or sudo rights are not required for running Chipster 
-
-## System installation in Linux
-
-Chipster is easy to install also without using the virtual machine version. However that holds only for the system itself, as the large collection of analysis tools and their dependencies need quite a lot of work to set up. 
-
-**0) Requirements**
-
-Following software needs to be installed: 
-
-  * Java 1.6
-  * R statistical environment 3.0 (optional) 
-
-The following TCP ports need to be open in the firewall: 
-
-  * 61616 for message broker service 
-  * 8080 for file broker service 
-  * 8081 for webstart service (optional) 
-  * 8082 for admin web console (optional) 
-
-See [Firewalls and proxies](#firewalls-and-proxies) for more information. 
-
-**1) Downloading and extracting**
-
-Installation packages can be obtained from http://chipster.sourceforge.net/downloads.shtml. 
-
-After downloading extract the tar archive. It contains directory "chipster", where all components are in their own subdirectories. It can be placed anywhere, but usually **/opt/chipster** is used. 
-
-Downloading and extraction can be done easily on command line: 
-    
-    cd /opt
-    wget http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/versions/<version>/chipster-<version>.tar.gz
-    tar -xzf chipster-<version>.tar.gz
-
-  
-**2) Installing external tools**
-
-No external tools are needed to start the server environment, but for analysis tools to work, they are needed. You can skip this step if you just want to get the system running first. For instruction on installing the tools, see [Tool_installation_in_Linux](#tool-installation-in-Linux).
-
-**3) Configuring Chipster services**
-
-To configure the Chipster services, run the following two scripts. Both scripts will ask for confirmation before writing changes to files. Defaults should be fine for a local installation. 
-    
-    ./configure.sh
-    ./genpasswd.sh
-
-**configure.sh** configures all the components, and **genpasswd.sh** generates secure passwords that server components use to authenticate each other. 
-
-**4) Starting and stopping services** 
-
-To start all the Chipster services, run: 
-    
-    ./chipster start
-
-In addition to **start**, you can also use **stop**, **restart**, and **status**. 
-
-  
-**5) Testing installation**
-
-To start the client using Java Web Start, go to the Web Start address specified when running the **configure.sh**. Default address is: 
-    
-    http://<hostname>:8081
-
-  
-To start the client locally (on the same machine as the services), run: 
-    
-    ./client/bin/chipster-client
-
-The default username/password is chipster/chipster. Users can be added by editing the userlist at **auth/security/users**. Chipster also supports several more advanced authentication providers. 
-
-  
-**6) Starting services at boot time**
-
-The steps needed to make services start at boot time are somewhat system dependent. In most Linux systems two steps are needed: 
-
-  * Make link from /etc/init.d/ to the executable of the service, for example 
-
-    /etc/init.d/chipster-auth -> /opt/chipster/auth/bin/chipster-auth
-
-  * Make links from /etc/rcX.d to the link at /etc/init.d to define the runlevels at which the service is started (typically 3). 
-
-You can also control Chipster as a single service 
-
-  * Make link from /etc/init.d/ to the Chipster service script chipster/chipster 
-
-In Red Hat Linux `chkconfig` can take care of creating the runlevel links, and you can use 
-
-    service <service name> start | stop | status | console
-
-to control services. 
-
-Please note that brokers must be started before other components can be started. This is taken care for you if you use the single service option. 
-
-## Tool installation in Linux
-
-One of the key ideas behind Chipster is to take all the high quality tools in the relevant field of data analysis and integrate them together. For the end user, this is great. Unfortunately for the person installing the system the situation is not that optimal. We really wish that substantial amount of the best data analysis algorithms were available in some clean, platform independent format and we could simply distribute them just like we distribute Chipster itself. But it is not reality, at least yet. So we have to face the facts and install different analysis applications the way the original author had in mind. 
-
-**For these reasons, we strongly recommend you to [choose the virtual machine based distribution](#virtual-machine-installation).** There you have everything integrated and ready to run. You can also use the virtual machine images as a template for customising your own images.
-
-### Manual tool installation
-
-It is also possible to install external applications and datasets by yourself. By external applications we mean the computational environment needed to run Chipster compute service. Chipster itself is plain Java and does not have any dependencies to external applications other than Java Runtime Environment. We do package Chipster with Tanuki Software's free Java Service Wrapper for convenience, but using the wrapper is not even required. So, without the external applications in place your compute service will boot up, but will not be able to run successfully any analysis jobs. If external applications are partially available, then you can use some of the tools, etc. 
-
-External dependencies can be divided to 3 layers. 
-
-  1. OS level packages 
-  2. external applications and databases (R and others) 
-  3. R packages 
-
-Level 1 contains a collection of operating system packages that are required for applications at levels 2 and 3 to work. Naturally level 1 is OS specific and so the packages are installed into OS specific locations using OS specific tools (typically apt-get or yum). Levels 2 and 3 are contained in the Chipster tools directory. The most important application at level 2 is R, as it hosts most of the analysis functionality and is also the basis for layer 3. There are also some simple databases, i.e. plain files, that reside on layer 2. The R specific layer 3 consist mostly of CRAN and Bioconductor packages, with some additional third party packages. They are installed using the standard R installation methods and will be located in **chipster/tools/R-<version>/library**. There is a setup tool for installing layer 3 automatically. 
-
-Chipster tool directory or tool home is the place to store all external dependencies (except for OS packages). By default it is **/opt/chipster/tools**. Analysis scripts have access to tool directory path via a variable so that they can access external applications and databases. You need to configure tool home to **chipster/comp/conf/runtimes.xml** if you change it. 
-
-**Up-to-date steps for installing all external applications and datasets can be found from the VM distribution installation script:**
-
-https://github.com/chipster/chipster/blob/master/src/main/admin/vm/install-chipster.sh
-
-Follow steps onwards from _Install external applications and datasets_. 
-
-## Client installation in Linux
-
-Chipster client is fully Linux compatible and supported on Linux platforms. It installs automatically with Java Web Start. 
-
-## Installation in Mac OS X
-
-Chipster client is fully Mac OS X compatible and supported on Mac platforms. It installs automatically with Java Web Start. 
-
-Chipster server supports is not supported on Mac OS X. We recommend virtual machine installation for the server environment in Mac OS X. 
-
-## Installation in Windows
-
-Chipster client is fully Windows compatible and supported on Windows platforms. It installs automatically with Java Web Start. 
-
-Chipster server supports is not supported on Windows. We recommend virtual machine installation for the server environment in Windows. 
+    * su or sudo rights are not required for running Chipster  
 
 # System administration
 
