@@ -41,6 +41,12 @@ Mount it
 
 At this point, make sure the broker node works correctly as a single node installation. Start a client and run some tools. Continue only if everything works.
 
+When the comp and file broker are running on the same machine, the input files are simply symlinked instead of copying. Now that comp is going to run on a different machine, we have disable this optimization. Open file **/opt/chipster/comp/conf/chipster-config.xml** and remove the following rows. You can do this on the broker node, because we are going to copy its config to compute nodes later. 
+
+    <entry entryKey="local-filebroker-user-data-path">
+    	<value>/opt/chipster/fileserver/file-root</value>
+    </entry>     
+
 Disable comp on the broker node. You can also edit the file **/opt/chipster/chipster** and remove the three rows starting with "run comp" to makes sure that the command **sudo service chipster** doesn't anymore start comp on this node.
 
     sudo service chipster-comp stop
@@ -58,7 +64,7 @@ Disable all other components on each compute node. You can also edit the file **
 Run these commands on each compute node to copy a comp configuration file and a SSL/TLS trust store:
     
     cd /opt/chipster/comp    
-    sudo -u chipster scp BROKER_IP:/opt/chipster/comp/conf/chipster-config.xml conf/chipster.config.xml
+    sudo -u chipster scp BROKER_IP:/opt/chipster/comp/conf/chipster-config.xml conf/chipster-config.xml
     sudo chown chipster:chipster security/client.ts
     sudo -u chipster scp BROKER_IP:/opt/chipster/comp/security/client.ts security/client.ts
     
@@ -66,6 +72,15 @@ Start comps
 
     sudo service chipster-comp start
     
+## Next steps
+    
 Check that client starts and is able to run jobs. You can also restart all servers and check that correct services come up. Setting up the [Admin web](TechnicalManual#admin-web) offers a web based user interface for monitoring this multi node installation.
 
-Finally, you may want to automate the creation of compute nodes, so that you can easily adjust the size of your cluster. Updates should still work on the broker node and the easiest way to update compute nodes is simply to start new compute nodes from the new image and throw away the old ones.
+To make Admin web more useful, set up better hostnames for your nodes. Replace the current hostname "localhost.localdomain" with the new one also in files **/etc/hostname** and **/etc/hosts**.
+
+    sudo hostname chipster-broker
+    sudo nano /etc/hostname
+    sudo nano /etc/hosts
+    sudo service chipster restart         
+
+Finally, you may want to automate the creation of compute nodes, so that you can easily adjust the size of your cluster. Then the easiest way to update compute nodes is simply to start new compute nodes from the new image and throw away the old ones. Automatic update script should still work on the broker node. 
