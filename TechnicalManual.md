@@ -561,7 +561,7 @@ A good guideline for setting up advanced installation is to dedicate an untruste
 
 It is possible to deploy multiple compute servers. All of them should have same tools descriptions, but it is possible to select active tools per server. It is also possible to configure maximum job counts. If you have many nodes available but they have also other use besides Chipster it is recommended to deploy compute servers on as many nodes as possible but limit the per server job count to keep Chipster from hogging all the resources. If there are memory intensive tools, it might be a good idea to deploy dedicated node for them with large memory and low maximum job count. Independent compute services can also be deployed to a batch processing system (LSF etc.), following a worker paradigm.
 
-[Distributed comp tutorial](DistributedCompTutorial) has more detailed instructions for configuring this kind of setup. 
+[Distributed comp tutorial](DistributedCompTutorial) has more detailed instructions for configuring a this kind of setup. 
 
 ## Running components
 
