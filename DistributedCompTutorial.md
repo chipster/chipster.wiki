@@ -43,7 +43,7 @@ Start the NFS server
 
     sudo service nfs-kernel-server start
 
-Then on each compute node, open the file **/etc/fstab** and change the row containing "/mnt/tools" to this:
+Then on each compute node, open the file **/etc/fstab** and change the row containing "/mnt/tools" to this (replace the BROKER_IP with the internal IP address of your broker node):
 
     BROKER_IP:/mnt/tools /mnt/tools nfs ro,hard,intr 0 0
     
@@ -75,7 +75,7 @@ Disable all other components on each compute node. You can also edit the file **
     sudo rm /etc/init.d/chipster-manager
     sudo rm /etc/init.d/chipster-webstart
     
-Run these commands on each compute node to copy a comp configuration file and a SSL/TLS trust store:
+Run these commands on each compute node to copy a comp configuration file and a SSL/TLS trust store (replace BROKER_IP with the address of you broker node):
     
     cd /opt/chipster/comp    
     sudo -u chipster scp BROKER_IP:/opt/chipster/comp/conf/chipster-config.xml conf/chipster-config.xml
@@ -103,5 +103,5 @@ Finally, you may want to automate the creation of compute nodes, so that you can
 
 These instructions can be applied almost directly for setting up a dedicated virtual machine for the manager or authentication components. Those components don't need tools or user's datasets, so you can simply skip those parts. Just start the node, copy configuration files and adjust right services to start on right nodes.
 
-It is of course possible to run the file broker and the NFS sever on a separate node also. In this case the original node of the message broker doesn't anymore need tools. When copying file broker's configuration and trust store, copy also its key store file in /opt/chipster/fileserver/security/filebroker.ks. Unlike other components, the file broker is accessed directly by clients, so the security groups of this machine must be configured to allow these connections (to port 8080 by default).
+It is of course possible to run the file broker and the NFS server on a separate node also. In this case the original node of the message broker doesn't anymore need tools. When copying file broker's configuration and trust store, copy also its key store file in /opt/chipster/fileserver/security/filebroker.ks. Unlike other components, the file broker is accessed directly by clients, so the security groups of this machine must be configured to allow these connections (to port 8080 by default).
 
