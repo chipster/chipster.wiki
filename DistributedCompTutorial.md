@@ -10,13 +10,13 @@ Chipster itself is started from a virtual machine image, but all the analysis to
    
 The last one makes it faster to start new compute servers, so let's go with that one. The tools package is needed on the compute nodes and on the file broker. Because our file broker is running on the broker node and we need the tools there anyway, it is a good place also for the NFS server.
 
-There is another similar question about the users' files.
+There is another similar question about the users' datasets.
 
-   * When the compute server and file broker are running on the same node, the compute server can access the files on the file broker directly. The virtual machine is configured in this way by default.
-   * When the above optimization isn't explicitly configured, the compute nodes will download the input files from the file broker when starting a job and then upload the output files back to the file broker.
+   * When the compute server and file broker are running on the same node, the compute server can access the datasets on the file broker directly. The virtual machine is configured in this way by default.
+   * When the above optimization isn't explicitly configured, the compute nodes will download the input datasets from the file broker when starting a job and then upload the output datasets back to the file broker.
    * Both the compute server and file broker could have a shared read-write network disk. 
    
-Here we go with the second option, because it's simple and secure. In this option, the compute node can access only the files that it needs, not all the files stored on the file broker.
+Here we go with the second option, because it's simple and secure. In this option, the compute node can access only the datasets that it needs, not all the datasets stored on the file broker.
 
 ## Start nodes
 
@@ -101,7 +101,7 @@ Finally, you may want to automate the creation of compute nodes, so that you can
 
 ## Distributing other components
 
-These instructions can be applied almosta directly for setting up a dedicated virtual machine for the manager or authentication components. Those components don't need tools or user's data, so you can simply skip those parts. Just start the node, copy configuration files and adjust right services to start on right nodes.
+These instructions can be applied almost directly for setting up a dedicated virtual machine for the manager or authentication components. Those components don't need tools or user's datasets, so you can simply skip those parts. Just start the node, copy configuration files and adjust right services to start on right nodes.
 
 It is of course possible to run the file broker and the NFS sever on a separate node also. In this case the original node of the message broker doesn't anymore need tools. When copying file broker's configuration and trust store, copy also its key store file in /opt/chipster/fileserver/security/filebroker.ks. Unlike other components, the file broker is accessed directly by clients, so the security groups of this machine must be configured to allow these connections (to port 8080 by default).
 
