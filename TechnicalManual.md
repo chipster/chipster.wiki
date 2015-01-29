@@ -559,7 +559,9 @@ All server components run inside their own directories, so having them on a sing
 
 A good guideline for setting up advanced installation is to dedicate an untrusted server for message broker and file broker components, as they are the only components that have open server ports. That server should not be inside organisations firewall, i.e., be in DMZ network. To secure user credentials, authenticator should be installed separately on a strongly protected machine. 
 
-It is possible to deploy multiple compute servers. All of them should have same tools descriptions, but it is possible to select active tools per server. It is also possible to configure maximum job counts. If you have many nodes available but they have also other use besides Chipster it is recommended to deploy compute servers on as many nodes as possible but limit the per server job count to keep Chipster from hogging all the resources. If there are memory intensive tools, it might be a good idea to deploy dedicated node for them with large memory and low maximum job count. Independent compute services can also be deployed to a batch processing system (LSF etc.), following a worker paradigm. 
+It is possible to deploy multiple compute servers. All of them should have same tools descriptions, but it is possible to select active tools per server. It is also possible to configure maximum job counts. If you have many nodes available but they have also other use besides Chipster it is recommended to deploy compute servers on as many nodes as possible but limit the per server job count to keep Chipster from hogging all the resources. If there are memory intensive tools, it might be a good idea to deploy dedicated node for them with large memory and low maximum job count. Independent compute services can also be deployed to a batch processing system (LSF etc.), following a worker paradigm.
+
+[Distributed comp tutorial](DistributedCompTutorial) has more detailed instructions for configuring this kind of setup. 
 
 ## Running components
 
@@ -624,19 +626,21 @@ Chipster update system only manages Chipster installation and tool dependencies.
 
 Operating system packages get updated and a reboot might be necessary. 
 
-  
-
 
 ### Upgrading other installations
 
-If you installed Chipster yourself, then the automatic update mechanism is not available. The recommended approach is to make a fresh install of Chipster and move relevant functionality over from the previous installation. You should check at least these locations for things to move over: 
+The automatic update mechanism is made for the virtual machine installation running on a single node. If you have distributed installation where different server components are running on a different servers, it will probably fail on the nodes where the tools don't exist or are mounted as read-only. 
+
+Without cloud sessions, there is no other persistent data in Chipster than your own configurations. In this case the easiest way to handle updates is to automate all your installation and configuration steps, so that you can simply start the new version and throw away the old one.
+
+To move relevant functionality over from the previous installation, you should check at least these locations: 
 
   * chipster/*/conf/chipster-config.xml - custom configuration 
   * chipster/comp/conf/runtimes.xml - custom analysis tool runtimes 
   * chipster/comp/modules - custom tool scripts 
   * chipster/webstart/web-root/manual - custom manual pages 
 
-When Chipster is upgraded, also tool dependencies need updating. For exact details on changes between versions, look at the update-exec.sh script at http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/updates/. 
+For exact details on changes between versions, look at the update-exec3.sh script at http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/updates/.
 
 ## Directory layout
 
