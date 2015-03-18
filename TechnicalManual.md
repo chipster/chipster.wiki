@@ -123,6 +123,7 @@ VirtualBox won't let you to import the same machine again with the same name "Ch
 The default network settings in VirtualBox won't work with Chipster. Depending on your needs, choose one of the following configuration options:
 
 **Network option 1: Host-only**
+
 The virtual machine will be visible only to your host. If you are running a Chipster VM on your laptop, this is what you most likely want. We have to configure two network adapters. The first one (called host-only), will allow you to connect to the VM and the second (NAT) offers an internet connection to the VM.
 
 Select File -> Preferences -> Network -> Host-only Networks
@@ -162,6 +163,7 @@ You can open the Chipster startup page by entering this address to a browser on 
 You can start the client to check that your network configuration works, but you won't be able to run most of the tools until you [download the tools package](#download-tools-package).
 
 **Network option 2: Bridged**
+
 In most networks (having a DHCP server), your VM will automatically get an IP address.
 
 Start the VM by clicking "Start" and log in with username **ubuntu** and password **chipster**. Find out the IP address of the VM with command
@@ -175,6 +177,7 @@ You can open the Chipster startup page by entering this address to a browser on 
 You can start the client to check that your network configuration works, but you won't be able to run most of the tools until you [download the tools package](#download-tools-package).
 
 **Network option 3: NAT**
+
 VirtualBox will give an internal address for the VM and clients will connect to the host's address. You must configure port forwarding rules in VirtualBox to relay clients' traffic from host to VM and server components need a special configuration to work behind NAT.
 
 Select "Settings" and "Network".
