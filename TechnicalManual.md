@@ -133,6 +133,7 @@ Open the VM settings in Settings -> Network -> Adapter 1
    * In "Attached to", select "Host-only Adapter"
    
 Select the second tab "Adapter 2"
+   * Select "Enable Network Adapter"
    * In "Attached to", select "NAT"
 
 Start the VM by clicking "Start". The VM will wait for a while in the startup because of the missing network configuration. Log in with username **ubuntu** and password **chipster**. 
