@@ -116,7 +116,7 @@ Download file **Chipster.ova** under the desired version from:
   * Click the folder icon and go to the folder where you downloaded Chipster virtual machine files and select chipster.ova and "Open"
   * Click "Next" and "Import"
 
-VirtualBox won't let you to import the same machine again with the same name "Chipster". You can find the existing virtual machines in folder "VirtualBox VMs" under your home directory. In this case, repeat the steps above and rename the machine before clicking "Imp## Hardware requirementsort". 
+VirtualBox won't let you to import the same machine again with the same name "Chipster". You can find the existing virtual machines in folder "VirtualBox VMs" under your home directory. In this case, repeat the steps above and rename the machine before clicking "Import". 
 
 ### Configure Chipster virtual machine
 
