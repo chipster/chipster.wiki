@@ -134,7 +134,7 @@ Open the VM settings in Settings -> Network -> Adapter 1
    
 Select the second tab "Adapter 2"
    * Select "Enable Network Adapter"
-   * In "Attached to", select "NAT"
+   * In "Attached to", select "NAT" and click "Ok"
 
 Start the VM by clicking "Start". The VM will wait for a while in the startup because of the missing network configuration. Log in with username **ubuntu** and password **chipster**. 
 
@@ -142,7 +142,7 @@ Enable the second network interface
 
     cd /etc/network/interfaces.d
     sudo cp eth0.cfg eth1.cfg
-    sudo sed -i "s/eth0/eth1/g" eth1.cfg
+    sudo sed -i s/eth0/eth1/g eth1.cfg
     
 Edit file **eth0.cfg** to this (e.g. **sudo nano eth0.cfg**). This will set a fixed IP address for the host-only network
 
