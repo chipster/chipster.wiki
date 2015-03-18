@@ -7,6 +7,7 @@ The manual covers Chipster platform version 3.1 and later. It instructs in setti
 * [Technical manual for Chipster](#technical-manual-for-chipster)
     * [Introduction](#introduction)
 * [System installation](#system-installation)
+    * [Hardware requirements](#hardware-requirements)
     * [Virtual machine installation](#virtual-machine-installation)
     * [Installing virtualisation software](#installing-virtualisation-software)
     * [Instructions for VirtualBox (online)](#instructions-for-virtualbox-online)
@@ -53,9 +54,19 @@ The system consists of compute, authentication and management services. The serv
 
 The recommended way to get Chipster server running is virtual machine installation, as it comes with all dependencies bundled.
 
+## Hardware requirements
+
+Some of the tools in Chipster require significant amount of memory. Recommended hardware for a server installation:
+
+  - 16 GB RAM
+  - 500 GB storage
+  - 2 CPU cores
+  
+If you wan't to be able to run multiple large simultaneous analyses, double or triple these figures. Chipster itself is really lightweight and can be run even on a laptop for development purposes with really minimal hardware (1 GB RAM, 1 CPU core), but this won't be enough for most analysis tools.
+
 ## Virtual machine installation
 
-Chipster is packaged as complete virtual machine images that can be deployed to a variety of virtualisation platforms. The images are based on Ubuntu Linux 12.04 (Precise Pangolin). Images are available in ova, vmdk and qcow2 format, supporting essentially all virtualisation platforms.
+Chipster is packaged as complete virtual machine images that can be deployed to a variety of virtualisation platforms. The images are based on Ubuntu Linux 12.04 (Precise Pangolin). Images are available in ova, vmdk and qcow2 format, supporting essentially all virtualisation platforms. 
 
 **Image formats**
 
@@ -105,30 +116,80 @@ Download file **Chipster.ova** under the desired version from:
   * Click the folder icon and go to the folder where you downloaded Chipster virtual machine files and select chipster.ova and "Open"
   * Click "Next" and "Import"
 
-VirtualBox won't let you to import the same machine again with the same name "Chipster". You can find the existing virtual machines in folder "VirtualBox VMs" under your home directory. In this case, repeat the steps above and rename the machine before clicking "Import". 
+VirtualBox won't let you to import the same machine again with the same name "Chipster". You can find the existing virtual machines in folder "VirtualBox VMs" under your home directory. In this case, repeat the steps above and rename the machine before clicking "Imp## Hardware requirementsort". 
 
 ### Configure Chipster virtual machine
 
-The default network settings won't work with Chipster. Select "Settings" and "Network". There are three alternative options and the first one is recommended:
-   * Bridged Adapter: In most networks (having a DHCP server), your VM will automatically get an IP address. 
-   * Host-only: Use this if your host isn't connected to any network. You can run Chipster client only on the host itself and the VM won't have internet connection. Depending on your environment, you might need to first create a new host only network in VirtualBox Preferences.
-   * NAT: VirtualBox will give an internal address for the VM and clients will connect to the host's address. You must configure port forwarding rules in VirtualBox to relay clients' traffic from host to VM and server components need a special configuration to work behind NAT.
-      * Set "Attached to" to "NAT"
-      * Click "Port forwarding"
-      * Click "+" icon to insert three port forwarding rules
-      * Rule 1: Protocol TCP, Host Port 8080, Guest Port 8080
-      * Rule 2: Protocol TCP, Host Port 8081, Guest Port 8081
-      * Rule 3: Protocol TCP, Host Port 61616, Guest Port 61616
-      * Leave "Host IP" and "Guest IP" empty (unless you have assigned a static IP for your VM)  
-      * Follow [NAT](#nat) instructions to configure Chipster for NAT after starting the VM
- 
-More information in [VirtualBox networking manual](https://www.virtualbox.org/manual/ch06.html). 
-   
-### Start Chipster virtual machine
+The default network settings in VirtualBox won't work with Chipster. Depending on your needs, choose one of the following configuration options:
 
-  * Select "Start"
+**Network option 1: Host-only**
+The virtual machine will be visible only to your host. If you are running a Chipster VM on your laptop, this is what you most likely want. We have to configure two network adapters. The first one (called host-only), will allow you to connect to the VM and the second (NAT) offers an internet connection to the VM.
+
+Select File -> Preferences -> Network -> Host-only Networks
+   * Click "Add host-only network" (if the vboxnet0 doesn't exist already) and "Ok"
+Select Settings -> Network -> Adapter 1
+   * From "Attached to" drop-down menu, select "Host-only Adapter"
+Select the second tab "Adapter 2"
+   * From "Attached to" drop-down menu, select "NAT"
+
+Start the VM by clicking "Start". The VM will wait for a while in the startup because of the missing network configuration. Log in with username **ubuntu** and password **chipster**. 
+
+Enable the second network interface
+
+    cd /etc/network/interfaces.d
+    sudo cp eth0.cfg eth1.cfg
+    sudo sed -i "s/eth0/eth1/g" eth1.cfg
+    
+Edit file **eth0.cfg** to this (e.g. **sudo nano eth0.cfg**). This will set a fixed IP address for the host-only network
+
+    auto eth0
+    iface eth0 inet static	
+		address 192.168.56.2
+		netmask 255.255.255.0
+		
+Apply the settings
+
+	sudo ifdown eth0
+	sudo ifup eth0 eth1
+	cd /opt/chipster
+	sudo bash configure.sh auto
+	sudo service chipster restart
+	
+You can open the Chipster startup page by entering this address to a browser on your host machine.
+
+    http://192.168.56.2:8081
+    
+You can start the client to check that your network configuration works, but you won't be able to run most of the tools until you [download the tools package](#download-tools-package).
+
+**Network option 2: Bridged**
+In most networks (having a DHCP server), your VM will automatically get an IP address.
+
+Start the VM by clicking "Start" and log in with username **ubuntu** and password **chipster**. Find out the IP address of the VM with command
+
+    ifconfig 
+
+You can open the Chipster startup page by entering this address to a browser on your host machine.
+
+    http://<IP_ADDRESS>:8081
+    
+You can start the client to check that your network configuration works, but you won't be able to run most of the tools until you [download the tools package](#download-tools-package).
+
+**Network option 3: NAT**
+VirtualBox will give an internal address for the VM and clients will connect to the host's address. You must configure port forwarding rules in VirtualBox to relay clients' traffic from host to VM and server components need a special configuration to work behind NAT.
+
+Select "Settings" and "Network".
+   * Set "Attached to" to "NAT"
+   * Click "Port forwarding"
+   * Click "+" icon to insert three port forwarding rules
+   * Rule 1: Protocol TCP, Host Port 8080, Guest Port 8080
+   * Rule 2: Protocol TCP, Host Port 8081, Guest Port 8081
+   * Rule 3: Protocol TCP, Host Port 61616, Guest Port 61616
+   * Leave "Host IP" and "Guest IP" empty (unless you have assigned a static IP for your VM)  
+  * Click "Start" to boot the virtual machine
+   * Follow [NAT](#nat) instructions to configure Chipster for NAT after starting the VM
   
 Next step in the installation is to [download tools](#download-tools-package).  
+ 
   
 ## Instructions for VirtualBox (offline)
 
