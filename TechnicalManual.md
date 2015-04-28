@@ -1141,19 +1141,22 @@ When the service is monitored by automatically running jobs, these test jobs wil
 
 ### Admin web
 
-Admin web is a web user interface for administration of the Chipster servers. It is disabled by default, by can be enabled in manager configuration:
+Admin web is a web user interface for administration of the Chipster servers. It is disabled by default, by can be enabled in manager configuration /opt/chipster/manager/conf/chipster-config.xml:
 
-    <entry entryKey="start-admin" type="boolean" description="start admin web console">
-    	<value>true</value>
-    </entry>
+	<configuration-module moduleId="manager">
+    	<entry entryKey="start-admin" type="boolean" description="start admin web console">
+    		<value>true</value>
+    	</entry>
 
-    <entry entryKey="admin-username" type="string" description="admin web console username">
-    	<value>chipster</value>
-    </entry>
+    	<entry entryKey="admin-username" type="string" description="admin web console username">
+    		<value>chipster</value>
+    	</entry>
 
-    <entry entryKey="admin-password" type="string" description="admin web console password">
-    	<value>chipster</value>
-    </entry>
+    	<entry entryKey="admin-password" type="string" description="admin web console password">
+    		<value>chipster</value>
+    	</entry>
+    </configuration-module>
+    
  
  Restarting manager will start the Admin web in 
 
