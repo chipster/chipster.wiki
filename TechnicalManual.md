@@ -885,7 +885,7 @@ The change needs to made to chipster-config.xml of clients. In normal setups it 
 
 ## NAT
 
-Sometimes the server environment needs to be installed behind NAT (network address translation). This usually happens when the server environment connects to internal network, which is not visible to public internet. To make the system accessible externally, NAT host is added that directs traffic between internal and external networks. Nowadays such a setup if typical especially for cloud installation (e.g. OpenStack based environment). 
+Sometimes the server environment needs to be installed behind NAT (network address translation). This usually happens when the server environment connects to internal network, which is not visible to public internet. To make the system accessible externally, NAT host is added that directs traffic between internal and external networks. Nowadays such a setup is typical especially for cloud installation (e.g. OpenStack based environment). 
 
 Operating through NAT makes network configuration more complicated, because servers need to bind to different addresses that they should be connected to. Chipster's configure.sh tool asks separately for public and private IP/hostname. 
 
