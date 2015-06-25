@@ -610,7 +610,7 @@ https://tcs-escience-portal.terena.org/
 Users from other countries should use their local  certification authorities.
 
 
-1.2. Joining chipster.csc.fi  Virtual organization
+### Joining chipster.csc.fi  Virtual organization
 
 To join the chipster.csc.fi VO go to Chipster Virtual Organization web page:
 https://voms.fgi.csc.fi:8443/voms/chipster.csc.fi
@@ -618,13 +618,12 @@ https://voms.fgi.csc.fi:8443/voms/chipster.csc.fi
 This web page authenticates you using the certificate installed in your browser. Therefore it is preferred that you use the same machine and browser for obtaining both the certificate and for joining the VO.
 In the Chipster VO web page, fill the form with you personal information and read the Acceptable Use Policy and accept it. After that you will receive an e-mail confirmation request in your mailbox. Please follow the instructions in that e-mail. After finishing the VO membership application process it will take some time before the VO membership is activated. Normally the membership will be activated within one working day after the application process is finished.
 
-1.3. Installing rOCCI and VOMS client
+### Installing rOCCI and VOMS client
 
 The management of Federated Cloud resources is done using rOCCI, ruby based implementation of OCCI standard. The authentication is done using proxy certificates generated with command voms-proxy-init. The instructions to install these tools to your local linux machine can be found from:
 
 https://wiki.egi.eu/wiki/Fedcloud-tf:CLI_Environment
   
-
 Once you have installed the voms-proxy-init command, you must still define the connection to Chipster.csc.fi VO management server (VOMS). 
 
 To do this, first create directory /etc/grid-security/vomsdir/chipster.csc.fi and go to this directory:
@@ -643,11 +642,11 @@ If you have already have file /etc/vomses, move the file "/etc/vomses" to "/etc/
 
 
 
-2. Using FedCloud_chipster_manager
+### Using FedCloud_chipster_manager
 
 FedCloud_chipster_manager is a help tool that can be used to launch Chipster instances to EGI Federated Cloud. It constructs the rOCCI commands needed to launch, list or delete virtual machines that have Chipster server running inside. It can also be used to restart or check the status of the Chipster servers running inside the virtual machines.
 
-2.1 Creating a encryption key pair
+###  Creating a encryption key pair
 
 Some of the FedCloud_chipster_manager operations require that user provides encryption key pair that is used to access the virtual machine. In a Linux machine the key pair can be created with command:
 
@@ -658,7 +657,7 @@ ssh-keygen -t rsa -b 2048 -f FedCloudKey
 
 will create two files called: FedCloudKey and  FedCloudKey.pub. You should use proper passwords for you key files. The key files needs to be created only once: you can use the same key files for several virtual machines.
 
-2.2 Setting up VOMS proxy
+### Setting up VOMS proxy
 
 Before launching virtual Chipster servers, you have to create a proxy certificate that is used to authenticate to FedCloud environment. If you have the voms-proxy-init command installed and a  valid X.509 certificate in your .globus directory, you can create a temporary proxy certificate with command:
 voms-proxy-init --voms chipster.csc.fi --rfc –dont_verify_ac
@@ -667,9 +666,9 @@ The command asks the password of your X.509 certificate and creates a proxy cert
 Note that voms-proxy-init requires that you are using OpenJDK based Java environment. Other Java environments cause error messages like: Credentials couldn't be loaded.
 
 
-2.3 Manging a Chipster server in Federated Cloud
+###  Manging a Chipster server in Federated Cloud
 
-2.3.1 Launch
+###  Launch
 Once you have a valid proxy certificate generated, you can launch a new Chipster server to EGI Federated Cloud.
 First download the FedCloud_chipster_manager tool with command:
 
@@ -708,7 +707,8 @@ The Chipster server can be connected with URL:
   http://212.189.205.205:8081 
 
 As shown in the example above, after launching a virtual Chipster server, FedCloud_chipster_manager prints out instructions how to connect the virtual machine and the Chipster server. Note however that it can take some 15 minutes before the server is fully operational so that it can be connected.
-2.3.2 List
+
+### List
 
  To list your virtual Chipster servers running in the EGI Federated Cloud, give command:
 
@@ -729,7 +729,7 @@ https://prisma-cloud.ba.infn.it:8787/compute/237de31f-335b-469a-9c79-edea1427e13
 
 The listing shows the ID of the VM running Chipster in the Federated Cloud and the IP-address that the Chipster server is using. I this example we can see that the ID of the Chipster VM is: https://prisma-cloud.ba.infn.it:8787/compute/237de31f-335b-469a-9c79-edea1427e13b and the Chipster server can be accessed with URL: http://212.189.205.205:8081 (8081 is the default port of Chipster).
 
-2.3.3 Status
+### Status
 Option:  -status makes FedCloud_chipster_manager to look for Chipster VM:s launched by the user, and to check the status of the Chipster server running in the VMs found. To check the status of a Chipster server, the FedCloud_chipster_manager needs to open an ssh connection to the VM. Because of that you must define the key file, that was used to launch the server, with option: -key. The password for the key file is asked for each server to be connected. 
 
 $ ./FedCloud_chipster_manager -key FedCloudKey -status 
@@ -753,7 +753,7 @@ Chipster Manager Service is running (PID:6579).
 chipster-jobmanager              RUNNING    pid 6635, uptime 1:10:06 
 
 
-2.3.4 Restart
+### Restart
 The option -restart makes  FedCloud_chipster_manager to restart the Chipster server running in the given Federated Cloud VM instance. This option can be used for example to fix the server, if the Chipster Fileservice service is not running in the VM (common problem in the Chipster servers running in FedCloud.)
 To restart the Chipster server, the FedCloud_chipster_manager needs to open an ssh connection to the VM. Because of that you must define the key file, that was used to launch the server, with option: -key. The password for the key file will be asked to open the connection. 
 
