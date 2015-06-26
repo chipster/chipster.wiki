@@ -672,7 +672,7 @@ Note that voms-proxy-init requires that you are using OpenJDK based Java environ
 Once you have a valid proxy certificate generated, you can launch a new Chipster server to EGI Federated Cloud.
 First download the FedCloud_chipster_manager tool with command:
 
-    wget https://github.com/chipster/chipster/blob/master/src/main/admin/fedcloud/FedCloud_chipster_manager
+    wget https://raw.githubusercontent.com/chipster/chipster/master/src/main/admin/fedcloud/FedCloud_chipster_managerwget 
 
 and give execution permission for the file
 
