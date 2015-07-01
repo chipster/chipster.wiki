@@ -1,3 +1,10 @@
+# Chipster authentication using LDAP
+
+In simple cases of using LDAP, it may be enough to just enable the JAAS LdapLoginModule in the `chipster/auth/conf/jaas.config` file and provide it with parameters depending on your LDAP configuration.
+
+See [JAAS LdapLoginModule](https://docs.oracle.com/javase/8/docs/jre/api/security/jaas/spec/com/sun/security/auth/module/LdapLoginModule.html) for more information about configuring LdapLoginModule
+
+
 # Chipster authentication via LDAP and JNDI
 
 ## Revision history
@@ -84,4 +91,3 @@ Relevant Chipster log files to look for errors and problems are
     auth/logs/wrapper.log 
     auth/logs/chipster.log 
     auth/logs/security.log 
-
