@@ -103,6 +103,8 @@ KVM, OpenNebula and VMware Enterprise are also supported.
 
 ## Instructions for VirtualBox (online)
 
+The preferred method for installing Chipster is so called online installation, where you first setup a relatively small virtual machine and then download the larger tools package from the internet. If you need to install Chipster without internet connection, please see instructions for offline installation instead.
+
 ### Download Chipster virtual machine
 
 Download file **Chipster.ova** under the desired version from: 
@@ -136,7 +138,7 @@ Select the second tab "Adapter 2"
    * Select "Enable Network Adapter"
    * In "Attached to", select "NAT" and click "Ok"
 
-Start the VM by clicking "Start". The VM will wait for a while in the startup because of the missing network configuration. Log in with username **ubuntu** and password **chipster**. 
+Start the VM by clicking "Start". The VM will wait for a while in the startup because the eth1 network adapter isn't configured properly. Don't worry about that, it will continue in a minute and we'll fix it shortly. Log in with username **ubuntu** and password **chipster**. 
 
 Enable the second network interface
 
@@ -168,6 +170,9 @@ You can start the client to check that your network configuration works, but you
 **Network option 2: Bridged**
 
 In most networks (having a DHCP server), your VM will automatically get an IP address.
+
+Open the VM settings in Settings -> Network -> Adapter 1
+   * In "Attached to", select "Bridged Adapter" and click "Ok"
 
 Start the VM by clicking "Start" and log in with username **ubuntu** and password **chipster**. Find out the IP address of the VM with command
 
