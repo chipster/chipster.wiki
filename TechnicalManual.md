@@ -592,6 +592,223 @@ There are two accounts by default:
     * for running the chipster service 
     * su or sudo rights are not required for running Chipster  
 
+## Using Chipster server in EGI Federated Cloud
+## Preparatory steps
+
+In order to launch Chipster servers in EGI Federated Cloud environment, the machine that is used to manage these servers must have following tools and files installed:
+1. A valid X.509 certificate.
+1. rOCCI command line client for managing cloud computing environment
+1. voms-proxy-init command to create proxy certificates
+1. Settings to connect the VOMS server hosting  chipster.csc.fi VO
+
+In addition you must join the chipster.csc.fi Virtual Oganization. The manager of the virtual Chipster servers needs to do these preparatory steps, described more in detail bellow, only once. After that Chispster servers can be managed with the FedCloud_Chipster_manager tool.
+
+Note that the end-users, that wish just to use the Chipster server, running in Federated Cloud, do not need to do any of these preparatory steps.
+
+### Grid certificates
+Federated Cloud like most of the services hosted by EGI, use X.509 certificates for user authentication. 
+
+Certificates are granted by a certification authority (CA) who acts as a trusted third party that checks that the certificate is based on valid identity information. University researchers from Nordic countries, or from France, Italy, Ireland, Netherlands and Belgium can use TERENA (Trans-European Research and Education Networking Association) as the the certification authority. The TERENA certificate service creates the certificate based on the information provided by the local university authentication system. 
+
+    https://tcs-escience-portal.terena.org/
+
+Users from other countries should use their local  certification authorities.
+
+
+### Joining chipster.csc.fi  Virtual organization
+
+To join the chipster.csc.fi VO go to Chipster Virtual Organization web page:
+    https://voms.fgi.csc.fi:8443/voms/chipster.csc.fi
+
+This web page authenticates you using the certificate installed in your browser. Therefore it is preferred that you use the same machine and browser for obtaining both the certificate and for joining the VO.
+In the Chipster VO web page, fill the form with you personal information and read the Acceptable Use Policy and accept it. After that you will receive an e-mail confirmation request in your mailbox. Please follow the instructions in that e-mail. After finishing the VO membership application process it will take some time before the VO membership is activated. Normally the membership will be activated within one working day after the application process is finished.
+
+### Installing rOCCI and VOMS client
+
+The management of Federated Cloud resources is done using rOCCI, ruby based implementation of OCCI standard. The authentication is done using proxy certificates generated with command voms-proxy-init. The instructions to install these tools to your local linux machine can be found from:
+
+    https://wiki.egi.eu/wiki/Fedcloud-tf:CLI_Environment
+  
+Once you have installed the voms-proxy-init command, you must still define the connection to Chipster.csc.fi VO management server (VOMS). 
+
+To do this, first create directory /etc/grid-security/vomsdir/chipster.csc.fi and go to this directory:
+
+    mkdir /etc/grid-security/vomsdir/chipster.csc.fi
+    cd /etc/grid-security/vomsdir/chipster.csc.fi
+
+Then create a file "voms.fgi.csc.fi.lsc" that contains the following 2 lines:
+
+    /O=Grid/O=NorduGrid/CN=host/voms.fgi.csc.fi
+    /O=Grid/O=NorduGrid/CN=NorduGrid Certification Authority
+
+If you have already have file /etc/vomses, move the file "/etc/vomses" to "/etc/vomses/old_vomses" (voms will be a directory now) Create a file "chipster.csc.fi-voms.fgi.csc.fi" in "/etc/vomses" and write inside the following line:
+
+    "chipster.csc.fi" "voms.fgi.csc.fi" "15010" "/O=Grid/O=NorduGrid/CN=host/voms.fgi.csc.fi" "chipster.csc.fi"
+
+
+
+### Using FedCloud_chipster_manager
+
+FedCloud_chipster_manager is a help tool that can be used to launch Chipster instances to EGI Federated Cloud. It constructs the rOCCI commands needed to launch, list or delete virtual machines that have Chipster server running inside. It can also be used to restart or check the status of the Chipster servers running inside the virtual machines.
+
+###  Creating a encryption key pair
+
+Some of the FedCloud_chipster_manager operations require that user provides encryption key pair that is used to access the virtual machine. In a Linux machine the key pair can be created with command:
+
+    ssh-keygen -t rsa -b 2048 -f keyname
+The command above asks you to define a password for your key files and then creates two files: a private key and a public key.  For example command:
+
+    ssh-keygen -t rsa -b 2048 -f FedCloudKey
+
+will create two files called: FedCloudKey and  FedCloudKey.pub. You should use proper passwords for you key files. The key files needs to be created only once: you can use the same key files for several virtual machines.
+
+### Setting up VOMS proxy
+
+Before launching virtual Chipster servers, you have to create a proxy certificate that is used to authenticate to FedCloud environment. If you have the voms-proxy-init command installed and a  valid X.509 certificate in your .globus directory, you can create a temporary proxy certificate with command:
+    voms-proxy-init --voms chipster.csc.fi --rfc –dont_verify_ac
+
+The command asks the password of your X.509 certificate and creates a proxy certificate that is valid for 12 hours.
+Note that voms-proxy-init requires that you are using OpenJDK based Java environment. Other Java environments cause error messages like: Credentials couldn't be loaded.
+
+
+##  Manging a Chipster server in Federated Cloud
+
+###  Launch
+Once you have a valid proxy certificate generated, you can launch a new Chipster server to EGI Federated Cloud.
+First download the FedCloud_chipster_manager tool with command:
+
+    wget https://raw.githubusercontent.com/chipster/chipster/master/src/main/admin/fedcloud/FedCloud_chipster_managerwget 
+
+and give execution permission for the file
+
+    chmod u+x FedCloud_chipster_manager
+
+Now you can launch a new Chipster Virtual Server with command (assuming you have the FedCloud_chipster_manager tool in your current working directory):
+
+    ./FedCloud_chipster_manager -key keyfile -launch 
+
+Below you can find a sample session where a Chipster server is launched with key file  FedCloudKey.
+
+    $ ./FedCloud_chipster_manager -key FedCloudKey -launch 
+    ------------------------------------------------------------ 
+     Remaining validity time for your proxy certificate: 
+     11:49:07 
+    ------------------------------------------------------------ 
+    New virtual machine launched with following ID: 
+    https://prisma-cloud.ba.infn.it:8787/compute/237de31f-335b-469a-9c79-edea1427e13b 
+    Linked volume: 
+    https://prisma-cloud.ba.infn.it:8787/storage/5554f22e-6849-47f2-9a94-b3f9e7c9dd22 
+    Getting the specs of the new virtual machine. 
+    
+    The IP-addess of the chipster virtual server is: 
+    212.189.205.205 
+
+    After few minutes you can connect your virtual machine with command: 
+     
+      ssh -i FedCloudKey ubuntu@212.189.205.205 
+
+    The Chipster server can be connected with URL: 
+
+      http://212.189.205.205:8081 
+
+As shown in the example above, after launching a virtual Chipster server, FedCloud_chipster_manager prints out instructions how to connect the virtual machine and the Chipster server. Note however that it can take some 15 minutes before the server is fully operational so that it can be connected.
+
+### List
+
+To list your virtual Chipster servers running in the EGI Federated Cloud, give command:
+
+     ./FedCloud_chipster_manager -list
+
+Example:
+
+     $ ./FedCloud_chipster_manager -list 
+    ------------------------------------------------------------ 
+     Remaining validity time for your proxy certificate: 
+     11:31:30 
+    ------------------------------------------------------------ 
+    Listing Virtual Machines with name: chipster-vm-kkmattil-at-csc.fi 
+    in endpoint https://prisma-cloud.ba.infn.it:8787/ 
+    This may take some time. 
+    
+    https://prisma-cloud.ba.infn.it:8787/compute/237de31f-335b-469a-9c79-edea1427e13b occi.compute.hostname = chipster-vm-kkmattil-at-csc.fi IP: 212.189.205.205 
+
+The listing shows the ID of the VM running Chipster in the Federated Cloud and the IP-address that the Chipster server is using. I this example we can see that the ID of the Chipster VM is: https://prisma-cloud.ba.infn.it:8787/compute/237de31f-335b-469a-9c79-edea1427e13b and the Chipster server can be accessed with URL: http://212.189.205.205:8081 (8081 is the default port of Chipster).
+
+### Status
+Option:  -status makes FedCloud_chipster_manager to look for Chipster VM:s launched by the user, and to check the status of the Chipster server running in the VMs found. To check the status of a Chipster server, the FedCloud_chipster_manager needs to open an ssh connection to the VM. Because of that you must define the key file, that was used to launch the server, with option: -key. The password for the key file is asked for each server to be connected. 
+
+    $ ./FedCloud_chipster_manager -key FedCloudKey -status 
+    ------------------------------------------------------------ 
+     Remaining validity time for your proxy certificate: 
+     07:02:41 
+    ------------------------------------------------------------ 
+    Listing Virtual Machines with name: chipster-vm-kkmattil-at-csc.fi 
+    in endpoint https://prisma-cloud.ba.infn.it:8787/ 
+    This may take some time. 
+    --------------------------------------------------------------
+    
+    https://prisma-cloud.ba.infn.it:8787/compute/86b97ed5-e256-4bce-83b5-aa3a41920975 occi.compute.hostname =chipster-vm-kkmattil-at-csc.fi IP: 90.147.102.3 
+    Enter passphrase for key 'FedCloudKey': ******** 
+    ActiveMQ Broker is running (5995). 
+    Chipster Fileserver Service is running (PID:6118). 
+    Chipster Webstart Service is running (PID:6229). 
+    Chipster Authentication Service is running (PID:6345). 
+    Chipster Computing Service is running (PID:6883). 
+    Chipster Manager Service is running (PID:6579). 
+    chipster-jobmanager              RUNNING    pid 6635, uptime 1:10:06 
+
+
+### Restart
+The option -restart makes FedCloud_chipster_manager to restart the Chipster server running in the given Federated Cloud VM instance. This option can be used for example to fix the server, if the Chipster Fileservice service is not running in the VM (common problem in the Chipster servers running in FedCloud.)
+To restart the Chipster server, the FedCloud_chipster_manager needs to open an ssh connection to the VM. Because of that you must define the key file, that was used to launch the server, with option: -key. The password for the key file will be asked to open the connection. 
+
+For example, restarting the Chipster server running in instance:  https://prisma-cloud.ba.infn.it:8787/compute/86b97ed5-e256-4bce-83b5-aa3a41920975  can be done with command:
+
+    $ ./FedCloud_chipster_manager -key FedCloudKey -restart \ https://prisma-cloud.ba.infn.it:8787/compute/86b97ed5-e256-4bce-83b5-aa3a41920975 
+    ------------------------------------------------------------ 
+     Remaining validity time for your proxy certificate: 
+     06:49:57 
+    ------------------------------------------------------------ 
+    Restarting chipster server running in instance: https://prisma-cloud.ba.infn.it:8787/compute/86b97ed5-e256-4bce-83b5-aa3a41920975 
+    in endpoint https://prisma-cloud.ba.infn.it:8787/ 
+    This may take some time. 
+    -------------------------------------------------------------
+    
+    https://prisma-cloud.ba.infn.it:8787/compute/86b97ed5-e256-4bce-83b5-aa3a41920975 occi.compute.hostname = chipster-vm-kkmattil-at-csc.fi IP: 90.147.102.3 
+    Enter passphrase for key 'FedCloudKey':******** 
+    chipster-jobmanager: stopped 
+    Stopping Chipster Authentication Service... 
+    Stopped Chipster Authentication Service. 
+    Stopping Chipster Computing Service... 
+    Stopped Chipster Computing Service.  
+    Stopping Chipster Manager Service... 
+    Stopped Chipster Manager Service. 
+    Stopping Chipster Fileserver Service... 
+    Stopped Chipster Fileserver Service. 
+    Stopping Chipster Webstart Service... 
+    Stopped Chipster Webstart Service. 
+    Stopping ActiveMQ Broker... 
+    Stopped ActiveMQ Broker. 
+    Starting ActiveMQ Broker... 
+    Waiting 10 seconds for ActiveMQ to start... 
+    Starting Chipster Fileserver Service... 
+    Starting Chipster Webstart Service... 
+    Starting Chipster Authentication Service... 
+    Starting Chipster Computing Service... 
+    Starting Chipster Manager Service... 
+    chipster-jobmanager: started 
+    Stopping Chipster Computing Service... 
+    Stopped Chipster Computing Service. 
+    Starting Chipster Computing Service... 
+    ActiveMQ Broker is running (13047). 
+    Chipster Fileserver Service is running (PID:13170). 
+    Chipster Webstart Service is running (PID:13281). 
+    Chipster Authentication Service is running (PID:13397). 
+    Chipster Computing Service is running (PID:13912). 
+    Chipster Manager Service is running (PID:13631). 
+    chipster-jobmanager              RUNNING    pid 13656, uptime 0:00:05 
+
+
 # System administration
 
 ## Chipster architecture
