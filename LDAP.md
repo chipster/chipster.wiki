@@ -6,48 +6,52 @@ In simple cases of using LDAP, it may be enough to just enable the JAAS LdapLogi
 
 See [JAAS LdapLoginModule](https://docs.oracle.com/javase/8/docs/jre/api/security/jaas/spec/com/sun/security/auth/module/LdapLoginModule.html) for more information about configuring the LdapLoginModule
 
+In the case where LDAP requires initial binding you can use the class LdapExtLoginModule from the JBOSS project, as explained below:
 
-# Chipster authentication via LDAP and JNDI
+# Chipster authentication via LDAP using LdapExtLoginModule
 
 ## Revision history
 
 * 24.11.2008: Original version (Oliver Heil)
 * 24.07.2009: Minor changes in chipster version 1.3.0 (Oliver Heil)
 * 11.7.2014: Small update to new wiki (Aleksi Kallio)
+* 07.10.2015: New and easier procedure
 
 ## Problem description
 
-Every user with an account in our Active Directory Domain should be able to log into chipster using the Active Directory login credentials. 
+Every user with an account in our Active Directory Domain should be able to log into chipster using the Active Directory login credentials. The JAAS LdapLoginModule does not provide initial binding to the LDAP, but we can use LdapExtLoginModule from JBOSS.
 
 ## Remarks
 
-  * JNDI is the Java Naming and Directory Interface 
   * Java contains a class LdapLoginModule, which does not support initial binding with a special LDAP user who has search rights in the directory. Therefore the class LdapExtLoginModule of JBOSS is utilized. 
-  * JBOSS at http://www.jboss.org/ provides the source of the community release of the J2EE application server. Here jboss-4.2.3.GA-src.tar.gz was used. 
-  * This solution was developed with 
-    * debian linux 4.0 (etch) 
-    * linux kernel 2.6.18-6-amd64 
-    * java version 1.5.0 
-    * apache ant version 1.7.1 
-    * J2EE application server version 4.2.3 
-    * chipster version 1.2.0, 1.3.0 
+  * JBOSS http://www.jboss.org/
+  * This solution was tested with 
+    * chipster version 3.1, 3.4 
 
 ## Solution:
 
 
-1. Download and build a current release of the J2EE application server from http://www.jboss.org/ 
+1. Download [PicketBox](http://picketbox.jboss.org/), the JBoss Java Security Framework Community Project from here [http://picketbox.jboss.org/downloads](http://picketbox.jboss.org/downloads). At time of writing the current version was [PicketBox-3.0.0.Final.zip](https://repository.jboss.org/nexus/content/groups/public/org/picketbox/picketbox/3.0.0.Final/picketbox-3.0.0.Final.zip).
 
-    Build works very straightforward. For our purpose it is sufficient to move the build result, which resides in build/output, to some directory on the chipster server. 
+2. Download JBoss Logging, (The JBoss Logging Framework)[http://mvnrepository.com/artifact/org.jboss.logging/jboss-logging]. At time of writing the current version was (3.3.0.Final)[http://central.maven.org/maven2/org/jboss/logging/jboss-logging/3.3.0.Final/jboss-logging-3.3.0.Final.jar].
 
-1. Edit wrapper.conf of Chipster auth component (chipster/auth/conf/wrapper.conf)
+3. Unpack picketbox-3.0.0.Final.zip into a directory of your choice and move jboss-logging-3.3.0.Final.jar into the same directory. In the following code examples we work with the directory /opt/chipster/ldap.
+
+    cd /opt/chipster
+    mkdir ldap
+    cd ldap
+    wget https://repository.jboss.org/nexus/content/groups/public/org/picketbox/picketbox/3.0.0.Final/picketbox-3.0.0.Final.zip
+    wget http://central.maven.org/maven2/org/jboss/logging/jboss-logging/3.3.0.Final/jboss-logging-3.3.0.Final.jar
+    unzip picketbox-3.0.0.Final.zip
+
+4. Edit wrapper.conf of Chipster auth component (chipster/auth/conf/wrapper.conf)
     
         # Java Classpath (include wrapper.jar) Add class path elements as
         # needed starting from 1
         wrapper.java.classpath.1=../shared/lib/*.jar
-        wrapper.java.classpath.2=/YOUR_JBOSS_DIR/jboss-4.2.3.GA/server/default/lib/*.jar
-        wrapper.java.classpath.3=/YOUR_JBOSS_DIR/jboss-4.2.3.GA/lib/*.jar
+        wrapper.java.classpath.2=/opt/chipster/ldap/*.jar
 
-1. Edit jaas.config of Chipster auth component (chipster/auth/conf/jaas.config)
+5. Edit jaas.config of Chipster auth component (chipster/auth/conf/jaas.config)
     
         / **Login Configuration for Chipster**
         Chipster {
@@ -67,26 +71,7 @@ Every user with an account in our Active Directory Domain should be able to log 
 
     The above LDAP information is very specific. You need to know your information to access your LDAP service. To explore and learn about the required LDAP search strings and DNs the tool "LDAP Browser" from LDAPSOFT (http://www.ldapsoft.com) showed to be of great help. 
 
-1. Replace all Chipster log4j.jar occurrences with the log4j.jar of JBOSS 
-
-    This will propably not be necessary in future when chipster uses the newer files itself.
-    
-        cd /opt/chipster
-        find . -name "log4*"
-        ./shared/lib/log4j-1.2.9.jar
-        ./activemq/example/conf/log4j.properties
-        ./activemq/lib/optional/log4j-1.2.14.jar
-        ./activemq/conf/log4j.properties
-    
-        cp ./shared/lib/log4j-1.2.9.jar ./shared/lib/log4j-1.2.9.jar.bck
-        cp /YOUR_JBOSS_DIR/jboss-4.2.3.GA/client/log4j.jar ./shared/lib/log4j-1.2.9.jar
-    
-        cp ./activemq/lib/optional/log4j-1.2.14.jar ./activemq/lib/optional/log4j-1.2.14.jar.bck
-        cp /YOUR_JBOSS_DIR/jboss-4.2.3.GA/client/log4j.jar ./activemq/lib/optional/log4j-1.2.14.jar
-    
-    
-
-5. Restart Chipster 
+6. Restart Chipster 
 
 Relevant Chipster log files to look for errors and problems are 
 
