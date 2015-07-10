@@ -37,12 +37,12 @@ Every user with an account in our Active Directory Domain should be able to log 
 
 3. Unpack picketbox-3.0.0.Final.zip into a directory of your choice and move jboss-logging-3.3.0.Final.jar into the same directory. In the following code examples we work with the directory /opt/chipster/ldap.
 
-    cd /opt/chipster
-    mkdir ldap
-    cd ldap
-    wget https://repository.jboss.org/nexus/content/groups/public/org/picketbox/picketbox/3.0.0.Final/picketbox-3.0.0.Final.zip
-    wget http://central.maven.org/maven2/org/jboss/logging/jboss-logging/3.3.0.Final/jboss-logging-3.3.0.Final.jar
-    unzip picketbox-3.0.0.Final.zip
+        cd /opt/chipster
+        mkdir ldap
+        cd ldap
+        wget https://repository.jboss.org/nexus/content/groups/public/org/picketbox/picketbox/3.0.0.Final/picketbox-3.0.0.Final.zip
+        wget http://central.maven.org/maven2/org/jboss/logging/jboss-logging/3.3.0.Final/jboss-logging-3.3.0.Final.jar
+        unzip picketbox-3.0.0.Final.zip
 
 4. Edit wrapper.conf of Chipster auth component (chipster/auth/conf/wrapper.conf)
     
