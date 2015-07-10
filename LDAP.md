@@ -33,7 +33,7 @@ Every user with an account in our Active Directory Domain should be able to log 
 
 1. Download [PicketBox](http://picketbox.jboss.org/), the JBoss Java Security Framework Community Project from here [http://picketbox.jboss.org/downloads](http://picketbox.jboss.org/downloads). At time of writing the current version was [PicketBox-3.0.0.Final.zip](https://repository.jboss.org/nexus/content/groups/public/org/picketbox/picketbox/3.0.0.Final/picketbox-3.0.0.Final.zip).
 
-2. Download JBoss Logging, (The JBoss Logging Framework)[http://mvnrepository.com/artifact/org.jboss.logging/jboss-logging]. At time of writing the current version was (3.3.0.Final)[http://central.maven.org/maven2/org/jboss/logging/jboss-logging/3.3.0.Final/jboss-logging-3.3.0.Final.jar].
+2. Download JBoss Logging, [The JBoss Logging Framework](http://mvnrepository.com/artifact/org.jboss.logging/jboss-logging). At time of writing the current version was [jboss-logging-3.3.0.Final.jar](http://central.maven.org/maven2/org/jboss/logging/jboss-logging/3.3.0.Final/jboss-logging-3.3.0.Final.jar).
 
 3. Unpack picketbox-3.0.0.Final.zip into a directory of your choice and move jboss-logging-3.3.0.Final.jar into the same directory. In the following code examples we work with the directory /opt/chipster/ldap.
 
