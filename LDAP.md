@@ -6,7 +6,7 @@ In simple cases of using LDAP, it may be enough to just enable the JAAS LdapLogi
 
 See [JAAS LdapLoginModule](https://docs.oracle.com/javase/8/docs/jre/api/security/jaas/spec/com/sun/security/auth/module/LdapLoginModule.html) for more information about configuring the LdapLoginModule
 
-In the case where LDAP requires initial binding you can use the class LdapExtLoginModule from the JBOSS project, as explained below:
+**In the case where LDAP requires initial binding using a known service account you can use the class LdapExtLoginModule from the JBOSS project, as explained below:**
 
 # Chipster authentication via LDAP using LdapExtLoginModule
 
@@ -19,7 +19,7 @@ In the case where LDAP requires initial binding you can use the class LdapExtLog
 
 ## Problem description
 
-Every user with an account in our Active Directory Domain should be able to log into chipster using the Active Directory login credentials. The JAAS LdapLoginModule does not provide initial binding to the LDAP, but we can use LdapExtLoginModule from JBOSS.
+Every user with an account in our Active Directory Domain should be able to log into chipster using the Active Directory login credentials. The JAAS LdapLoginModule does not provide initial binding with a service account to the LDAP, but we can use LdapExtLoginModule from JBOSS.
 
 ## Remarks
 
