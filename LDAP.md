@@ -8,7 +8,7 @@ See [JAAS LdapLoginModule](https://docs.oracle.com/javase/8/docs/jre/api/securit
 
 **In the case where LDAP requires initial binding using a known service account you can use the class LdapExtLoginModule from the JBOSS project, as explained below:**
 
-# Chipster authentication via LDAP using LdapExtLoginModule
+# Chipster authentication via LDAP with initial binding with service account using LdapExtLoginModule
 
 ## Revision history
 
