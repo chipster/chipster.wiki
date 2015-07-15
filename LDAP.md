@@ -71,7 +71,7 @@ Every user with an account in our Active Directory Domain should be able to log 
 
     The above LDAP information is very specific. You need to know your information to access your LDAP service. To explore and learn about the required LDAP search strings and DNs the tool "LDAP Browser" from LDAPSOFT (http://www.ldapsoft.com) showed to be of great help.
 
-Here is another known ldap configuration for jass.config (thanks to Pavel Fibich):
+    Here is another known ldap configuration for jass.config (thanks to Pavel Fibich):
 
         / **Login Configuration for Chipster**
         Chipster {
