@@ -79,14 +79,13 @@ Here is another known ldap configuration for jass.config (thanks to Pavel Fibich
           java.naming.provider.url="ldap://your.ldap.server.cz:389"
           baseCtxDN="ou=People,dc=perun,dc=cesnet,dc=cz"
           rolesCtxDN="ou=People,dc=perun,dc=cesnet,dc=cz"
-          **bindDN="perunUserId=12345,ou=People,dc=perun,dc=cesnet,dc=cz"**
-          **bindCredential="PASSWORD_FOR_SERVICE_ACCOUNT_LINE_ABOVE"**
+          bindDN="perunUserId=12345,ou=People,dc=perun,dc=cesnet,dc=cz"
+          bindCredential="PASSWORD_FOR_SERVICE_ACCOUNT_LINE_ABOVE"
           baseFilter="(&(memberOfPerunVo=21)(login;x-ns-einfra={0}))"
           roleFilter="(&(memberOfPerunVo=21)(login;x-ns-einfra={0}))"
           roleAttributeID="memberOf"
           allowEmptyPasswords="false";
         };
-
 
 6. Restart Chipster 
 
