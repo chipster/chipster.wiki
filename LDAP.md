@@ -69,7 +69,23 @@ Every user with an account in our Active Directory Domain should be able to log 
           allowEmptyPasswords="false";
         };
 
-    The above LDAP information is very specific. You need to know your information to access your LDAP service. To explore and learn about the required LDAP search strings and DNs the tool "LDAP Browser" from LDAPSOFT (http://www.ldapsoft.com) showed to be of great help. 
+    The above LDAP information is very specific. You need to know your information to access your LDAP service. To explore and learn about the required LDAP search strings and DNs the tool "LDAP Browser" from LDAPSOFT (http://www.ldapsoft.com) showed to be of great help.
+
+Here is another known ldap configuration for jass.config (thanks to Pavel Fibich):
+        / **Login Configuration for Chipster**
+        Chipster {
+          org.jboss.security.auth.spi.LdapExtLoginModule REQUIRED
+          java.naming.provider.url="ldap://your.ldap.server.cz:389"
+          baseCtxDN="ou=People,dc=perun,dc=cesnet,dc=cz"
+          rolesCtxDN="ou=People,dc=perun,dc=cesnet,dc=cz"
+          **bindDN="perunUserId=12345,ou=People,dc=perun,dc=cesnet,dc=cz"**
+          **bindCredential="PASSWORD_FOR_SERVICE_ACCOUNT_LINE_ABOVE"**
+          baseFilter="(&(memberOfPerunVo=21)(login;x-ns-einfra={0}))"
+          roleFilter="(&(memberOfPerunVo=21)(login;x-ns-einfra={0}))"
+          roleAttributeID="memberOf"
+          allowEmptyPasswords="false";
+        };
+
 
 6. Restart Chipster 
 
