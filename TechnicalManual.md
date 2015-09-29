@@ -596,21 +596,21 @@ There are two accounts by default:
 ## Preparatory steps
 
 In order to launch Chipster servers in EGI Federated Cloud environment, the machine that is used to manage these servers must have following tools and files installed:
-1. A valid X.509 certificate.
-1. rOCCI command line client for managing cloud computing environment
-1. voms-proxy-init command to create proxy certificates
-1. Settings to connect the VOMS server hosting  chipster.csc.fi VO
+* A valid X.509 certificate.
+* rOCCI command line client for managing cloud computing environment
+* voms-proxy-init command to create proxy certificates
+* Settings to connect the VOMS server hosting  chipster.csc.fi VO
 
 In addition you must join the chipster.csc.fi Virtual Oganization. The manager of the virtual Chipster servers needs to do these preparatory steps, described more in detail bellow, only once. After that Chispster servers can be managed with the FedCloud_Chipster_manager tool.
 
 Note that the end-users, that wish just to use the Chipster server, running in Federated Cloud, do not need to do any of these preparatory steps.
 
 ### Grid certificates
-Federated Cloud like most of the services hosted by EGI, use X.509 certificates for user authentication. 
+Federated Cloud, like most of the services hosted by EGI, use X.509 certificates for user authentication. 
 
-Certificates are granted by a certification authority (CA) who acts as a trusted third party that checks that the certificate is based on valid identity information. University researchers from Nordic countries, or from France, Italy, Ireland, Netherlands and Belgium can use TERENA (Trans-European Research and Education Networking Association) as the the certification authority. The TERENA certificate service creates the certificate based on the information provided by the local university authentication system. 
+Certificates are granted by a certification authority (CA) who acts as a trusted third party that checks that the certificate is based on valid identity information. Many European University researchers can use GEANT as the the certification authority. In these cases you can use the DigiCert SSO portal to obtain a certificate based on the information provided by the local university authentication system. 
 
-    https://tcs-escience-portal.terena.org/
+    https://www.digicert.com/sso
 
 Users from other countries should use their local  certification authorities.
 
