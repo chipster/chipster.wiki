@@ -610,7 +610,7 @@ Federated Cloud, like most of the services hosted by EGI, use X.509 certificates
 
 Certificates are granted by a certification authority (CA) who acts as a trusted third party that checks that the certificate is based on valid identity information. Many European University researchers can use GEANT as the the certification authority. In these cases you can use the DigiCert SSO portal to obtain a certificate based on the information provided by the local university authentication system. 
 
-    https://www.digicert.com/sso
+    [https://www.digicert.com/sso](https://www.digicert.com/sso)
 
 Users from other countries should use their local  certification authorities.
 
@@ -627,7 +627,7 @@ In the Chipster VO web page, fill the form with you personal information and rea
 
 The management of Federated Cloud resources is done using rOCCI, ruby based implementation of OCCI standard. The authentication is done using proxy certificates generated with command voms-proxy-init. The instructions to install these tools to your local linux machine can be found from:
 
-    https://wiki.egi.eu/wiki/Fedcloud-tf:CLI_Environment
+    [https://wiki.egi.eu/wiki/Fedcloud-tf:CLI_Environment](https://wiki.egi.eu/wiki/Fedcloud-tf:CLI_Environment)
   
 Once you have installed the voms-proxy-init command, you must still define the connection to Chipster.csc.fi VO management server (VOMS). 
 
@@ -677,7 +677,7 @@ Note that voms-proxy-init requires that you are using OpenJDK based Java environ
 Once you have a valid proxy certificate generated, you can launch a new Chipster server to EGI Federated Cloud.
 First download the FedCloud_chipster_manager tool with command:
 
-    wget https://raw.githubusercontent.com/chipster/chipster/master/src/main/admin/fedcloud/FedCloud_chipster_managerwget 
+    wget https://raw.githubusercontent.com/chipster/chipster/master/src/main/admin/fedcloud/FedCloud_chipster_manager
 
 and give execution permission for the file
 
