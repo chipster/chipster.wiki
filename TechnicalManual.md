@@ -93,13 +93,16 @@ These steps are now described in detail.
 
 ## Installing virtualisation software
 
-To run a virtual machine, you need a virtualisation software installed on the computer, which is going to run the virtual machine. VirtualBox and VMware Player are two common virtualisation software products, which work with Chipster. 
+The best option for running a Chipster server is to run it in some cloud IaaS service, so that the cloud service will take care of the server hardware and the virtualisation software for you. In this case can continue directly from the [#instructions-for-cloud-openstack]. 
+
+To run the Chipster virtual machine on a traditional physical server, you need a virtualisation software installed on that server. VirtualBox and VMware Player are two common virtualisation software products, which are known to work with Chipster. 
 
   * [VirtualBox](https://www.virtualbox.org/) for Linux, Mac and Windows, free 
-  * [VMware Player](http://www.vmware.com/products/desktop_virtualization/player/overview.html) for Linux and Windows, free for personal non-commercial use 
+  * [VMware Player](http://www.vmware.com/products/desktop_virtualization/player/overview.html) for Linux and Windows, free for personal non-commercial use
 
 KVM, OpenNebula and VMware Enterprise are also supported. 
 
+To try out Chipster, you can of course install a virtualisation software and the Chipster virtual machine on your workstation, but note the hardware requirements above. If other users are going to use the server, we recommend acquiring a dedicated machine for it. 
 
 ## Instructions for VirtualBox (online)
 
