@@ -102,7 +102,7 @@ To run the Chipster virtual machine on a traditional physical server, you need a
 
 KVM, OpenNebula and VMware Enterprise are also supported. 
 
-To try out Chipster, you can of course install a virtualisation software and the Chipster virtual machine on your workstation, but note the hardware requirements above. If other users are going to use the server, we recommend acquiring a dedicated machine for it. 
+To try out Chipster, you can of course install a virtualisation software and the Chipster virtual machine on your workstation, but please note the hardware requirements above.
 
 ## Instructions for VirtualBox (online)
 
