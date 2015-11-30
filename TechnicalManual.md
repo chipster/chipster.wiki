@@ -93,7 +93,7 @@ These steps are now described in detail.
 
 ## Installing virtualisation software
 
-The best option for running a Chipster server is to run it in some cloud IaaS service, so that the cloud service will take care of the server hardware and the virtualisation software for you. In this case can continue directly from the [#instructions-for-cloud-openstack]. 
+The best option for running a Chipster server is to run it in some cloud IaaS service, so that the cloud service will take care of the server hardware and the virtualisation software for you. In this case can continue directly from the [instructions for the cloud](#instructions-for-cloud-openstack). 
 
 To run the Chipster virtual machine on a traditional physical server, you need a virtualisation software installed on that server. VirtualBox and VMware Player are two common virtualisation software products, which are known to work with Chipster. 
 
