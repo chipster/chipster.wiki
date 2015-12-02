@@ -4,7 +4,7 @@ This is a practical guide for setting up an advanced server installation, where 
 
 Chipster itself is started from a virtual machine image, but all the analysis tools and databases come in separate package called tools. This tools package is quite big and thus the important question is to decide how to handle the tools.
 
-   * The simplest alternative is to donwload the tools package again on every node ([Download tools package](TechnicalManual#download-tools-package)). Downloading takes from hours to days depending on your internet connection to Finland and you need 200 GB of space on every node for this.    
+   * The simplest alternative is to download the tools package again on every node ([Download tools package](TechnicalManual#download-tools-package)). Downloading takes from hours to days depending on your internet connection to Finland and you need 200 GB of space on every node for this.    
    * You can copy the tools package once to some server close to you and then copy it from there to all nodes. Copying it in local network will take an hour or two depending your disks' throughput and you still need enough space for it on every node. (see [Download tools package manually](TechnicalManual#download-tools-package-manually)) 
    * Setup a NFS server for storing only a single copy of the tools and mount it on all other nodes. It's enough to have a read-only access to these files. Starting new compute nodes is as fast as starting a virtual machine image and the compute nodes don't need disk space for the tools.
    
