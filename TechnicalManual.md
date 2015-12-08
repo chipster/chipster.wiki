@@ -112,7 +112,7 @@ The preferred method for installing Chipster is so called online installation, w
 
 Download file **Chipster.ova** under the desired version from: 
 
-  * http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/
+  * http://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/
 
 ### Add Chipster virtual machine to VirtualBox
 
@@ -215,7 +215,7 @@ These instructions demonstrate how to create a virtual machine with a tools imag
 
 Download files **root.vmdk**, **data.vmdk** and **tools.vmdk** from the misc directory under the desired version from: 
 
-  * http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/
+  * http://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/
 
 ### Add Chipster virtual machine to VirtualBox
 
@@ -249,7 +249,7 @@ You can skip the later section of [Download tools package](#download-tools-packa
 
 Download files **chipster.vmx**, **root.vmdk**, **data.vmdk** and **tools-empty.vmdk** from misc directory under the desired version from: 
 
-  * http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/ 
+  * http://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/ 
 
 ### Add Chipster virtual machine to VMware Player
 
@@ -272,7 +272,7 @@ Unless you consider yourself a hacker, we recommend VirtualBox or VMware instead
 
 Download files **root.qcow2**, **data.qcow2** and **tools-empty.qcow2** from misc directory under the desired version from: 
 
-  * http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/ 
+  * http://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/ 
 
 ### Add Chipster virtual machine
 
@@ -417,7 +417,7 @@ These instructions are written for OpenStack cloud using its Horizon user interf
    
 Download **root.qcow2** from misc directory under the desired version from: 
 
-  * http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/
+  * http://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/
 
 ### Add Chipster virtual machine to OpenStack
 
@@ -519,10 +519,10 @@ If you skip this download step, you can only run a few tools implemented in Java
 
 For performance reasons, the **download-tools.sh** script above is downloading and extracting tools at the same time. If your internet connection isn't very fast or reliable, it's safer do these steps manually to make sure the tools package is intact before trying to extract it. 
 
-Download **tools.tar.gz** from **tools** directory under the right version in **http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/**
+Download **tools.tar.gz** from **tools** directory under the right version in **http://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/**
 
     cd /opt/chipster/tools
-    wget http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz
+    wget http://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz
 
 Next to the tools.tar.gz package, there is a .md5 file. When the download completes, you can calculate the md5 of the downloaded file and check that it matches.
 
@@ -906,7 +906,7 @@ Chipster VM bundle comes with an automatic update tool that allows you to update
 
 The actual update script is called update-exec3.sh and is located at 
     
-    http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/updates/
+    http://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/updates/
 
 When run, update-exec.sh downloads files, unpacks them, moves things around when needed and does other required setup steps. 
 
@@ -932,7 +932,7 @@ To move relevant functionality over from the previous installation, you should c
   * chipster/comp/modules - custom tool scripts 
   * chipster/webstart/web-root/manual - custom manual pages 
 
-For exact details on changes between versions, look at the update-exec3.sh script at http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/updates/.
+For exact details on changes between versions, look at the update-exec3.sh script at http://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/updates/.
 
 ## Directory layout
 
