@@ -10,8 +10,7 @@ The manual covers Chipster platform version 3.1 and later. It instructs in setti
     * [Hardware requirements](#hardware-requirements)
     * [Virtual machine installation](#virtual-machine-installation)
     * [Installing virtualisation software](#installing-virtualisation-software)
-    * [Instructions for VirtualBox (online)](#instructions-for-virtualbox-online)
-    * [Instructions for VirtualBox (offline)](#instructions-for-virtualbox-offline)
+    * [Instructions for VirtualBox](#instructions-for-virtualbox)
     * [Instructions for VMware Player](#instructions-for-vmware-player)
     * [Instructions for KVM (libvirt)](#instructions-for-kvm-libvirt)
     * [Instructions for OpenNebula](#instructions-for-opennebula)
@@ -103,7 +102,7 @@ KVM, OpenNebula and VMware Enterprise are also supported.
 
 To try out Chipster, you can of course install a virtualisation software and the Chipster virtual machine on your workstation, but please note the hardware requirements above.
 
-## Instructions for VirtualBox (online)
+## Instructions for VirtualBox
 
 The preferred method for installing Chipster is so called online installation, where you first setup a relatively small virtual machine and then download the larger tools package from the internet. If you need to install Chipster without internet connection, please see instructions for offline installation instead.
 
@@ -202,45 +201,6 @@ Select "Settings" and "Network".
    * Follow [NAT](#nat) instructions to configure Chipster for NAT after starting the VM
   
 Next step in the installation is to [download tools](#download-tools-package).  
- 
-  
-## Instructions for VirtualBox (offline)
-
-Please follow online version of the VirtualBox instructions above always when your installation machine has a decent internet connection. The instructions above download an empty tools image, and the tools package is later downloaded over the internet. 
-
-These instructions demonstrate how to create a virtual machine with a tools image, which already contains the tools. Handling this kind of big image file is not always easy, but it makes it possible to install virtual machine also when the internet connection is not available.
-
-### Download Chipster virtual machine
-
-Download files **root.vmdk**, **data.vmdk** and **tools.vmdk** from the misc directory under the desired version from: 
-
-  * http://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/
-
-### Add Chipster virtual machine to VirtualBox
-
-  * Open VirtualBox 
-  * Select "Machine"->"New..."
-  * Give a name for the machine 
-  * For type, select "Linux"
-  * For version, select "Ubuntu (64 bit)"
-  * Click "Next" twice
-  * Select "Use an existing virutal hard drive file"
-  * Click the folder icon and go to the folder where you downloaded Chipster virtual machine files and select root.vmdk and "Open"
-  * Click "Create"
-  * Select "Machine"->"Settings" and "Storage"
-  * Right-click on "Controller: SATA" and choose "Add hard disk"
-  * Click "Choose existing disk", locate the data.vmdk file you downloaded and click "Open"
-  * Repeat previous two steps for file tools.vmdk
-  
-### Configure Chipster virtual machine
-
-  * Select "Settings" and "Network" and change the Attached to: Bridged Adapter (or see [Instructions for VirtualBox (online)](#instructions-for-virtualbox-online) for alternative network configurations) 
-
-### Start Chipster virtual machine
-
-  * Select "Start"
-  
-You can skip the later section of [Download tools package](#download-tools-package) and continue at [Start Chipster Client](#start-chipster-client). 
 
 ## Instructions for VMware Player
 
