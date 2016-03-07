@@ -1263,13 +1263,17 @@ safe storage of the data first. Offering persistent storage in a VM isn't trivia
 - How do you backup these files?
 - How do you restore the backups?
 
-Some ideas about these topics are provided below. To enable the Cloud sessions, add this configuration entry to the file `/opt/chipster/webstart/web-root/chipster-config.xml`: 
+Some ideas about these topics are provided below. To enable the Cloud sessions, add this configuration entry to the file `/opt/chipster/webstart/web-root/chipster-config.xml`:
 
     <configuration-module moduleId="client" description="client constants">
     	<entry entryKey="enable-cloud-sessions" type="boolean" description="Enable cloud sessions">
     		<value>true</value>
     	</entry>
     </configuration-module>
+
+Restart the file broker:
+
+    sudo service chipster-fileserver restart
 
 #### Storage
 
