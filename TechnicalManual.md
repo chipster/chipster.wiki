@@ -1253,24 +1253,67 @@ File broker is the central file repository of the system. It is based on the Jet
 
 File broker is required. There can be only one of them in the installation.
 
-### Metadata database backups
+### Cloud sessions
 
-Metadata database is part of file broker starting from Chipster 3.0. 
+Starting from Chipster 3.7, there is an experimental feature called Cloud sessions. It enables users to save analysis sessions on the server side. Cloud sessions are disabled by default, because the server administrator has to take care of
+safe storage of the data first. Offering persistent storage in a VM isn't trivial, and we can't do much to automate it, because every cloud has different options for it. Before enabling cloud sessions, you should consider:
 
-By default metadata database is backed up 10 past midnight everyday and 100 backups are kept by deleting oldest backups as needed. This results in having daily backups for about 3 months time. 
+- Where are the files and the database stored?
+- How do you update the VM?
+- How do you backup these files?
+- How do you restore the backups?
+
+Some ideas about these topics are provided below. To enable the Cloud sessions, add this configuration entry to the file ===/opt/chipster/webstart/web-root/chipster-config.xml===: 
+
+    <configuration-module moduleId="client" description="client constants">
+    	<entry entryKey="enable-cloud-sessions" type="boolean" description="Enable cloud sessions">
+    		<value>true</value>
+    	</entry>
+    </configuration-module>
+
+#### Storage
+
+Make sure the database files in `/opt/chipster/fileserver/db-root` and the actual dataset files in `/opt/chipster/fileserver/file-root/storage` are stored on on some peristent disk (i.e. 'volume' in a cloud) that can be moved to the new 
+VM. 
+
+#### Migration
+
+If you have the files on a volume, you should be able to do Chipster updates like this:
+  * terminate the old VM
+  * launch the new version and attach the old volume to it
+  * mount and link the above folders from the old volume
+
+This works as long as we don't change the database schema. If we do, we will provide some conversion script or instructions how to migrate the database to the new format.  
+
+#### Backups
+
+Every disk fill fail eventually, bugs may delete the data or administrators can make mistakes. If you enable Cloud sessions and if your users assume that the files stored in Chipster will stay there, you should regularly make backups. You can make the backup copies of the dataset files directly from the above folder. However, you should take the database backups from `/opt/chipster/fileserver/metadata-backups` instead of the `db-root` to make sure that that get a consistent copy of the database. You should store the backups somewhere that is unlikely to fail at the some time with your primary storage. Please make sure also that you can also restore the server from your backups.
+
+By default the database is backed up 10 past midnight everyday and 100 backups are kept by deleting oldest backups as needed. This results in having daily backups for about 3 months time. 
 
 You can change metadata backup settings in `fileserver/conf/chipster-config.xml`. 
 
-#### Restoring metadata database backup
+#### Restoring filebroker database backup
+
+There are two ways to restore the backup.
+
+Option 1:
 
   * Stop chipster filebroker `service chipster-fileserver stop` or `/opt/chipster/fileserver/bin/linux-x86-64/chipster-fileserver stop`
   * Delete corrupted or old database `db-root/ChipsterFilebrokerMetadataDatabase`
   * Copy backed up database `metadata-backups/filebroker-metadata-db-backup-yyyy-mm-dd_hh-mm:ss/ChipsterFilebrokerMetadataDatabase` to `db-root`
   * Restart chipster filebroker `service chipster-fileserver start` or `/opt/chipster/fileserver/bin/linux-x86-64/chipster-fileserver start`
 
-It is also possible to restore a backup by using certain connection URL attributes, but at the moment that requires changing the java code. See [Apache Derby backup documentation](http://db.apache.org/derby/docs/10.9/adminguide/cadminhubbkup98797.html) for more information. 
 
-  
+Option 2:
+
+Add this configuration entry to the file `/opt/chipster/fileserver/conf/chipster-config.xml`. Add the name of directory in the metadata-backups folder that you want to restore inside the `<value>` tag. Restart the file broker and **remove this entry** from the configuration file, otherwise it will replace your database on the next restart also.
+
+    <configuration-module moduleId="filebroker">
+    	<entry entryKey="metadata-restore-path" type="string" description="directory name in the metadata-backup-dir to restore. This will overwrite the current database">
+    		<value></value>
+    	</entry>
+    </configuration-module>
 
 
 ### Example sessions
