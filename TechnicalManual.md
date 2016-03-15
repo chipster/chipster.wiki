@@ -206,16 +206,20 @@ Next step in the installation is to [download tools](#download-tools-package).
 
 ### Download Chipster virtual machine
 
-Download files **chipster.vmx**, **root.vmdk**, **data.vmdk** and **tools-empty.vmdk** from misc directory under the desired version from: 
+Download a file **Chipster.ova** from the desired version from: 
 
   * http://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/ 
 
 ### Add Chipster virtual machine to VMware Player
 
-  * Run VMware Player 
-  * Select "Open a virtual machine" 
-  * Select chipster.vmx and 'Open'
+  * Start VMware Player 
+  * Click "Open a New Virtual Machine"
+  * Locate the downloaded Chipster.ova file and click Open
+  * Give a name for your VM, select a storage path which has enough free space (at least 200GB) and click Import
   * If the import fails because of OVF specification checks, just click "Retry"
+  * Click "Edit virtual machine settings"
+  * Set the VM memory size. Host RAM size minus 1GB is a good start if you have a dedicated machine for the server (or minus 2GB if your run the client on the same machine)
+  * Set the number of processor cores. It should be ok to utilize all the cores on the host. 
 
 ### Start Chipster virtual machine
 
