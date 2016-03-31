@@ -1518,7 +1518,10 @@ Inputs are the data files that are being processed, and outputs are the results 
 
 File names follow the normal conventions, with one addition. File name can contain the special string **{...}**, which makes it an input file set. Chipster binds all matching inputs and gives them names with numbering 1... replacing the special string. 
 
-Type information is not currently used, except for backwards compatibility in some older tools. Currently type **GENERIC** should be used always. In future it will be replaced by a more fine grained and flexible system (type tagging). 
+Most tools should simply use type **GENERIC** for the input type. If you have an input file set, be careful with the input types and the order of the input definitions. You may have to define a stricter input type for the input file set to prevent it from binding all other datasets that should be bound to other inputs. The stricter input types are also used for backwards compatibility in some older tools. An up-to-date list of the available input types can be found from the source code:
+
+   * [Stricter input types](https://github.com/chipster/chipster/blob/master/src/main/java/fi/csc/microarray/module/chipster/ChipsterInputTypes.java)
+   * [Generic input type](https://github.com/chipster/chipster/blob/master/src/main/java/fi/csc/microarray/description/GenericInputTypes.java) (contains only the type GENERIC)
 
 ### Parameters
 
