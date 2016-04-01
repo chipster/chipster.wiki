@@ -89,7 +89,7 @@ Launching a Chipster server with these accounts and 100 GB storage size could be
     ./FedCloud_chipster_manager -launch -key FedCloudKey -volume_size 100 -users accounts.txt
 
 The launching process can take tens of minutes. In the end the launching process prints out information about how the server can be accessed. For example:
-    --------------------------------------------------------------------- 
+
     Your new Chipster server is now running in a virtual machine with ID: 
       /compute/00d55c95-98ff-4b27-a708-c041949723c6 
     In EGI Federated Cloud endpoint: 
