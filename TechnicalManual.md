@@ -1622,7 +1622,7 @@ File "chipster-inputs.tsv" has:
  * Optional header lines starting with #
  * A line for each input file with tab separated entries. First column has the input file name as defined in SADL. The second column the name as shown to user in GUI.
 
-To change the GUI name of outputs you can create a matching file called "chipster-outputs.tsv" in the working directory. You will need to add a line for each output you want to rename. First column should have the output name as in SADL, the second column the desired GUI name. Lines are optional, _i.e._ you only need to add lines for those outputs you wish to rename. The rest will be shown with their original names. The file itself is also optional and only needed when you wish to rename outputs. If omitted all outputs will be shown with their original names.
+To change the GUI name of outputs you can create a matching file called "chipster-outputs.tsv" in the working directory. You will need to add a line for each output you want to rename. First column should have the output name as in SADL, the second column the desired GUI name. Lines are optional, _i.e._ you only need to add lines for those outputs you wish to rename. The rest will be shown with their original names. The file itself is also optional, and only needed when you wish to rename outputs. If omitted, all outputs will be shown with their original names.
 
 ## Tool conventions
 
