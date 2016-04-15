@@ -58,9 +58,11 @@ Some of the FedCloud_chipster_manager operations require that user provides encr
 The command above asks you to define a password for your key files and then creates two files: a _private key_ (in this case: FedCloudKey) and a _public key_ (in this case: FedCloudKey.pub).  The key files need to be created only once: you can use the same key files for several virtual machines.
 
 The actual FedCloud_chipster_manager tool can be downloaded from the Chipster git-bub with command:
+
     wget https://raw.githubusercontent.com/chipster/chipster/master/src/main/admin/fedcloud/FedCloud_chipster_manager
 
 After downloading, remember to give execution permission for the file:
+
     chmod u+x FedCloud_chipster_manager
 
 
