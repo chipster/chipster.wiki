@@ -14,7 +14,7 @@ The set up described here is based on collaboration of several European instance
 
 The EGI Federated cloud environment can be used from Linux or Mac OSX machines. In order to launch a Chipster server in EGI Federated Cloud, the machine that is used to manage the Chipster server must have the following tools and files installed: 
 
-1.  A valid** X.509 certificate**, 
+1.  A valid **X.509 certificate** , 
 1.  **rOCCI command line client** for managing cloud computing environment, 
 1.  **voms-proxy-init command** to create proxy certificates, 
 1.  define settings to connect the VOMS server hosting chipster.csc.fi VO. In addition you must join the chipster.csc.fi Virtual Organization. 
