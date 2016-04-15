@@ -82,7 +82,10 @@ Once you have done all the preparations, you can launch a new Chipster Virtual S
 
 This launching command uses default values, for resources and user accounts linked to the Chipster. Option _-volume_size_ can be added to modify the size of the data volume (in Giga bytes) that is used to store the data during the computing. The default size of the volume, is only 20 GB, which is enough for testing, but for real usage a bigger data volume may be needed. 
 
-By default, only one Chipster account (user: chipster, password: chipster) is created to a new Chipster server. A list of user accounts for a new Chipster server can be defined with option -users. The argument for this option should be a file containing a list of accounts in format: _user_name:password:expiration_date_ 
+By default, only one Chipster account (user: chipster, password: chipster) is created to a new Chipster server. A list of user accounts for a new Chipster server can be defined with option -users. The argument for this option should be a file containing a list of accounts in format:
+
+    _user_name:password:expiration_date_ 
+
 The expiration date is defined with format: yyyy-mm-dd. For example file "accounts.txt" could look like following:
  
     trng1:4eoU8hmx:2016-11-30 
