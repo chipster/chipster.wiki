@@ -69,6 +69,7 @@ After downloading, remember to give execution permission for the file:
 ## 2. Managing Chipster server
 ### 2.1 Setting up VOMS proxy
 Before launching or managing virtual Chipster servers, you have to create a temporary proxy certificate that is used to authenticate to EGI Federated Cloud environment. If you have the voms-proxy-init command installed and a valid X.509 certificate in your _.globus_ directory, you can create a temporary proxy certificate with command:
+
     voms-proxy-init --voms chipster.csc.fi --rfc --dont_verify_ac
 
 The command above asks the password of your X.509 certificate and creates a proxy certificate that is valid for 12 hours. Note that _voms-proxy-init_ requires that you are using OpenJDK based Java environment. Other Java environments cause error messages like: Credentials couldn't be loaded.
@@ -76,12 +77,14 @@ The command above asks the password of your X.509 certificate and creates a prox
 ## 2.2 Launching a Chipster server
 
 Once you have done all the preparations, you can launch a new Chipster Virtual Server with command (assuming you have the FedCloud_chipster_manager tool in your current working directory):
+
     ./FedCloud_chipster_manager -key keyfile -launch 
 
 This launching command uses default values, for resources and user accounts linked to the Chipster. Option _-volume_size_ can be added to modify the size of the data volume (in Giga bytes) that is used to store the data during the computing. The default size of the volume, is only 20 GB, which is enough for testing, but for real usage a bigger data volume may be needed. 
 
 By default, only one Chipster account (user: chipster, password: chipster) is created to a new Chipster server. A list of user accounts for a new Chipster server can be defined with option -users. The argument for this option should be a file containing a list of accounts in format: _user_name:password:expiration_date_ 
-The expiration date is defined with format: yyyy-mm-dd. For example file "accounts.txt" could look like following: 
+The expiration date is defined with format: yyyy-mm-dd. For example file "accounts.txt" could look like following:
+ 
     trng1:4eoU8hmx:2016-11-30 
     trng2:4eoU8hmx:2016-11-30 
     trng3:4eoU8hmx:2016-11-30 
@@ -138,6 +141,7 @@ The option -restart makes FedCloud_chipster_manager to restart the Chipster serv
     /compute/86b97ed5-e256-4bce-83b5-aa3a41920975 
 
 To completely delete the virtual machine running in EGI Federated Cloud you can use option -delete 
+
      ./FedCloud_chipster_manager -delete instance-ID
 
 For more detailed management, you can open an ssh connection to the virtual machine running the Chipster server.  Detailed instructions for maintaining Chipster server can be found from the GitHub pages of Chipster:
