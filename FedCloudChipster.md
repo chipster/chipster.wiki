@@ -84,7 +84,7 @@ This launching command uses default values, for resources and user accounts link
 
 By default, only one Chipster account (user: chipster, password: chipster) is created to a new Chipster server. A list of user accounts for a new Chipster server can be defined with option -users. The argument for this option should be a file containing a list of accounts in format:
 
-    _user_name:password:expiration_date_ 
+    user_name:password:expiration_date 
 
 The expiration date is defined with format: yyyy-mm-dd. For example file "accounts.txt" could look like following:
  
@@ -107,7 +107,7 @@ The launching process can take tens of minutes. In the end the launching process
     The IP-addess of the chipster virtual server is: 
     90.147.102.41 
     You can now connect your virtual machine with command: 
-      ssh -i cloud2.key ubuntu@90.147.102.41 
+      ssh -i FedCloudKey ubuntu@90.147.102.41 
     
     The Chipster server can be connected with URL: 
       http://90.147.102.41:8081 
