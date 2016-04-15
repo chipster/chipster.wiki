@@ -1,4 +1,4 @@
-# Settng up your own Chipster server in EGI Federated Cloud
+# Setting up your own Chipster server in EGI Federated Cloud
 
 
 Chipster is an easy to use data analysis platform for bioinformatics. It provides an uniform graphical interface for over 350 commonly used bioinformatics tools including several R/Bioconductor based tools  and standalone programs (e.g. BWA, TopHat).  
@@ -17,7 +17,7 @@ The EGI Federated cloud environment can be used from Linux or Mac OSX machines. 
 1.  A valid** X.509 certificate**, 
 1.  **rOCCI command line client** for managing cloud computing environment, 
 1.  **voms-proxy-init command** to create proxy certificates, 
-1.  define settings to connect the VOMS server hosting chipster.csc.fi VO. In addition you must join the chipster.csc.fi Virtual Oganization. 
+1.  define settings to connect the VOMS server hosting chipster.csc.fi VO. In addition you must join the chipster.csc.fi Virtual Organization. 
 
 The manager of the virtual Chipster server needs to do these preparatory steps only once. After that Chispster servers can be managed with the FedCloud_Chipster_manager tool.  Note that the end-users who wish just to use the Chipster server running in EGI Federated Cloud, do not need to do any of these preparatory steps.
 
