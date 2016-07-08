@@ -1446,7 +1446,7 @@ You should also follow [conventions for Chipster analysis tools](#tool-conventio
 
 Chipster tools are divided into modules. Modules are high level packages that cover some specific area of data analysis, such as next generation sequencing. At compute server, modules are stored in **chipster/comp/modules** directory. Each module has its own subdirectory, where the tools are located in tool type specific subdirectories. Tools can be R scripts, BeanShell scripts, or header stubs that define how command line tools are invoked etc. Besides the tools themselves, each module has a configuration file **<module name>-module.xml** that lists all tools, maps them to runtimes (configured at compute service level) and gives tool specific parameters, if needed. 
 
-To get started, go and have a look at the **modules** directory. After changing a tool script, restart the comp (**sudo service chipster-comp restart**) and run the job in client to see the results. Changes to tool code requires only a comp restart, allowing you to write and test tools quickly. However, please note that changes to tool headers and module configuration files require also a client restart after the comp is restarted. 
+To get started, go and have a look at the **modules** directory. After changing a tool script, restart the comp (**sudo service chipster-comp restart**) and run the job in the client to see the results. Changes to tool code require only a comp restart, allowing you to write and test tools quickly. However, please note that changes to tool headers and module configuration files require also a client restart after the comp is restarted. 
 
 ### Writing SADL header
 
