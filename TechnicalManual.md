@@ -1444,9 +1444,9 @@ You should also follow [conventions for Chipster analysis tools](#tool-conventio
 
 ### Adding and modifying tools
 
-Chipster tools are divided into modules. Modules are high level packages that cover some specific area of data analysis, such as next generation sequencing. Tool modules are located at the frontend server in **chipster/toolbox/tools** directory. Each module has its own subdirectory, where the tools are located in tool type specific subdirectories. Tools can be R scripts, BeanShell scripts, or header stubs that define how command line tools are invoked etc. Besides the tools themselves, each module has a configuration file **<module name>-module.xml** that lists all tools, maps them to runtimes (configured at compute service level) and gives tool specific parameters, if needed. 
+Chipster tools are divided into modules. Modules are high level packages that cover some specific area of data analysis, such as next generation sequencing. Tool modules are located at the frontend server in **chipster/toolbox/tools** directory. Each module has its own subdirectory, where the tools are located in tool type specific subdirectories. Tools can be R scripts, BeanShell scripts, or header stubs that define how command line tools are invoked etc. Besides the tools themselves, each module has a configuration file **<module name>-module.xml** that lists all tools, maps them to runtimes (configured at compute service level) and gives tool specific parameters, if needed.
 
-To get started, go and have a look at the **modules** directory. After changing a tool script, restart the comp (**sudo service chipster-comp restart**) and run the job in the client to see the results. Changes to tool code require only a comp restart, allowing you to write and test tools quickly. However, please note that changes to tool headers and module configuration files require also a client restart after the comp is restarted.
+To get started, go and have a look at the **tools** directory. After editing a tool script, take changes into use by running **chipster/toolbox/reload-tools.sh**. Run the job in the client to see the results. Please note that changes to script codes are in use immediately after running the **reload-tools.sh** script, but changes to tool headers and module configuration files additionally require a client restart.
 
 ### Writing SADL header
 
@@ -1465,6 +1465,28 @@ Before running the script, the system runs the following initialisation snippet:
 The script should output results in table format to a file specified in description header. So, for example like this:
 
     write.table(mytable, file="results.txt", quote=FALSE, col.names=FALSE, row.names=FALSE)
+
+### Paths and special variables in scripts
+
+A set of Chipster related variables are made available in R and python scripts. Use the
+
+When referencing tool binaries or other scripts in tool script code, please use
+the following path related variables:
+
+Variable | Description
+--- |---
+chipster.tools.path | path to tools binaries **chipster/tools**
+chipster.common.path | path to common module scripts **tools/common/R**
+chipster.module.path | path to module in which this script belongs to **tools/modulename**
+chipster.java.libs.path | path to jar files **chipster/shared/libs**
+
+Other variables:
+
+Variable | Description
+--- |---
+chipster.threads.max = | Max number of threads a tool should use
+chipster.memory.max = | Max amount of memory a tool should use  
+
 
 ### Creating manual pages
 
