@@ -1470,7 +1470,7 @@ The script should output results in table format to a file specified in descript
 
 A set of Chipster related variables are made available in R and python scripts.
 
-When referencing tool binaries or other scripts in tool script code, please use
+When referencing tool binaries or other scripts in tool script code, avoid hard coded absolute paths and prefer
 the following path related variables:
 
 Variable | Description
