@@ -1639,10 +1639,6 @@ The goal in Chipster is to always produce a coherent user experience. Here are s
   * Tool should not remove any existing columns unless the row structure is changed. In other words, inputs can have annotation etc. data that just passes through analysis steps 
   * See AnalysisToolInputsAndOutputs for more information 
 
-### Sequence analysis module (Embster)
-
-  * Follow EMBOSS conventions 
-
 ## Troubleshooting
 
 For getting support, we recommend using the [chipster-tech mailing list](http://chipster.github.io/chipster/#mailing-lists). You don't need to subscribe to send or view messages.
