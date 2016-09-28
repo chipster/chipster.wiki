@@ -1468,7 +1468,7 @@ The script should output results in table format to a file specified in descript
 
 ### Paths and special variables in scripts
 
-A set of Chipster related variables are made available in R and python scripts. Use the
+A set of Chipster related variables are made available in R and python scripts.
 
 When referencing tool binaries or other scripts in tool script code, please use
 the following path related variables:
@@ -1484,8 +1484,8 @@ Other variables:
 
 Variable | Description
 --- |---
-chipster.threads.max = | Max number of threads a tool should use
-chipster.memory.max = | Max amount of memory a tool should use  
+chipster.threads.max | Max number of threads a tool should use
+chipster.memory.max | Max amount of memory a tool should use  
 
 
 ### Creating manual pages
