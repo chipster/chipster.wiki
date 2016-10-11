@@ -483,20 +483,48 @@ If you skip this download step, you can only run a few tools implemented in Java
 
 For performance reasons, the **download-tools.sh** script above is downloading and extracting tools at the same time. If your internet connection isn't very fast or reliable, it's safer do these steps manually to make sure the tools package is intact before trying to extract it.
 
+**Download**
+
 Download **tools.tar.gz** from **tools** directory under the right version in **http://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/**
 
     cd /opt/chipster/tools
     wget http://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz
+    
+** Alternative downlaod methods**       
+    
+If you have troubles downloading the file with a simple **wget**, there is an alternative server and a few other client programs available. You can try different options to see which one gives you the best performance. There are two servers serving the same files:
 
-Next to the tools.tar.gz package, there is a .md5 file. When the download completes, you can calculate the md5 of the downloaded file and check that it matches.
+    wget http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz
+    wget http://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz
+
+You can try also ftp or rsync protocols:
+
+    wget ftp://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz
+    wget ftp://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz
+    
+    rsync -avz --progress rsync.nic.funet.fi::ftp/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz .
+    rsync -avz --progress bio.nic.funet.fi::ftp/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz .
+
+You could also install a program called “lftp”, which is great for transferring huge files over the internet. It tries to make the download faster by opening multiple connections and retries on connection failures.
+
+    sudo apt-get install lftp
+    lftp -c pget ftp://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/CHISPTER_VERSION/tools/tools.tar.gz
+    
+Of course you can also check if you get better transfer rate on the host machine than in the VM, but then make sure you have a plan how to get the file form the host to the VM. 
+
+**Verify**
+
+Next to the tools.tar.gz package, there is a .md5 file. When the download completes, you can calculate the md5 of the downloaded file and check that it matches. This verifies that that the file is complete and hasn't corrupted during the download.
 
     md5sum tools.tar.gz
+
+**Extract**
 
 Finally just extract the package:
 
     tar -zxf tools.tar.gz -C /opt/chipster/tools/
 
-Restart chipster services like instructed above.
+Restart chipster services like instructed in the previous chapter.
 
 ## Start Chipster client
 
