@@ -497,7 +497,7 @@ If you have troubles downloading the file with a simple **wget**, there is an al
     wget http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz
     wget http://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz
 
-You can try also ftp or rsync protocols:
+You can try also **ftp** or **rsync** protocols:
 
     wget ftp://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz
     wget ftp://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz
@@ -505,7 +505,7 @@ You can try also ftp or rsync protocols:
     rsync -avz --progress rsync.nic.funet.fi::ftp/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz .
     rsync -avz --progress bio.nic.funet.fi::ftp/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz .
 
-You could also install a program called “lftp”, which is great for transferring huge files over the internet. It tries to make the download faster by opening multiple connections and retries on connection failures.
+You could also install a program called **lftp**, which is great for transferring huge files over the internet. It tries to make the download faster by opening multiple connections and retries on connection failures.
 
     sudo apt-get install lftp
     lftp -c pget ftp://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/CHISPTER_VERSION/tools/tools.tar.gz
