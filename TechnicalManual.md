@@ -1693,3 +1693,18 @@ The goal in Chipster is to always produce a coherent user experience. Here are s
 ## Troubleshooting
 
 For getting support, we recommend using the [chipster-tech mailing list](http://chipster.github.io/chipster/#mailing-lists). You don't need to subscribe to send or view messages.
+
+Check that VM is running
+   * your virtualisation software should say that the VM is running
+   * login to VM using username: ubuntu, password: chipster
+
+Check that VM network is working
+   * see the networking part of your virtualization software
+   * login to vm, the ip address should be visible in the login message 
+   * run `ifconfig` to get more information, eth0 should be configured and running
+   * check that VM responses to ping: run `ping <vm ip>` from outside the VM
+
+Check that all the Chipster services are running
+   * in the vm, run: `sudo service chipster status`
+   * if one or more of the services is not running, try `sudo service chipster restart` or `sudo service chipster-<service> restart`, for example `sudo service chipster-auth restart` if chipster-auth is not running
+   * also see `/opt/chipster/<service>/logs/chipster.log` and `/opt/chipster/<service>/logs/wrapper.log` for hints about what could be wrong if a service is not starting
