@@ -490,7 +490,7 @@ Download **tools.tar.gz** from **tools** directory under the right version in **
     cd /opt/chipster/tools
     wget http://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz
     
-** Alternative downlaod methods**       
+**Alternative downlaod methods**       
     
 If you have troubles downloading the file with a simple **wget**, there is an alternative server and a few other client programs available. You can try different options to see which one gives you the best performance. There are two servers serving the same files:
 
