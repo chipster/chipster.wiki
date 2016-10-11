@@ -1698,11 +1698,11 @@ If you have problems with getting the Chipster VM working, the following steps m
 
 
 1. Check that VM is running
-   * your virtualisation software should say that the VM is running
+   * the virtualisation software should say that the VM is running
    * login to VM using username: ubuntu, password: chipster
 
 1. Check that VM network is working
-   * see the networking part of your virtualization software
+   * see the networking part of the virtualization software
    * login to vm, the ip address should be visible in the login message 
    * run `ifconfig` to get more information, eth0 should be configured and running
    * check that VM responses to ping: run `ping <vm ip>` from outside the VM
