@@ -19,6 +19,7 @@ The manual covers Chipster platform version 3.1 and later. It instructs in setti
     * [Download tools package manually](#download-tools-package-manually)
     * [Start Chipster client](#start-chipster-client)
     * [Configuring Chipster](#configuring-chipster)
+    * [Using Chipster server in EGI Federated Cloud](#using-chipster-server-inegi-federated-cloud)
 * [System administration](#system-administration)
     * [Chipster architecture](#chipster-architecture)
     * [Running components](#running-components)
@@ -588,7 +589,7 @@ There are two accounts by default:
     * su or sudo rights are not required for running Chipster  
 
 ## Using Chipster server in EGI Federated Cloud
-## Preparatory steps
+### Preparatory steps
 
 In order to launch Chipster servers in EGI Federated Cloud environment, the machine that is used to manage these servers must have following tools and files installed:
 * A valid X.509 certificate.
