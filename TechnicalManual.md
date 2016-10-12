@@ -1717,3 +1717,7 @@ If you have problems with getting the Chipster VM working, the following steps m
    * this should retrieve the index.html file
    * if it does, the Chipster front page service is running ok (but is maybe not reachable from outside the VM)
    * if it doesn't, the Chipster front page service (chipster-webstart) is not working properly, see /opt/chipster/webstart/logs/chipster.log and /opt/chipster/webstart/logs/wrapper.log for hints about the problem
+
+1. Reconfigure Chipster (NOTE: this will replace current Chipster configuration)
+   * in the vm run `cd /opt/chipster/;sudo ./configure.sh auto;service chipster restart`
+   * this could be needed for example after changing the ip address of the VM
