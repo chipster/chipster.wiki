@@ -1711,3 +1711,9 @@ If you have problems with getting the Chipster VM working, the following steps m
    * in the vm, run: `sudo service chipster status`
    * if one or more of the services is not running, try `sudo service chipster restart` or `sudo service chipster-<service> restart`, for example `sudo service chipster-auth restart` if chipster-auth is not running
    * also see `/opt/chipster/<service>/logs/chipster.log` and `/opt/chipster/<service>/logs/wrapper.log` for hints about what could be wrong if a service is not starting
+
+1. Check that Chipster front page is reachable from within the VM:
+   * in the vm, run `wget http://localhost:8081`
+   * this should retrieve the index.html file
+   * if it does, the Chipster front page service is running ok (but is maybe not reachable from outside the VM)
+   * if it doesn't, the Chipster front page service (chipster-webstart) is not working properly, see /opt/chipster/webstart/logs/chipster.log and /opt/chipster/webstart/logs/wrapper.log for hints about the problem
