@@ -19,6 +19,7 @@ The manual covers Chipster platform version 3.1 and later. It instructs in setti
     * [Download tools package manually](#download-tools-package-manually)
     * [Start Chipster client](#start-chipster-client)
     * [Configuring Chipster](#configuring-chipster)
+    * [Using Chipster server in EGI Federated Cloud](#using-chipster-server-inegi-federated-cloud)
 * [System administration](#system-administration)
     * [Chipster architecture](#chipster-architecture)
     * [Running components](#running-components)
@@ -483,20 +484,48 @@ If you skip this download step, you can only run a few tools implemented in Java
 
 For performance reasons, the **download-tools.sh** script above is downloading and extracting tools at the same time. If your internet connection isn't very fast or reliable, it's safer do these steps manually to make sure the tools package is intact before trying to extract it.
 
+**Download**
+
 Download **tools.tar.gz** from **tools** directory under the right version in **http://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/**
 
     cd /opt/chipster/tools
     wget http://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz
+    
+**Alternative downlaod methods**       
+    
+If you have troubles downloading the file with a simple **wget**, there is an alternative server and a few other client programs available. You can try different options to see which one gives you the best performance. There are two servers serving the same files:
 
-Next to the tools.tar.gz package, there is a .md5 file. When the download completes, you can calculate the md5 of the downloaded file and check that it matches.
+    wget http://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz
+    wget http://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz
+
+You can try also **ftp** or **rsync** protocols:
+
+    wget ftp://www.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz
+    wget ftp://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz
+    
+    rsync -avz --progress rsync.nic.funet.fi::ftp/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz .
+    rsync -avz --progress bio.nic.funet.fi::ftp/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz .
+
+You could also install a program called **lftp**, which is great for transferring huge files over the internet. It tries to make the download faster by opening multiple connections and retries on connection failures.
+
+    sudo apt-get install lftp
+    lftp -c pget ftp://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/CHISPTER_VERSION/tools/tools.tar.gz
+    
+Of course you can also check if you get better transfer rate on the host machine than in the VM, but then make sure you have a plan how to get the file form the host to the VM. 
+
+**Verify**
+
+Next to the tools.tar.gz package, there is a .md5 file. When the download completes, you can calculate the md5 of the downloaded file and check that it matches. This verifies that that the file is complete and hasn't corrupted during the download.
 
     md5sum tools.tar.gz
+
+**Extract**
 
 Finally just extract the package:
 
     tar -zxf tools.tar.gz -C /opt/chipster/tools/
 
-Restart chipster services like instructed above.
+Restart chipster services like instructed in the previous chapter.
 
 ## Start Chipster client
 
@@ -560,7 +589,7 @@ There are two accounts by default:
     * su or sudo rights are not required for running Chipster  
 
 ## Using Chipster server in EGI Federated Cloud
-## Preparatory steps
+### Preparatory steps
 
 In order to launch Chipster servers in EGI Federated Cloud environment, the machine that is used to manage these servers must have following tools and files installed:
 * A valid X.509 certificate.
@@ -1663,4 +1692,32 @@ The goal in Chipster is to always produce a coherent user experience. Here are s
 
 ## Troubleshooting
 
-For getting support, we recommend using the [chipster-tech mailing list](http://chipster.github.io/chipster/#mailing-lists). You don't need to subscribe to send or view messages.
+For getting support, please use the [chipster-tech mailing list](http://chipster.github.io/chipster/#mailing-lists). You don't need to subscribe to send or view messages.
+
+If you have problems with getting the Chipster VM working, the following steps may help in troubleshooting the problem:
+
+
+1. Check that VM is running
+   * the virtualisation software should say that the VM is running
+   * login to VM using username: ubuntu, password: chipster
+
+1. Check that VM network is working
+   * see the networking part of the virtualization software
+   * login to vm, the ip address should be visible in the login message 
+   * run `ifconfig` to get more information, eth0 should be configured and running
+   * check that VM responses to ping: run `ping <vm ip>` from outside the VM
+
+1. Check that all the Chipster services are running
+   * in the vm, run: `sudo service chipster status`
+   * if one or more of the services is not running, try `sudo service chipster restart` or `sudo service chipster-<service> restart`, for example `sudo service chipster-auth restart` if chipster-auth is not running
+   * also see `/opt/chipster/<service>/logs/chipster.log` and `/opt/chipster/<service>/logs/wrapper.log` for hints about what could be wrong if a service is not starting
+
+1. Check that Chipster front page is reachable from within the VM:
+   * in the vm, run `wget http://localhost:8081`
+   * this should retrieve the index.html file
+   * if it does, the Chipster front page service is running ok (but is maybe not reachable from outside the VM)
+   * if it doesn't, the Chipster front page service (chipster-webstart) is not working properly, see /opt/chipster/webstart/logs/chipster.log and /opt/chipster/webstart/logs/wrapper.log for hints about the problem
+
+1. Reconfigure Chipster (NOTE: this will replace current Chipster configuration)
+   * in the vm run `cd /opt/chipster/;sudo ./configure.sh auto;service chipster restart`
+   * this could be needed for example after changing the ip address of the VM
