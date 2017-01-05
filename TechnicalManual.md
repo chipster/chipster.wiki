@@ -1,6 +1,6 @@
 # Technical manual for Chipster
 
-The manual covers Chipster platform version 3.11 and later. It instructs in setting up your own Chipster server, adding your own tools into Chipster, and more. For the user manual, please see http://chipster.csc.fi/manual/. Technical manual for older versions is [here](https://github.com/chipster/chipster/wiki/TechnicalManual-3.8)
+The manual covers Chipster platform version 3.11 and later. It instructs in setting up your own Chipster server, adding your own tools into Chipster, and more. For the user manual, please see http://chipster.csc.fi/manual/. Technical manual for older versions is [here](https://github.com/chipster/chipster/wiki/TechnicalManual-3.8).
 
 ## Table of contents
 
