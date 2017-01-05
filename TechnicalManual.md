@@ -1,11 +1,10 @@
 # Technical manual for Chipster
 
-The manual covers Chipster platform version 3.1 and later. It instructs in setting up your own Chipster server, adding your own tools into Chipster, and more. For the user manual, please see http://chipster.csc.fi/manual/.
+The manual covers Chipster platform version 3.11 and later. It instructs in setting up your own Chipster server, adding your own tools into Chipster, and more. For the user manual, please see http://chipster.csc.fi/manual/.
 
 ## Table of contents
 
-* [Technical manual for Chipster](#technical-manual-for-chipster)
-    * [Introduction](#introduction)
+* [Introduction](#introduction)
 * [System installation](#system-installation)
     * [Hardware requirements](#hardware-requirements)
     * [Virtual machine installation](#virtual-machine-installation)
@@ -19,7 +18,7 @@ The manual covers Chipster platform version 3.1 and later. It instructs in setti
     * [Download tools package manually](#download-tools-package-manually)
     * [Start Chipster client](#start-chipster-client)
     * [Configuring Chipster](#configuring-chipster)
-    * [Using Chipster server in EGI Federated Cloud](#using-chipster-server-inegi-federated-cloud)
+    * [Using Chipster server in EGI Federated Cloud](#using-chipster-server-in-egi-federated-cloud)
 * [System administration](#system-administration)
     * [Chipster architecture](#chipster-architecture)
     * [Running components](#running-components)
@@ -44,7 +43,7 @@ The manual covers Chipster platform version 3.1 and later. It instructs in setti
 * [Troubleshooting](#troubleshooting)
 
 
-## Introduction
+# Introduction
 
 In the basic setup, Chipster is a client-server system. Chipster server can be run on a single server computer or even a laptop. The Chipster server itself actually contains multiple independent services, so it can be scaled across a cluster of servers to distribute computational and data transfer load.
 
@@ -141,32 +140,17 @@ Select the second tab "Adapter 2"
    * Select "Enable Network Adapter"
    * In "Attached to", select "NAT" and click "Ok"
 
-Start the VM by clicking "Start". The VM will wait for a while in the startup because the eth1 network adapter isn't configured properly. Don't worry about that, it will continue in a minute and we'll fix it shortly. Log in with username **ubuntu** and password **chipster**.
+Start the VM by clicking "Start". Log in with username **ubuntu** and password **chipster**.
 
-Enable the second network interface
+Find out the host-only network ip of the vm by running
 
-    cd /etc/network/interfaces.d
-    sudo cp eth0.cfg eth1.cfg
-    sudo sed -i s/eth0/eth1/g eth1.cfg
-
-Edit file **eth0.cfg** to this (e.g. **sudo nano eth0.cfg**). This will set a fixed IP address for the host-only network
-
-    auto eth0
-    iface eth0 inet static
-		address 192.168.56.2
-		netmask 255.255.255.0
-
-Apply the settings
-
-	sudo ifdown eth0
-	sudo ifup eth0 eth1
-	cd /opt/chipster
-	sudo bash configure.sh auto
-	sudo service chipster restart
+    hostname -I
+    
+This lists both (host-only and NAT) ip addresses of the vm, the host-only is probably the first one, starting with 192.168.    
 
 You can open the Chipster startup page by entering this address to a browser on your host machine.
 
-    http://192.168.56.2:8081
+    http://192.168.<fill in the rest>:8081
 
 You can start the client to check that your network configuration works, but you won't be able to run most of the tools until you [download the tools package](#download-tools-package).
 
@@ -456,11 +440,17 @@ Configure the new floating IP in Chipster. Give your floating IP when the config
 
 Restart Chipster's server components
 
-    sudo service chipster restart
+    sudo systemctl restart chipster
 
 Wait for couple seconds and check that all of them are running
 
-    sudo service chipster status
+    sudo systemctl status chipster-activemq
+    sudo systemctl status chipster-auth
+    sudo systemctl status chipster-comp
+    sudo systemctl status chipster-filebroker
+    sudo systemctl status chipster-jobmanager
+    sudo systemctl status chipster-toolbox
+    sudo systemctl status chipster-webstart
 
 Next step in the installation is to [download tools](#download-tools-package).
 
@@ -474,7 +464,7 @@ The Chipster virtual machine images contains only the Chipster installation. The
 
 This downloads about 120 GB from servers in Finland. This step is needed, because it would be impractical to handle that big virtual machine images. At least comp and file broker needs to be restarted load the new tools and example sessions.
 
-    sudo service chipster restart
+    sudo systemctl restart chipster
 
 It will take a minute for the file broker to import all the example sessions. You can follow file broker's log to see how it is proceeding (tail -f /opt/chipster/fileserver/logs/chipster.log). If you start the client (instructions in the next chapter) before the import is completed, the example sessions link in the client may be hidden, or only part of the example sessions may be visible. Restarting the client after the import is completed will fix this.
 
@@ -574,7 +564,7 @@ which auto detects the IP address and uses default values for other settings.
 
   * Restart Chipster:
 
-        service chipster restart
+        sudo systemctl restart chipster
 
   * Using a web browser go to the Chipster start page:
 
@@ -817,6 +807,8 @@ The Chipster environment consists of the following components:
   * file broker (1)
   * compute service (1 to many)
   * authentication service (1)
+  * jobmanager service (1)
+  * toolbox service (1)
   * manager service (1 to many)
   * client (many)
 
@@ -866,11 +858,11 @@ So the script to run is in **bin** directory under the component directory and h
 
 If you are using the virtual machine environment or otherwise configured Chipster as daemon, you can use **service** command from anywhere:
 
-    service chipster start
+    systemctl start chipster
 
 Or to restart the compute service, use:
 
-    service chipster-comp restart
+    systemctl restart chipster-comp
 
 So the service name is
 
@@ -897,7 +889,7 @@ Chipster VM bundle comes with an automatic update tool that allows you to update
 
 **update.sh** script is just a bootstrap script that downloads the actual update script and executes it. This way the update system itself also gets updated when needed.
 
-The actual update script is called update-exec3.sh and is located at
+The actual update script is called update-exec*.sh and is located at
 
     http://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/updates/
 
@@ -1111,7 +1103,7 @@ Operating through NAT makes network configuration more complicated, because serv
     * Use external address for public ip/host
     * Use internal address for private ip/host
   * Restart chipster services
-    * **sudo service chipster restart**
+    * **sudo systemctl restart chipster**
 
 Internal address is the actual IP or host name of the node that the server is running on. External address is the NAT'ed externally visible IP or host name that is mapped to the internal address. Same port numbers must be used internally and externally.
 
@@ -1193,7 +1185,7 @@ In case of a self-signed certificate, the virtual machine already has a suitable
 
 Restart all server components.
 
-    sudo service chipster restart
+    sudo systemctl restart chipster
 
 Restart also the client and that's it.
 
@@ -1251,7 +1243,7 @@ Generate key using keytool:
 
 **Step 5.** Restart servers and clients
 
-    sudo service chipster restart
+    sudo systemctl rstart chipster
 
 ## Authentication
 
@@ -1332,10 +1324,10 @@ There are two ways to restore the backup.
 
 Option 1:
 
-  * Stop chipster filebroker `service chipster-fileserver stop` or `/opt/chipster/fileserver/bin/linux-x86-64/chipster-fileserver stop`
+  * Stop chipster filebroker `systemctl stop chipster-fileserver` or `/opt/chipster/fileserver/bin/linux-x86-64/chipster-fileserver stop`
   * Delete corrupted or old database `db-root/ChipsterFilebrokerMetadataDatabase`
   * Copy backed up database `metadata-backups/filebroker-metadata-db-backup-yyyy-mm-dd_hh-mm:ss/ChipsterFilebrokerMetadataDatabase` to `db-root`
-  * Restart chipster filebroker `service chipster-fileserver start` or `/opt/chipster/fileserver/bin/linux-x86-64/chipster-fileserver start`
+  * Restart chipster filebroker `systemctl start chipster-fileserver` or `/opt/chipster/fileserver/bin/linux-x86-64/chipster-fileserver start`
 
 
 Option 2:
@@ -1708,7 +1700,7 @@ If you have problems with getting the Chipster VM working, the following steps m
    * check that VM responses to ping: run `ping <vm ip>` from outside the VM
 
 1. Check that all the Chipster services are running
-   * in the vm, run: `sudo service chipster status`
+   * in the vm, run: `sudo systemctl chipster status`
    * if one or more of the services is not running, try `sudo service chipster restart` or `sudo service chipster-<service> restart`, for example `sudo service chipster-auth restart` if chipster-auth is not running
    * also see `/opt/chipster/<service>/logs/chipster.log` and `/opt/chipster/<service>/logs/wrapper.log` for hints about what could be wrong if a service is not starting
 
@@ -1719,5 +1711,5 @@ If you have problems with getting the Chipster VM working, the following steps m
    * if it doesn't, the Chipster front page service (chipster-webstart) is not working properly, see /opt/chipster/webstart/logs/chipster.log and /opt/chipster/webstart/logs/wrapper.log for hints about the problem
 
 1. Reconfigure Chipster (NOTE: this will replace current Chipster configuration)
-   * in the vm run `cd /opt/chipster/;sudo ./configure.sh auto;service chipster restart`
+   * in the vm run `cd /opt/chipster/;sudo ./configure.sh auto;systemctl restart chipster`
    * this could be needed for example after changing the ip address of the VM
