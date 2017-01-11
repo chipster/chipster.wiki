@@ -65,7 +65,7 @@ If you wan't to be able to run multiple large simultaneous analyses, double or t
 
 ## Virtual machine installation
 
-Chipster is packaged as complete virtual machine images that can be deployed to a variety of virtualisation platforms. The images are based on Ubuntu Linux 12.04 (Precise Pangolin). Images are available in ova, vmdk and qcow2 format, supporting essentially all virtualisation platforms.
+Chipster is packaged as complete virtual machine images that can be deployed to a variety of virtualisation platforms. The images are based on Ubuntu Linux 16.04. Images are available in ova, vmdk and qcow2 format, supporting most common platforms.
 
 **Image formats**
 
