@@ -1611,6 +1611,28 @@ Numeric parameters allow also minimum and maximum values to be set, by using key
 
 All parameters allow a default value, which is given by using the keyword **DEFAULT**. The default value must be a valid value for the parameter. User interface implements validity checking in real time, so writing "one" to a **INTEGER** text box or "10" to a **INTEGER** text box with maximum of 5 results in immediate error shown in the parameter panel side and run button being blocked.
 
+### Create enumerated values automatically from files
+
+It's possible to fill the enumerated values automatically according to files that are available on the server. This allows the server administrator to add or remove e.g. reference genomes on the server and the tool will automatically update the parameter options of the tool using those genomes.
+
+    # PARAMETER organism: "Organism" TYPE [other: "Own BED file", "FILES genomes/bed .bed"] DEFAULT other (Choose one of the reference organisms or provide your own BED file.)
+    
+Here the second option is **FILES genomes/bed .bed**. It will list all file names in the directory **/opt/chipster/tools/genomes/bed** ending with **.bed**. A parameter option will be added for each matching file, omitting the **.bed** part. These automatically generated options will be shown directly with their technical name and it's not possible to provide another human friendly name for them. However, it is possible to provide fixed options together with the automatically generated options, like the **other** option in the above example.  
+    
+How about having one of the automatically generated options to be the default? Writing one of the file names directly to the script is one way to do it, but often it would be easier to define it on the file system. You can create a symlink pointing to the file that is your default option.
+
+    ln -s Homo_sapiens.GRCh38.87.fa default
+
+ And reference that symlink in your SADL with **SYMLINK_TARGET genomes/indexes/bowtie/default .fa**:
+
+    # PARAMETER organism: "Genome" TYPE ["FILES genomes/indexes/bowtie .fa"] DEFAULT "SYMLINK_TARGET genomes/indexes/bowtie/default .fa" (Genome or transcriptome that you would like to align your reads against.)
+    
+This will locate the symlink **genomes/indexes/bowtie/default**, read the symlink's target file name (**Homo_sapiens.GRCh38.87.fa**), remove the **.fa** from the end of the name and use the remaining string as a default value.
+
+The parameters will updated when you run the toolbox reload:
+
+    /opt/chipster/toolbox/reaload-tools.sh    
+
 ### Advanced example
 
 Below is an example of an imaginery tool that highlights all different features that can be described with the language.
