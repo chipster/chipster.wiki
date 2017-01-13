@@ -1631,7 +1631,7 @@ This will locate the symlink **genomes/indexes/bowtie/default**, read the symlin
 
 The parameters will updated when you run the toolbox reload:
 
-    /opt/chipster/toolbox/reaload-tools.sh    
+    /opt/chipster/toolbox/reload-tools.sh    
 
 ### Advanced example
 
