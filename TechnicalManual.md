@@ -131,7 +131,24 @@ The default network settings in VirtualBox won't work with Chipster. Depending o
 The virtual machine will be visible only to your host. If you are running a Chipster VM on your laptop, this is what you most likely want. We have to configure two network adapters. The first one (called host-only), will allow you to connect to the VM and the second (NAT) offers an internet connection to the VM.
 
 Open the general settings in File -> Preferences -> Network -> Host-only Networks
-   * Click "Add host-only network" (if the vboxnet0 doesn't exist already) and "Ok"
+   * Click "Add host-only network" (if the vboxnet0 doesn't exist already)
+   * Click "Edit host-only network"
+   * Check that there is a valid IP configuration with DHCP enabled, for example like this:
+   
+    Adapter:
+      IPv4 Address: 			192.168.59.3
+      IPv4 Network Mask: 		255.255.255.0
+      IPv6 Address:
+      IPv6 Network Mask Length: 0
+      
+    DHCP Server:
+      Enable Server selected
+      Server Address: 			192.168.59.99
+      Server Mask: 				255.255.255.0
+      Lower Address Bound: 		192.168.59.103
+      Upper Address Bound: 		192.168.59.254 
+       
+   * Click "Ok" twice to close dialogs
 
 Open the VM settings in Settings -> Network -> Adapter 1
    * In "Attached to", select "Host-only Adapter"
