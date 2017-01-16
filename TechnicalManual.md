@@ -135,7 +135,7 @@ Open the general settings in File -> Preferences -> Network -> Host-only Network
    * Click "Edit host-only network"
    * Check that there is a valid IP configuration with DHCP enabled, for example like this:
    
-**Adapter**
+    Adapter
 
     IPv4 Address: 			192.168.59.3
     IPv4 Network Mask: 		255.255.255.0
@@ -143,7 +143,7 @@ Open the general settings in File -> Preferences -> Network -> Host-only Network
     IPv6 Network Mask Length: 0
 
       
-**DHCP Server**
+    DHCP Server
 
     Enable Server selected
     Server Address: 			192.168.59.99
