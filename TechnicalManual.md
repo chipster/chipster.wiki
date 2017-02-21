@@ -1413,7 +1413,7 @@ You should make sure the jobs won't run out of memory. Limit the number of jobs 
     
 By default this limit is disabled. You could start by settings this to the amount of RAM in gigabytes divided by 8 to make sure there is at least 8 GB of memory for each job. If there isn't enough memory to run two jobs at the same time, it's better to run them one after another than use swap that would slow down considerably both jobs.
 
-Please note that virtualisation systems like VirtualBox have their own limits for the number of virtual cores and RAM, that should be adjusted accordingly.
+Please note that virtualisation systems like VirtualBox have their own limits for the number of virtual cores and RAM that should be adjusted accordingly.
 
 ## Authentication service
 
