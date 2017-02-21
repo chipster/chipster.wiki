@@ -61,7 +61,7 @@ Some of the tools in Chipster require significant amount of memory. Recommended 
   - 500 GB storage
   - 2 CPU cores
 
-If you wan't to be able to run multiple large simultaneous analyses, double or triple these figures. Chipster itself is really lightweight and can be run even on a laptop for development purposes with really minimal hardware (1 GB RAM, 1 CPU core), but this won't be enough for most analysis tools.
+If you wan't to be able to run multiple large simultaneous analyses, double or triple these figures. Chipster itself is really lightweight and can be run even on a laptop for development purposes with really minimal hardware (2 GB RAM, 1 CPU core), but this won't be enough for most analysis tools.
 
 ## Virtual machine installation
 
@@ -1394,6 +1394,26 @@ Compute service cleans up after each job. For debugging purposes this can be dis
     <entry entryKey="sweep-work-dir" type="boolean">
     <value>false</value>
     </entry>
+    
+### Compute service resource utilization
+
+Many compute intensive tools like aligners can utilize more than one CPU core. For tools that parallelize well, doubling the number of cores may almost halve the runtime as long as there are free cores. The maximum number of cores each job can use can be altered by adding the following entry to the **comp** configuration module in **/opt/chipster/comp/config/chipster-config.xml**:
+
+    <entry entryKey="job-threads-max" type="int" description="max number or threads that single job should use">
+    	<value>2</value>
+    </entry>
+    
+By default each job can utilize 2 cores. If you let a single job to utilize all the cores, it will run at maximum speed alone, but the runtime will vary a lot depending on how many jobs are running at the same time on a compute node.
+
+You should make sure the jobs won't run out of memory. Limit the number of jobs by by adding the following entry to the **comp** configuration module in **/opt/chipster/comp/config/chipster-config.xml**:  
+    
+    <entry entryKey="max-jobs" type="int" mustBeSet="true" description="maximum number of jobs run simultaneously">
+    	<value>5</value>		
+    </entry>
+    
+By default this limit is disabled. You could start by settings this to the amount of RAM in gigabytes divided by 8 to make sure there is at least 8 GB of memory for each job. If there isn't enough memory to run two jobs at the same time, it's better to run them one after another than use swap that would slow down considerably both jobs.
+
+Please note that virtualisation systems like VirtualBox have their own limits for the number of virtual cores and RAM, that should be adjusted accordingly.
 
 ## Authentication service
 
