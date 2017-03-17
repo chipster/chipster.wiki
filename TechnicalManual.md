@@ -384,7 +384,7 @@ Next step in the installation is to [download tools](#download-tools-package).
 
 These instructions are written for OpenStack cloud using its Horizon user interface, but the process should be very similar also in other clouds. The key difference from the VirtualBox or VMware installation is that only the root image is used and user data and tools are stored on volumes.
 
-Download **root.qcow2** from misc directory under the desired version from:
+Download **root-cloud.qcow2** from misc directory under the desired version from:
 
   * http://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/
 
@@ -393,27 +393,48 @@ Download **root.qcow2** from misc directory under the desired version from:
   * Log in to Horizon
   * Select "Image & Snapshots" -> "Create image"
   * Give a name for the image  
-  * Click the "Browse..." and select **root.qcow2** file you downloaded. Select **qcow2** format and click "Create image"
+  * Click the "Browse..." and select **root-cloud.qcow2** file you downloaded. Select **qcow2** format and click "Create image"
   * It will take a while until the image is uploaded
 
 ### Configure Chipster virtual machine
 
 **Security group**
-  * Select "Access & Security" and create a security group which allows you to access ports 8080, 8081 and 61616
+
+Select "Access & Security" and create a security group to allow the following connections. Your default security group may allow
+already the first two.
+
+  * All outgoing (Egress) traffic
+  * All incoming (Ingress) traffic from this security group 
+  * Incoming (Ingress) TCP traffic to ports 8080, 8081, 8084 and 61616 from the IP addresses where the clients will be running
+  * Incoming (Ingress) TCP traffic to port 22 for SSH from the IP addresses where you will manage these nodes
 
 **Instance**
   * Select "Instances" -> "Launch instance"
   * Select the image you just created
   * Give a name for the instance
-  * On "Access & Security" tab, select the security group you created
+  * On "Access & Security" tab, select your SSH key pair and the security group you created
   * On "Networking" tab, add a network for your instance
   * Click "Launch"
+  
+**Floating IP**
+
+  * Usually a floating IP address has to be added to make the instance visible outside of the cloud network
+  * Select "Access & Security" and tab "Floating IPs"
+  * You can use any floating IP which isn't yeat associated with an instance, or click "Allocate IP To Project" to add a new one
+  * Click "Associate Floating IP", select your instance and click "Associate"  
 
 **Volumes**
   * Select "Volumes"
   * Create two volumes: **tools** and **data**. The size of the tools volume must be at least 200 GB and the size of the data volume depends on the datasets you are going to analyze. Setting both disks to 500 GB is a good start and leaves some space for updates.  
   * On data volume, click "Edit attachments", select your instance,  give a device name (e.g. /dev/vdc/) and click "Attach Volume". Repeat on the tools volume (device name e.g. /dev/vdd)
-  * Log in to your instance using ssh or Instant Console ("Instances" -> your instance -> "Console"). Username **ubuntu**, password **chipster**.
+  * Log in to your instance using ssh keys you selected when launching the VM. This cloud image contains a cloud-init program, which fetches the ssh key from the OpenStack and adds it to the user's .ssh/authorized_keys file allowing you to access it safely. If the cloud-init doesn't work in the cloud you are using, use **root.qcow2** images instead and login with the default credentials: username **ubuntu**, password **chipster**. 
+  
+    ssh ubuntu@FLOATING_IP -i ~/.ssh/YOUR_SSH_KEY
+    
+Most common errors:
+  * "Connection timed out" or "Connection closed by remote host": Your security group doesn't allow you to access port 22
+  * "Permission denied (publickey)": ssh didn't use the correct key (check with ssh -v) and use -i to give it
+  * "Permission denied (publickey)" even after using the correct key: Most likely you security groups didn't allow cloud-init to fetch the ssh key when the VM started. Fix the security groups and reboot the VM. 
 
 Move existing data directories (even if they are empty) and create a mount point
 
@@ -422,8 +443,8 @@ Move existing data directories (even if they are empty) and create a mount point
 
 Create filesystems
 
-    sudo mkfs.xfs -f -L data /dev/vdc
-    sudo mkfs.xfs -f -L tools /dev/vdd
+    sudo mkfs.xfs -f -L data /dev/vdb
+    sudo mkfs.xfs -f -L tools /dev/vdc
 
 Labels "data" and "tools" are defined in **/etc/fstab** and should be automatically mounted in a few seconds. Run commnad **df -h** and it should print something like this:
 
@@ -445,13 +466,6 @@ Move data directories back in place
 Chown tools for ubuntu
 
     sudo chown ubuntu:ubuntu /mnt/tools
-
-**Floating IP**
-
-  * Usually a floating IP address has to be added to make the instance visible outside of the cloud network
-  * Select "Access & Security" and tab "Floating IPs"
-  * You can use any floating IP which isn't yeat associated with an instance, or click "Allocate IP To Project" to add a new one
-  * Click "Associate Floating IP", select your instance and click "Associate"
 
 Configure the new floating IP in Chipster. Give your floating IP when the configuration tool asks for your public host/ip. It's the first question it asks and you can leave all other questions to default values.
 
