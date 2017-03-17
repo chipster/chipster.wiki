@@ -438,7 +438,7 @@ Most common errors:
   * **Permission denied (publickey)**: ssh didn't use the correct key (check with ssh -v) and use -i to give it
   * **Permission denied (publickey)** even after using the correct key: Most likely you security groups didn't allow cloud-init to fetch the ssh key when the VM started. Fix the security groups and reboot the VM.
   
-**Configure volumes** 
+**Configure** 
 
 Move existing data directories (even if they are empty) and create a mount point
 
