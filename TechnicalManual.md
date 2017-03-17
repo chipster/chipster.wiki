@@ -384,7 +384,7 @@ Next step in the installation is to [download tools](#download-tools-package).
 
 These instructions are written for OpenStack cloud using its Horizon user interface, but the process should be very similar also in other clouds. The key difference from the VirtualBox or VMware installation is that only the root image is used and user data and tools are stored on volumes.
 
-Download **root-cloud.qcow2** from misc directory under the desired version from:
+Download **root-cloud.qcow2** from disk_images directory under the desired version from:
 
   * http://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/
 
