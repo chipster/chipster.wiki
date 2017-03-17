@@ -427,14 +427,16 @@ already the first two.
   * Select "Volumes"
   * Create two volumes: **tools** and **data**. The size of the tools volume must be at least 200 GB and the size of the data volume depends on the datasets you are going to analyze. Setting both disks to 500 GB is a good start and leaves some space for updates.  
   * On data volume, click "Edit attachments", select your instance,  give a device name (e.g. /dev/vdc/) and click "Attach Volume". Repeat on the tools volume (device name e.g. /dev/vdd)
+  
+**Log in**
   * Log in to your instance using ssh keys you selected when launching the VM. This cloud image contains a cloud-init program, which fetches the ssh key from the OpenStack and adds it to the user's .ssh/authorized_keys file allowing you to access it safely. If the cloud-init doesn't work in the cloud you are using, use **root.qcow2** images instead and login with the default credentials: username **ubuntu**, password **chipster**. 
   
     ssh ubuntu@FLOATING_IP -i ~/.ssh/YOUR_SSH_KEY
     
 Most common errors:
-  * "Connection timed out" or "Connection closed by remote host": Your security group doesn't allow you to access port 22
-  * "Permission denied (publickey)": ssh didn't use the correct key (check with ssh -v) and use -i to give it
-  * "Permission denied (publickey)" even after using the correct key: Most likely you security groups didn't allow cloud-init to fetch the ssh key when the VM started. Fix the security groups and reboot the VM. 
+  * **Connection timed out** or **Connection closed by remote host**: Your security group doesn't allow you to access port 22
+  * **Permission denied (publickey)**: ssh didn't use the correct key (check with ssh -v) and use -i to give it
+  * **Permission denied (publickey)** even after using the correct key: Most likely you security groups didn't allow cloud-init to fetch the ssh key when the VM started. Fix the security groups and reboot the VM. 
 
 Move existing data directories (even if they are empty) and create a mount point
 
