@@ -436,7 +436,9 @@ already the first two.
 Most common errors:
   * **Connection timed out** or **Connection closed by remote host**: Your security group doesn't allow you to access port 22
   * **Permission denied (publickey)**: ssh didn't use the correct key (check with ssh -v) and use -i to give it
-  * **Permission denied (publickey)** even after using the correct key: Most likely you security groups didn't allow cloud-init to fetch the ssh key when the VM started. Fix the security groups and reboot the VM. 
+  * **Permission denied (publickey)** even after using the correct key: Most likely you security groups didn't allow cloud-init to fetch the ssh key when the VM started. Fix the security groups and reboot the VM.
+  
+**Configure volumes** 
 
 Move existing data directories (even if they are empty) and create a mount point
 
