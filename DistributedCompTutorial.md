@@ -22,7 +22,7 @@ Here we go with the second option, because it's simple and secure. In this optio
 
 Install three virtual machines according to [Instructions for cloud (OpenStack)](TechnicalManual#instructions-for-cloud-openstack). Some steps can be skipped on two of them (which will be the compute nodes):
 
-   * only outbound connections and administrative access needed in security groups
+   * no need for the client connections in security groups
    * no need for the tools volume (will be mounted over NFS)
    * smaller data volume suffices, because there is no persistent data. For example 100 GB should be fine
    * floating IP address is not needed 
@@ -33,23 +33,30 @@ Next we'll setup the tools share on the broker node. First, [Download tools pack
 
 Install a NFS server
 
-    sudo apt-get install nfs-kernel-server
+	sudo apt-get update
+    sudo apt-get install -y nfs-server
     
 Next job is to share the tools directory. This will give a read only access to everyone, but your security group should block any outside users.
 
-    sudo bash -c 'echo "/mnt/tools *(ro,sync,no_root_squash,no_subtree_check)" >> /etc/exports'
+    sudo bash -c 'echo "/mnt/tools *(ro,no_root_squash,no_subtree_check,fsid=0)" >> /etc/exports'
     
-Start the NFS server
+Restart the nfs server and check that it's running
 
-    sudo service nfs-kernel-server start
+	sudo systemctl restart nfs-kernel-server
+    sudo systemctl status nfs-kernel-server
 
 Then on each compute node, open the file **/etc/fstab** and change the row containing "/mnt/tools" to this (replace the BROKER_IP with the internal IP address of your broker node):
 
-    BROKER_IP:/mnt/tools /mnt/tools nfs ro,hard,intr 0 0
+    BROKER_IP:/ /mnt/tools nfs ro,hard,intr 0 0
     
 Mount it
 
     sudo mount -a
+    
+If the files don't appear, try to reboot the server and update packages:
+
+	sudo apt-get update
+	sudo apt-get upgrade    
 
 ## Configure roles
 
@@ -59,32 +66,62 @@ When the comp and file broker are running on the same machine, the input files a
 
     <entry entryKey="local-filebroker-user-data-path">
     	<value>/opt/chipster/fileserver/file-root</value>
-    </entry>     
-
-Disable comp on the broker node. You can also edit the file **/opt/chipster/chipster** and remove the three rows starting with "run comp" to makes sure that the command **sudo service chipster** doesn't anymore start comp on this node.
-
-    sudo service chipster-comp stop
-    sudo rm /etc/init.d/chipster-comp
+    </entry>
     
-Disable all other components on each compute node. You can also edit the file **/opt/chipster/chipster** accordingly.
+The comp needs to know the address of the toolbox service. Open file **/opt/chipster/comp/conf/chipster-config.xml** (on the broker node, we'll copy it later). Chipster configuration files are divided in parts with **<configuration-module>** tags. Locate the **messaging** configuration module and add the following lines:
+    
+	<entry entryKey="toolbox-url" type="string" description="url of the toolbox service">
+		<value>http://BROKER_IP:8084/toolbox</value>
+	</entry>
+	
+The filebroker is configured with its public address so that clients can connect to it. If this public address isn't accessible from the comp servers, you have to tell the broker node's internal address for the comps. Add the following lines to the **comp** configuration module in file **/opt/chipster/comp/conf/chipster-config.xml**.  
+	
+	<entry entryKey="overriding-filebroker-ip" type="string" description="connect to filebroker using this ip address instead of its public address">
+    	<value>BROKER_IP</value>
+	 </entry>
+	
+By default the toolbox service listens only for the loopback (localhost) network interface. To change this, open file **/opt/chipster/toolbox/conf/chipster-config.xml** (on the broker node, because the toolbox will run there). Locate the **messaging** configuration module and add the following lines. Note that this configuration item has a double meaning: in the comp configuration file it means where the comp connects to, but here in the toolbox configuration file it defines the network interfaces the toolbox will listen.
+    
+	<entry entryKey="toolbox-url" type="string" description="url of the toolbox service">
+		<value>http://BROKER_IP:8084/toolbox</value>
+	</entry>         
 
-    sudo service chipster stop
-    sudo rm /etc/init.d/chipster-activemq
-    sudo rm /etc/init.d/chipster-auth
-    sudo rm /etc/init.d/chipster-fileserver
-    sudo rm /etc/init.d/chipster-manager
-    sudo rm /etc/init.d/chipster-webstart
-    
-Run these commands on each compute node to copy a comp configuration file and a SSL/TLS trust store (replace BROKER_IP with the address of you broker node):
-    
-    cd /opt/chipster/comp    
-    sudo -u chipster scp BROKER_IP:/opt/chipster/comp/conf/chipster-config.xml conf/chipster-config.xml
-    sudo chown chipster:chipster security/client.ts
-    sudo -u chipster scp BROKER_IP:/opt/chipster/comp/security/client.ts security/client.ts
-    
-Start comps
+Disable comp on the broker node. Edit the file **/etc/systemd/system/chipster.service** and comment out the following line by adding a hash (#) in front of it.
 
-    sudo service chipster-comp start
+	#Wants=chipster-comp.service
+	
+Stop the comp, restart all chipster services and check that the comp won't start.
+
+	sudo systemctl stop chipster-comp
+	sudo systemctl restart chipster
+	sudo /opt/chipster/chipster status
+    
+Disable all other components on each compute node.
+
+	sudo systemctl stop chipster
+	sudo systemctl disable chipster
+	sudo systemctl enable chipster-comp
+	sudo systemctl start chipster-comp
+	sudo /opt/chipster/chipster status
+
+Next we need to copy the comp configuration files from the broker to each comp. Unless you configure ssh access directly between the virtual machines, this requires a few steps. Copy files from the broker to your workstation:
+ 
+	scp BROKER_IP:/opt/chipster/comp/conf/chipster-config.xml .
+	scp BROKER_IP:/opt/chipster/comp/security/client.ts .
+	
+Copy files from your workstation to ubuntu's home directory of each comp:
+
+	scp chipster-config.xml COMP_IP:
+	scp client.ts COMP_IP:
+	
+And finally move the files to the correct location on each comp
+
+	sudo mv chipster-config.xml /opt/chipster/comp/conf/
+	sudo mv client.ts /opt/chipster/comp/security/	
+    
+Restart comps
+
+    sudo systemctl restart chipster-comp
     
 ## Next steps
     
