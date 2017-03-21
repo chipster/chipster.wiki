@@ -42,16 +42,16 @@ Next job is to share the tools directory. This will give a read only access to e
     
 Restart the nfs server and check that it's running
 
-	sudo systemctl restart nfs-kernel-server
-    sudo systemctl status nfs-kernel-server
+	sudo systemctl restart nfs-server
+    sudo systemctl status nfs-server
 
-Then on each compute node, open the file **/etc/fstab** and change the row containing "/mnt/tools" to this (replace the BROKER_IP with the internal IP address of your broker node):
+Then on each compute node, open the file **/etc/fstab** and change the row containing "/mnt/tools" to this (replace the BROKER_IP with the internal IP address of your broker node). If you don't remove the old row referring to the same mount point /mnt/tools, you only get some complaints in the syslog (run command **dmesg** to see it) and your new mount won't work.
 
     BROKER_IP:/ /mnt/tools nfs ro,hard,intr 0 0
     
 Mount it
 
-    sudo mount -a
+    sudo mount -va
     
 If the files don't appear, try to reboot the server and update packages:
 
