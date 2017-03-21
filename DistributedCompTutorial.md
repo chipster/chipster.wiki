@@ -60,7 +60,7 @@ If the files don't appear, try to reboot the server and update packages:
 
 ## Configure roles
 
-At this point, make sure the broker node works correctly as a single node installation. Start a client and run some tools. Continue only if everything works.
+Before we start configuring Chipster to work with multiple nodes, make sure the broker node works correctly as a single node installation. Start a client and run some tools. Continue only if everything works.
 
 When the comp and file broker are running on the same machine, the input files are simply symlinked instead of copying. Now that comp is going to run on a different machine, we have to disable this optimization. Open file **/opt/chipster/comp/conf/chipster-config.xml** and remove the following rows. You can do this on the broker node, because we are going to copy its config to compute nodes later. 
 
