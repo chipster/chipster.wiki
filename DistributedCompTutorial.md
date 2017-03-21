@@ -74,7 +74,7 @@ The comp needs to know the address of the toolbox service. Open file **/opt/chip
 		<value>http://BROKER_IP:8084/toolbox</value>
 	</entry>
 	
-The filebroker is configured with its public address so that clients can connect to it. If this public address isn't accessible from the comp servers, you have to tell the broker node's internal address for the comps. Add the following lines to the **comp** configuration module in file **/opt/chipster/comp/conf/chipster-config.xml**.  
+The filebroker is configured with its public address so that clients can connect to it. If this public address isn't accessible from the comp servers, you have to tell the broker node's internal address for the comps. Add the following lines to the **comp** configuration module in file **/opt/chipster/comp/conf/chipster-config.xml** (on the broker node for now).  
 	
 	<entry entryKey="overriding-filebroker-ip" type="string" description="connect to filebroker using this ip address instead of its public address">
     	<value>BROKER_IP</value>
