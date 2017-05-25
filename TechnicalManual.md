@@ -1555,8 +1555,8 @@ the following path related variables:
 Variable | Description
 --- |---
 chipster.tools.path | path to tools binaries **chipster/tools**
-chipster.common.path | path to common module scripts **tools/common/R**
-chipster.module.path | path to module in which this script belongs to **tools/modulename**
+chipster.common.path | path to common module scripts **chipster/toolbox/tools/common/R**
+chipster.module.path | path to module in which this script belongs to **chipster/toolbox/tools/modulename**
 chipster.java.libs.path | path to jar files **chipster/shared/libs**
 
 Other variables:
