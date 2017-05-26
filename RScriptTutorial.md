@@ -4,7 +4,7 @@ This tutorial will show how to modify or add new analysis tool to a Chipster ser
 
 To be able to work with tool scripts you need to be able to log into the Chipster server. This is an important restriction to guarantee security of the server: analysis tools are essentially unrestricted pieces of code that will be run on the server, meaning that the ability to add or modify tools is equal to the ability to log into the system. 
 
-In practice, developing R scripts for Chipster means editing files on the `comp/modules` subdirectory of the Chipster installation inside the server. This can be done either by logging into the Linux command line and running the file editor there, or connecting the server filesystem and editing the files using the file editor you normally use. Let's first have a look at the command line option, as you always need the command line for some server administration tasks anyway. 
+In practice, developing R scripts for Chipster means editing files on the `toolbox/tools` subdirectory of the Chipster installation inside the server. This can be done either by logging into the Linux command line and running the file editor there, or connecting the server filesystem and editing the files using the file editor you normally use. Let's first have a look at the command line option, as you always need the command line for some server administration tasks anyway. 
 
   
 
@@ -20,7 +20,7 @@ Now you are at the console command line. Virtual consoles are not very user frie
 Next open up your favourite SSH client and point it to the IP address of the server. Login using the "chipster" account again. Switch into directory that contains analysis tool modules and list them. 
     
     
-    cd /opt/chipster/comp/modules/
+    cd /opt/chipster/toolbox/tools/
     ls
     
 
