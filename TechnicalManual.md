@@ -1390,6 +1390,20 @@ For programmatical access, its easier to handle example sessions as zip files in
 Additionally, example sessions can be published over http by setting configuration item `example-session-path` to `public/example-session`. After that it's possible to download all example session in a single tar archive at
 
     http://<filebroker host>:<port>/public/example-session/all-example-sessions.tar
+    
+### Importing large files
+
+Importing tens or hundreds of gigabytes of files isn't always easy. The easiest way is to import files using the Chipster GUI on your laptop. Just make sure you have a 1 Gbit/s wired network connection on your laptop and make sure your power saving settings don't allow the laptop to go to sleep during the transfer. This allows transfers speeds up to 100 MB/s. In general purpose storages, be it a single hard drive or a big enterprise storage systems, the throughput of single stream rarely is more than this in real life.
+
+If you know that the storage and network on both your own file server and the Chipster server can do a lot better, your laptop becomes the bottleneck. Here are some ideas how to go around it:
+
+**Command line client** If you have a SSH access to a server which has you files, you can use the [Chipster command line client](https://github.com/chipster/chipster/wiki/ChipsterCommandLineClient) directly on the server to upload the files to Chipster and save them as a cloud session. You can then open the cloud session in the normal Chipster client. 
+
+**Chipster with remote desktop software** If you have a remote desktop access to a server which has your files, you can run Chipster client on the server, import the files, save a cloud session and then open that cloud session on your own laptop.  
+
+**Web server** If you can share your files with a web server, you can use the "Import from URL to server" tool in Chipster to copy the files. The firewall of the web server must allow connections from the Chipster comp server. The comp downloads the files directly from the web server, without moving them through your laptop. You have consider if it's ok to make your files public to the Chipster server.  
+
+**Future improvements** It would be nice to mount a network drive to the file-broker and use the files directly without copying them at all in the import phase. However, Chipster is a multiuser systems and usually the files on the network drive cannot be public to all the users. We haven't implemented this, because we haven't found out a generic way to configure the access rights for different Chipster users. It would be easier to build a feature which shows all the mounted files to all users, but this would be useful only to limited set of server maintainers.
 
 ## Compute service
 
