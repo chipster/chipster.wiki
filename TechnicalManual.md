@@ -1401,7 +1401,7 @@ If you know that the storage and network on both your own file server and the Ch
 
 **Chipster with remote desktop software** If you have a remote desktop access to a server which has your files, you can run Chipster client on the server, import the files, save a cloud session and then open that cloud session on your own laptop.  
 
-**Web server** If you can share your files with a web server, you can use the "Import from URL to server" tool in Chipster to copy the files. The firewall of the web server must allow connections from the Chipster comp server. The comp downloads the files directly from the web server, without moving them through your laptop. You have consider if it's ok to make your files public to the Chipster server.  
+**Web server** If you can share your files with a web server, you can use the "Import from URL to server" tool in Chipster to copy the files. The firewall of the web server must allow connections from the Chipster comp server. The comp downloads the files directly from the web server, without moving them through your laptop. You have to consider if it's ok to make your files public to the Chipster server.  
 
 **Future improvements** It would be nice to mount a network drive to the file-broker and use the files directly without copying them at all in the import phase. However, Chipster is a multiuser systems and usually the files on the network drive cannot be public to all the users. We haven't implemented this, because we haven't found out a generic way to configure the access rights for different Chipster users. It would be easier to build a feature which shows all the mounted files to all users, but this would be useful only to limited set of server maintainers.
 
