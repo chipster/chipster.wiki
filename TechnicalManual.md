@@ -1328,6 +1328,7 @@ safe storage of the data first. Offering persistent storage in a VM isn't trivia
 - How do you restore the backups?
 
 Some ideas about these topics are provided below. To enable the Cloud sessions, add this configuration entry to the file `/opt/chipster/webstart/web-root/chipster-config.xml` and restart the client.
+
         <configuration-module moduleId="client">
     	        <entry entryKey="enable-cloud-sessions" type="boolean" description="Enable cloud sessions">
     		        <value>true</value>
