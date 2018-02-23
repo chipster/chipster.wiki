@@ -1796,8 +1796,8 @@ If you have problems with getting the Chipster VM working, the following steps m
    * check that VM responses to ping: run `ping <vm ip>` from outside the VM
 
 1. Check that all the Chipster services are running
-   * in the vm, run: `sudo systemctl chipster status`
-   * if one or more of the services is not running, try `sudo service chipster restart` or `sudo service chipster-<service> restart`, for example `sudo service chipster-auth restart` if chipster-auth is not running
+   * in the vm, run: `sudo systemctl status chipster`
+   * if one or more of the services is not running, try `sudo systemctl restart chipster` or `sudo systemctl restart chipster-<service>`, for example `sudo systemctl restart chipster-auth` if chipster-auth is not running
    * also see `/opt/chipster/<service>/logs/chipster.log` and `/opt/chipster/<service>/logs/wrapper.log` for hints about what could be wrong if a service is not starting
 
 1. Check that Chipster front page is reachable from within the VM:
