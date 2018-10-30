@@ -555,6 +555,48 @@ Finally just extract the package:
 
 Restart chipster services like instructed in the previous chapter.
 
+## Download tools package using CVMFS
+
+
+Mounting Chipster tools package using CVMFS software distribution system provides alternative way to make the tools directory visible to your Chipster server. In this approach you don’t need to copy the the tools to local server, instead the CVMFS  mount provides an automatic connection to an external server, hosting the Chipster tools. The actual executables and files are automatically downloaded to the Chipster server when they are needed.
+
+This approach allows you to set up a Chipster server quickly and without the need of making 
+a local copy of the whole tool directory. Running the Chipster tools CVMFS takes typically longer as the analysis related files are first downloaded before the actual analysis starts. However,  CVMFS  stores the downloaded data to a local cache, so if you use a set of tools several times, the download step need to performed only when a tool is launched for the first time.
+
+To set up a CVMFS based tools directory, first run command:
+
+    sudo cvmfs_config setup
+
+Then move to directory /etc/cvmfs
+
+    cd /etc/cvmfs
+
+Next, create a default.local file that contains following lines, that define the CVMFS server that is used.
+
+    DIRECT > /home/ubuntu/default.local.cvmfs.tmp
+    CVMFS_SERVER_URL=http://cvmfs-egi.gridpp.rl.ac.uk:8000/cvmfs/@fqrn@;http://cvmfsrepo.lcg.triumf.ca:8000/cvmfs/@fqrn@;http://cvmfsrep.grid.sinica.edu.tw:8000/cvmfs/@fqrn@
+
+This can be done for example with commands:
+
+    echo CVMFS_HTTP_PROXY=DIRECT > /home/ubuntu/default.local.cvmfs.tmp
+    echo CVMFS_SERVER_URL='http://cvmfs-egi.gridpp.rl.ac.uk:8000/cvmfs/@fqrn@;http://cvmfsrepo.lcg.triumf.ca:8000/cvmfs/@fqrn@;http://cvmfsrep.grid.sinica.edu.tw:8000/cvmfs/@fqrn@' >>  /home/ubuntu/default.local.cvmfs.tmp
+    sudo cp /home/ubuntu/default.local.cvmfs.tmp ./default.local
+
+When valid default setting for CVMFS are available, re-start the autofs service
+
+    sudo systemctl stop autofs
+    sudo systemctl start autofs
+
+Then replace the tools-directory with a link to the tools directory provided by the CVMFS service:
+
+    sudo rm -rf /mnt/tools
+    sudo ln -s /cvmfs/chipster.egi.eu/tools_3.12.3  /mnt/tools
+
+Finally restart chipster service:
+    cd /opt/chipster
+    sudo bash configure.sh
+    sudo systemctl restart chipster
+
 ## Start Chipster client
 
 Chipster servers are configured to start when the virtual machine is started. Client is supported on any platform with Java 1.7 (Windows, OS X and Linux) and installed automatically with Java Web Start.
