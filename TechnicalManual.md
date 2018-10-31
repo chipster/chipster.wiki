@@ -16,6 +16,7 @@ The manual covers Chipster platform version 3.11 and later. It instructs in sett
     * [Instructions for cloud (OpenStack)](#instructions-for-cloud-openstack)
     * [Download tools package](#download-tools-package)
     * [Download tools package manually](#download-tools-package-manually)
+    * [Download tools package with CVMFS](#download-tools-package-with-cvmfs)
     * [Start Chipster client](#start-chipster-client)
     * [Configuring Chipster](#configuring-chipster)
     * [Using Chipster server in EGI Federated Cloud](#using-chipster-server-in-egi-federated-cloud)
