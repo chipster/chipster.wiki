@@ -594,6 +594,7 @@ Then replace the tools-directory with a link to the tools directory provided by 
     sudo ln -s /cvmfs/chipster.egi.eu/tools_3.12.3  /mnt/tools
 
 Finally restart chipster service:
+
     cd /opt/chipster
     sudo bash configure.sh
     sudo systemctl restart chipster
