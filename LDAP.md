@@ -16,6 +16,7 @@ See [JAAS LdapLoginModule](https://docs.oracle.com/javase/8/docs/jre/api/securit
 * 24.07.2009: Minor changes in chipster version 1.3.0 (Oliver Heil)
 * 11.7.2014: Small update to new wiki (Aleksi Kallio)
 * 10.07.2015: New and easier procedure (Oliver Heil)
+* 11.12.2018: still working with chipster 3.14
 
 ## Problem description
 
