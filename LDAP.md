@@ -26,7 +26,7 @@ Every user with an account in our Active Directory Domain should be able to log 
   * Java contains a class LdapLoginModule, which does not support initial binding with a special LDAP user who has search rights in the directory. Therefore the class LdapExtLoginModule of JBOSS is utilized. 
   * JBOSS http://www.jboss.org/
   * This solution was tested with 
-    * Chipster (VirtualBox installation) Version 3.1, 3.4
+    * Chipster (VirtualBox installation) Version 3.1, 3.4, 3.8, 3.11
 
 ## Solution:
 
