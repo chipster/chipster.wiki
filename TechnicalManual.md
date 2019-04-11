@@ -129,7 +129,13 @@ The default network settings in VirtualBox won't work with Chipster. Depending o
 
 **Network option 1: Host-only**
 
-The virtual machine will be visible only to your host. If you are running a Chipster VM on your laptop, this is what you most likely want. We have to configure two network adapters. The first one (called host-only), will allow you to connect to the VM and the second (NAT) offers an internet connection to the VM.
+The virtual machine will be visible only to your host. If you are running a Chipster VM on your laptop, this is what you most likely want. We have to configure two network adapters. 
+
+Open the VM settings in Settings -> Network -> Select the first tab "Adapter 1"
+   * Select "Enable Network Adapter"
+   * In "Attached to", select "NAT" and click "Ok"
+
+The second one (called host-only), will allow you to connect to the VM and the first (NAT) offers an internet connection to the VM.
 
 Open the general settings in File -> Preferences -> Network -> Host-only Networks
    * Click "Add host-only network" (if the vboxnet0 doesn't exist already)
@@ -154,12 +160,8 @@ DHCP Server
        
    * Click "Ok" twice to close dialogs
 
-Open the VM settings in Settings -> Network -> Adapter 1
+Open the VM settings in Settings -> Network -> Adapter 2
    * In "Attached to", select "Host-only Adapter"
-
-Select the second tab "Adapter 2"
-   * Select "Enable Network Adapter"
-   * In "Attached to", select "NAT" and click "Ok"
 
 Start the VM by clicking "Start". Log in with username **ubuntu** and password **chipster**.
 
@@ -520,7 +522,7 @@ Download **tools.tar.gz** from **tools** directory under the right version in **
     cd /opt/chipster/tools
     wget http://bio.nic.funet.fi/pub/sci/molbio/chipster/dist/virtual_machines/CHIPSTER_VERSION/tools/tools.tar.gz
     
-**Alternative downlaod methods**       
+**Alternative download methods**       
     
 If you have troubles downloading the file with a simple **wget**, there is an alternative server and a few other client programs available. You can try different options to see which one gives you the best performance. There are two servers serving the same files:
 
