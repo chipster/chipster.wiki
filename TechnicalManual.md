@@ -488,7 +488,7 @@ Wait for couple seconds and check that all of them are running
     sudo systemctl status chipster-activemq
     sudo systemctl status chipster-auth
     sudo systemctl status chipster-comp
-    sudo systemctl status chipster-filebroker
+    sudo systemctl status chipster-fileserver
     sudo systemctl status chipster-jobmanager
     sudo systemctl status chipster-toolbox
     sudo systemctl status chipster-webstart
