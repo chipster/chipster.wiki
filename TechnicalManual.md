@@ -1,3 +1,10 @@
+***
+
+**Chipster version 3 has reached end-of-life**. Technical documentation of version 4 can be found at <https://github.com/chipster/chipster-openshift/blob/k3s/k3s/README.md>.
+
+***
+
+
 # Technical manual for Chipster
 
 The manual covers Chipster platform version 3.11 and later. It instructs in setting up your own Chipster server, adding your own tools into Chipster, and more. For the user manual, please see http://chipster.csc.fi/manual/. Technical manual for older versions is [here](https://github.com/chipster/chipster/wiki/TechnicalManual-3.8).
